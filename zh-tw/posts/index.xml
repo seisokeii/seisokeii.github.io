@@ -4,7 +4,18 @@
         <link>https://seisokeii.github.io/zh-tw/posts/</link>
         <description>所有文章 | seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 13 Nov 2026 14:17:12 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/posts/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>Hedgehog 基本介紹</title>
+    <link>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</link>
+    <pubDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
+            </div><p>這圖片是 Gemini 香蕉3 生出來的東東，每次看到這個 AI 圖就覺得很好笑，之前很常看到短影片有那種 RJ45 插進去 SFP+ 的孔，有夠鬧&hellip;
+其實這張圖也不遑多讓啊XDD</p>]]></description>
+</item>
+<item>
     <title>Proxmox Cloud Init 製作 VM Template</title>
     <link>https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/</link>
     <pubDate>Fri, 13 Nov 2026 14:17:12 &#43;0800</pubDate>
@@ -118,18 +129,6 @@
             </div><p>每次看到 AIS800-64O 都不會是接滿的狀態&hellip; Transceiver 接滿的時候比一台機器還貴&hellip;</p>
 <hr>
 <p>近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件&hellip;</p>]]></description>
-</item>
-<item>
-    <title>Fiber Optic Transceiver Module 光纖收發器模組型號簡介</title>
-    <link>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/</link>
-    <pubDate>Mon, 05 May 2025 23:39:27 &#43;0800</pubDate>
-    <author>Noway@bimbimbambam (seisokeii)</author>
-    <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-01/xcver-32O-cage.png" referrerpolicy="no-referrer">
-            </div><p>上面這張圖是 OSFP 洞洞的交換器，越來越粗了呢(灬ºωº灬)</p>
-<hr>
-<p>當手上有錢了以後，想要買 400G 跟 800G switch 來玩 AI 網路時，發現光纖模組一大堆，到底要挑哪款&hellip;</p>]]></description>
 </item>
 </channel>
 </rss>
