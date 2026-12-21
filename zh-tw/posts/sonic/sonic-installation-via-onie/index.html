@@ -1,62 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
         <title>SONiC Image 安裝教學 - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/">
-  <meta property="og:site_name" content="seisokeii blog">
-  <meta property="og:title" content="SONiC Image 安裝教學">
-  <meta property="og:description" content="每次看到 AIS800-64O 都不會是接滿的狀態… Transceiver 接滿的時候比一台機器還貴…
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="SONiC Image 安裝教學">
+    <meta property="og:description" content="每次看到 AIS800-64O 都不會是接滿的狀態… Transceiver 接滿的時候比一台機器還貴…
 近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件…">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-01-02T13:56:12+08:00">
-    <meta property="article:modified_time" content="2026-06-14T19:53:07+08:00">
-    <meta property="article:tag" content="ONIE">
-    <meta property="article:tag" content="SONiC">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-01-02T13:56:12+08:00">
+        <meta property="article:modified_time" content="2026-06-14T19:53:07+08:00">
+        <meta property="article:tag" content="ONIE">
+        <meta property="article:tag" content="SONiC">
+    <meta property="og:image" content="https://seisokeii.github.io/images/SONiC/installation/sonic-ais800-64o-2pcs.png">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SONiC Image 安裝教學">
-  <meta name="twitter:description" content="每次看到 AIS800-64O 都不會是接滿的狀態… Transceiver 接滿的時候比一台機器還貴…
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/SONiC/installation/sonic-ais800-64o-2pcs.png">
+    <meta name="twitter:title" content="SONiC Image 安裝教學">
+    <meta name="twitter:description" content="每次看到 AIS800-64O 都不會是接滿的狀態… Transceiver 接滿的時候比一台機器還貴…
 近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件…">
 <meta name="application-name" content="seisokeii の blog">
-<meta name="apple-mobile-web-app-title" content="seisokeii の blog">
-<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "headline": "SONiC Image 安裝教學",
-        "inLanguage": "zh-TW",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/sonic\/sonic-installation-via-onie\/"
-        },"genre": "posts","keywords": "ONIE, SONiC","wordcount":  1317 ,
-        "url": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/sonic\/sonic-installation-via-onie\/","datePublished": "2026-01-02T13:56:12+08:00","dateModified": "2026-06-14T19:53:07+08:00","publisher": {
-            "@type": "Organization",
-            "name": ""},"author": {
-                "@type": "Person",
-                "name": "seisokeii"
-            },"description": ""
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || 'dark';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-06-14T19:53:07+08:00","datePublished":"2026-01-02T13:56:12+08:00","genre":"posts","headline":"SONiC Image 安裝教學","image":["https://seisokeii.github.io/images/SONiC/installation/sonic-ais800-64o-2pcs.png"],"inLanguage":"zh-TW","keywords":"ONIE, SONiC","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/","wordCount":1317}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
 
-          applyTheme();
-          query.addEventListener('change', applyTheme);
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
         </script>
+
+        <a href="#main-content" class="skip-link">跳至主要內容</a>
 
         <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
     <div class="header-wrapper">
@@ -64,23 +67,14 @@
             <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-desktop">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-desktop">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                    <i class="fas fa-adjust" aria-hidden="true"></i>
-                </a><a href="javascript:void(0);" class="menu-item language" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/en/posts/sonic/sonic-installation-via-onie/">English</option><option value="/zh-tw/posts/sonic/sonic-installation-via-onie/" selected>繁體中文</option></select>
-                </a></div>
+            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/sonic/sonic-installation-via-onie/">English</option><option value="/zh-tw/posts/sonic/sonic-installation-via-onie/" selected>繁體中文</option></select>
+                </span></div>
         </div>
     </div>
 </header><header class="mobile" id="header-mobile">
@@ -89,57 +83,65 @@
             <div class="header-title">
                 <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="選單" aria-label="選單" aria-controls="menu-mobile" aria-expanded="false">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
         <div class="menu" id="menu-mobile"><div class="search-wrapper">
-                    <div class="search mobile" id="search-mobile">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-mobile">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-mobile">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-                        取消
-                    </a>
-                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                <i class="fas fa-adjust" aria-hidden="true"></i>
-            </a><a href="javascript:void(0);" class="menu-item" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;"><option value="/en/posts/sonic/sonic-installation-via-onie/">English</option><option value="/zh-tw/posts/sonic/sonic-installation-via-onie/" selected>繁體中文</option></select>
-                </a></div>
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">搜索文章標題或內容...</span>
+                    </button>
+                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/sonic/sonic-installation-via-onie/">English</option><option value="/zh-tw/posts/sonic/sonic-installation-via-onie/" selected>繁體中文</option></select>
+                </span></div>
     </div>
-</header><div class="search-dropdown desktop">
-        <div id="search-dropdown-desktop"></div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="搜索" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="搜索文章標題或內容..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="清空" aria-label="清空" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">取消</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋結果" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> 按 / 鍵開啟搜尋
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
     </div>
-    <div class="search-dropdown mobile">
-        <div id="search-dropdown-mobile"></div>
-    </div><main class="main">
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目錄</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">SONiC Image 安裝教學</h1><div class="post-meta">
-            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/sonic/"><i class="far fa-folder" aria-hidden="true"></i>SONiC</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-01-02">2026-01-02</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;約 1317 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;預計閱讀 3 分鐘&nbsp;</div>
-        </div><div class="featured-image"><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/images/SONiC/installation/sonic-ais800-64o-2pcs.png"
-        data-srcset="/images/SONiC/installation/sonic-ais800-64o-2pcs.png, /images/SONiC/installation/sonic-ais800-64o-2pcs.png 1.5x, /images/SONiC/installation/sonic-ais800-64o-2pcs.png 2x"
-        data-sizes="auto"
-        alt="/images/SONiC/installation/sonic-ais800-64o-2pcs.png"
-        title="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" /></div><div class="details toc" id="toc-static"  data-kept="">
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="SONiC Image 安裝教學">SONiC Image 安裝教學</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/sonic/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>SONiC</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-01-02">2026-01-02</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 1317 字&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 3 分鐘&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" alt="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" title="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目錄</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
@@ -183,7 +185,7 @@
             </div><div class="content" id="content"><p>每次看到 AIS800-64O 都不會是接滿的狀態&hellip; Transceiver 接滿的時候比一台機器還貴&hellip;</p>
 <hr>
 <p>近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件&hellip;</p>
-<p>首先要知道 ONIE 這個東東，在先前有寫過一篇 <a href="https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/" target="_blank" rel="noopener noreffer ">ONIE 介紹</a> 了，
+<p>首先要知道 ONIE 這個東東，在先前有寫過一篇 <a href="https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/" target="_blank" rel="noopener noreferrer ">ONIE 介紹</a> 了，
 小弟對於這個東東又愛又恨QQ 就不在這裡多說什麼了</p>
 <p>關於 SONiC 安裝背後主要就是前兩種方法:</p>
 <ul>
@@ -192,9 +194,9 @@
 <li>sonic-installer (通常是做升級用)</li>
 </ul>
 <p>接下來就講一下怎麼做吧～</p>
-<h2 id="usb">USB</h2>
+<h2 id="usb"><a href="#usb" class="header-mark" aria-labelledby="loveit-heading-725600eccc15d7d7c115fab12d89f22dac8de1dddb4c3c52c02c6a75debf0ca6"></a><span id="loveit-heading-725600eccc15d7d7c115fab12d89f22dac8de1dddb4c3c52c02c6a75debf0ca6">USB</span></h2>
 <p>個人覺得用這個最簡單最懶惰，純純的放置 play 就好。步驟如下：</p>
-<h3 id="1-usb-格式化成-fat">1. USB 格式化成 FAT</h3>
+<h3 id="1-usb-格式化成-fat"><a href="#1-usb-%e6%a0%bc%e5%bc%8f%e5%8c%96%e6%88%90-fat" class="header-mark" aria-labelledby="loveit-heading-0298cb4e0edbc7c5a7cb89e9dca3a724295295f50d70c88701daa28e54c4771e"></a><span id="loveit-heading-0298cb4e0edbc7c5a7cb89e9dca3a724295295f50d70c88701daa28e54c4771e">1. USB 格式化成 FAT</span></h3>
 <p>Macbook 的 Disk Utility 可以選擇左上角的 View 然後 Show All Devices 就可以看到整個 USB 而不是 Partition</p>
 <blockquote>
 <p>請選擇 <code>MS-DOS (FAT)</code> 與 <code>MBR</code><br>
@@ -202,69 +204,37 @@ Windows 的話自己想辦法不想寫^^</p>
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-format-operation.png" title="/images/SONiC/installation/sonic-usb-format-operation.png" data-thumbnail="/images/SONiC/installation/sonic-usb-format-operation.png" data-sub-html="<h2>Macbook 上格式化操作 FAT&#43;MBR</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-usb-format-operation.png"
-                    data-srcset="/images/SONiC/installation/sonic-usb-format-operation.png, /images/SONiC/installation/sonic-usb-format-operation.png 1.5x, /images/SONiC/installation/sonic-usb-format-operation.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-usb-format-operation.png" />
-            </a><figcaption class="image-caption">Macbook 上格式化操作 FAT+MBR</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-format-operation.png" title="/images/SONiC/installation/sonic-usb-format-operation.png" data-thumbnail="/images/SONiC/installation/sonic-usb-format-operation.png" data-sub-html="<h2>Macbook 上格式化操作 FAT&#43;MBR</h2>"><img src="/images/SONiC/installation/sonic-usb-format-operation.png" alt="/images/SONiC/installation/sonic-usb-format-operation.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Macbook 上格式化操作 FAT+MBR</figcaption>
             </figure>
     </div>
 </div>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-format-info.png" title="/images/SONiC/installation/sonic-usb-format-info.png" data-thumbnail="/images/SONiC/installation/sonic-usb-format-info.png" data-sub-html="<h2>USB FAT 格式</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-usb-format-info.png"
-                    data-srcset="/images/SONiC/installation/sonic-usb-format-info.png, /images/SONiC/installation/sonic-usb-format-info.png 1.5x, /images/SONiC/installation/sonic-usb-format-info.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-usb-format-info.png" />
-            </a><figcaption class="image-caption">USB FAT 格式</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-format-info.png" title="/images/SONiC/installation/sonic-usb-format-info.png" data-thumbnail="/images/SONiC/installation/sonic-usb-format-info.png" data-sub-html="<h2>USB FAT 格式</h2>"><img src="/images/SONiC/installation/sonic-usb-format-info.png" alt="/images/SONiC/installation/sonic-usb-format-info.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">USB FAT 格式</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="2-把-image-放到-usb-然後命名成-onie-installerbin">2. 把 Image 放到 USB 然後命名成 <code>onie-installer.bin</code></h3>
+<h3 id="2-把-image-放到-usb-然後命名成-onie-installerbin"><a href="#2-%e6%8a%8a-image-%e6%94%be%e5%88%b0-usb-%e7%84%b6%e5%be%8c%e5%91%bd%e5%90%8d%e6%88%90-onie-installerbin" class="header-mark" aria-labelledby="loveit-heading-3b43631f7feac31ef7779a93139ab3cc189dc30e3c96f71c83b8e77c5ddef393"></a><span id="loveit-heading-3b43631f7feac31ef7779a93139ab3cc189dc30e3c96f71c83b8e77c5ddef393">2. 把 Image 放到 USB 然後命名成 <code>onie-installer.bin</code></span></h3>
 <p>雖然已經 2026 了，但還是建議安全退出 USB 吧～</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-file-list.png" title="/images/SONiC/installation/sonic-usb-file-list.png" data-thumbnail="/images/SONiC/installation/sonic-usb-file-list.png" data-sub-html="<h2>SONiC Image 在 USB 中的檔名</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-usb-file-list.png"
-                    data-srcset="/images/SONiC/installation/sonic-usb-file-list.png, /images/SONiC/installation/sonic-usb-file-list.png 1.5x, /images/SONiC/installation/sonic-usb-file-list.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-usb-file-list.png" />
-            </a><figcaption class="image-caption">SONiC Image 在 USB 中的檔名</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-usb-file-list.png" title="/images/SONiC/installation/sonic-usb-file-list.png" data-thumbnail="/images/SONiC/installation/sonic-usb-file-list.png" data-sub-html="<h2>SONiC Image 在 USB 中的檔名</h2>"><img src="/images/SONiC/installation/sonic-usb-file-list.png" alt="/images/SONiC/installation/sonic-usb-file-list.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SONiC Image 在 USB 中的檔名</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="3-usb-插到-switch-然後開機有兩種情況">3. USB 插到 Switch 然後開機，有兩種情況:</h3>
-<h4 id="沒-nos-或是全新機器">沒 NOS 或是全新機器</h4>
+<h3 id="3-usb-插到-switch-然後開機有兩種情況"><a href="#3-usb-%e6%8f%92%e5%88%b0-switch-%e7%84%b6%e5%be%8c%e9%96%8b%e6%a9%9f%e6%9c%89%e5%85%a9%e7%a8%ae%e6%83%85%e6%b3%81" class="header-mark" aria-labelledby="loveit-heading-3d3d3e4a2c32a2b23f05151467ae1dab1299bdace7871e1b8b5272b6e704531f"></a><span id="loveit-heading-3d3d3e4a2c32a2b23f05151467ae1dab1299bdace7871e1b8b5272b6e704531f">3. USB 插到 Switch 然後開機，有兩種情況:</span></h3>
+<h4 id="沒-nos-或是全新機器"><a href="#%e6%b2%92-nos-%e6%88%96%e6%98%af%e5%85%a8%e6%96%b0%e6%a9%9f%e5%99%a8" class="header-mark" aria-labelledby="loveit-heading-42420ce9ca2666f593cfedad984f73cc132caf36627d59c54328072c7fae1e4b"></a><span id="loveit-heading-42420ce9ca2666f593cfedad984f73cc132caf36627d59c54328072c7fae1e4b">沒 NOS 或是全新機器</span></h4>
 <p>這個最簡單，就是真的放置 play 就會自動安裝好了，就等待即可~~~</p>
-<h4 id="已裝有-nos-並且未解除安裝">已裝有 NOS 並且未解除安裝</h4>
+<h4 id="已裝有-nos-並且未解除安裝"><a href="#%e5%b7%b2%e8%a3%9d%e6%9c%89-nos-%e4%b8%a6%e4%b8%94%e6%9c%aa%e8%a7%a3%e9%99%a4%e5%ae%89%e8%a3%9d" class="header-mark" aria-labelledby="loveit-heading-c8cb536bf41a5e314b68a5bcc1e63789f7accb6f3e523e3342a70a7e1d05099d"></a><span id="loveit-heading-c8cb536bf41a5e314b68a5bcc1e63789f7accb6f3e523e3342a70a7e1d05099d">已裝有 NOS 並且未解除安裝</span></h4>
 <p>如果原本就裝有 NOS，就看要不要先解除安裝或是直接安裝，反正不能安裝的話會提醒要先解除安裝～</p>
-<h5 id="3-1-onie-選單選擇-install-os">3-1. ONIE 選單選擇 Install OS</h5>
+<h5 id="3-1-onie-選單選擇-install-os"><a href="#3-1-onie-%e9%81%b8%e5%96%ae%e9%81%b8%e6%93%87-install-os" class="header-mark" aria-labelledby="loveit-heading-f60ef664702f230e28251305e9fe5d290c22f3a84af3e748ea5ace3119811bf7"></a><span id="loveit-heading-f60ef664702f230e28251305e9fe5d290c22f3a84af3e748ea5ace3119811bf7">3-1. ONIE 選單選擇 Install OS</span></h5>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-menu.png" title="/images/SONiC/installation/sonic-onie-menu.png" data-thumbnail="/images/SONiC/installation/sonic-onie-menu.png" data-sub-html="<h2>ONIE Menu 選單</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-menu.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-menu.png, /images/SONiC/installation/sonic-onie-menu.png 1.5x, /images/SONiC/installation/sonic-onie-menu.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-menu.png" />
-            </a><figcaption class="image-caption">ONIE Menu 選單</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-menu.png" title="/images/SONiC/installation/sonic-onie-menu.png" data-thumbnail="/images/SONiC/installation/sonic-onie-menu.png" data-sub-html="<h2>ONIE Menu 選單</h2>"><img src="/images/SONiC/installation/sonic-onie-menu.png" alt="/images/SONiC/installation/sonic-onie-menu.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE Menu 選單</figcaption>
             </figure>
     </div>
 </div>
-<h5 id="3-2-進入-onie-後自動安裝">3-2. 進入 ONIE 後自動安裝</h5>
+<h5 id="3-2-進入-onie-後自動安裝"><a href="#3-2-%e9%80%b2%e5%85%a5-onie-%e5%be%8c%e8%87%aa%e5%8b%95%e5%ae%89%e8%a3%9d" class="header-mark" aria-labelledby="loveit-heading-1b2de7471f0323f43c677a083fa8749f9143e4b12431cabad321afc91636afd5"></a><span id="loveit-heading-1b2de7471f0323f43c677a083fa8749f9143e4b12431cabad321afc91636afd5">3-2. 進入 ONIE 後自動安裝</span></h5>
 <p>如果機器只有 Type-C USB 其實可以多用一個 USB HUB 也可以<br>
 下圖中框框的部分就是偵測到 USB 然後自動掛載並且安裝，完全自動化。</p>
 <blockquote>
@@ -272,79 +242,39 @@ Windows 的話自己想辦法不想寫^^</p>
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-usb-fetch.png" title="/images/SONiC/installation/sonic-onie-usb-fetch.png" data-thumbnail="/images/SONiC/installation/sonic-onie-usb-fetch.png" data-sub-html="<h2>ONIE 自動偵測 USB 與自動安裝</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-usb-fetch.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-usb-fetch.png, /images/SONiC/installation/sonic-onie-usb-fetch.png 1.5x, /images/SONiC/installation/sonic-onie-usb-fetch.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-usb-fetch.png" />
-            </a><figcaption class="image-caption">ONIE 自動偵測 USB 與自動安裝</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-usb-fetch.png" title="/images/SONiC/installation/sonic-onie-usb-fetch.png" data-thumbnail="/images/SONiC/installation/sonic-onie-usb-fetch.png" data-sub-html="<h2>ONIE 自動偵測 USB 與自動安裝</h2>"><img src="/images/SONiC/installation/sonic-onie-usb-fetch.png" alt="/images/SONiC/installation/sonic-onie-usb-fetch.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE 自動偵測 USB 與自動安裝</figcaption>
             </figure>
     </div>
 </div>
-<h5 id="3-3-等待安裝後重開機進入登入畫面">3-3. 等待安裝後重開機進入登入畫面</h5>
+<h5 id="3-3-等待安裝後重開機進入登入畫面"><a href="#3-3-%e7%ad%89%e5%be%85%e5%ae%89%e8%a3%9d%e5%be%8c%e9%87%8d%e9%96%8b%e6%a9%9f%e9%80%b2%e5%85%a5%e7%99%bb%e5%85%a5%e7%95%ab%e9%9d%a2" class="header-mark" aria-labelledby="loveit-heading-cdea0e52f924c0ac0bba88d909256ec5033f3e977373e946876313e6ec0ba41e"></a><span id="loveit-heading-cdea0e52f924c0ac0bba88d909256ec5033f3e977373e946876313e6ec0ba41e">3-3. 等待安裝後重開機進入登入畫面</span></h5>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-login-screenshot-01.png" title="/images/SONiC/installation/sonic-login-screenshot-01.png" data-thumbnail="/images/SONiC/installation/sonic-login-screenshot-01.png" data-sub-html="<h2>SONiC Login 畫面</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-login-screenshot-01.png"
-                    data-srcset="/images/SONiC/installation/sonic-login-screenshot-01.png, /images/SONiC/installation/sonic-login-screenshot-01.png 1.5x, /images/SONiC/installation/sonic-login-screenshot-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-login-screenshot-01.png" />
-            </a><figcaption class="image-caption">SONiC Login 畫面</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-login-screenshot-01.png" title="/images/SONiC/installation/sonic-login-screenshot-01.png" data-thumbnail="/images/SONiC/installation/sonic-login-screenshot-01.png" data-sub-html="<h2>SONiC Login 畫面</h2>"><img src="/images/SONiC/installation/sonic-login-screenshot-01.png" alt="/images/SONiC/installation/sonic-login-screenshot-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SONiC Login 畫面</figcaption>
             </figure>
     </div>
 </div>
-<h2 id="http">HTTP</h2>
+<h2 id="http"><a href="#http" class="header-mark" aria-labelledby="loveit-heading-089f3576882a092a4ac6aecc122c51bdb7849cff65abb71dcde69cfe485c7f4a"></a><span id="loveit-heading-089f3576882a092a4ac6aecc122c51bdb7849cff65abb71dcde69cfe485c7f4a">HTTP</span></h2>
 <p>此方法需要有 FTP Server，條件好的可以再多架 DHCP 與 ZTP Server。</p>
-<h3 id="1-onie-選單選擇-install-os">1. ONIE 選單選擇 Install OS</h3>
+<h3 id="1-onie-選單選擇-install-os"><a href="#1-onie-%e9%81%b8%e5%96%ae%e9%81%b8%e6%93%87-install-os" class="header-mark" aria-labelledby="loveit-heading-e7c862b39d48ac19afb533eb825a67cfae85e2f3a07ce365bc81298a4e799b8f"></a><span id="loveit-heading-e7c862b39d48ac19afb533eb825a67cfae85e2f3a07ce365bc81298a4e799b8f">1. ONIE 選單選擇 Install OS</span></h3>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-menu.png" title="/images/SONiC/installation/sonic-onie-menu.png" data-thumbnail="/images/SONiC/installation/sonic-onie-menu.png" data-sub-html="<h2>ONIE Menu 選單</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-menu.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-menu.png, /images/SONiC/installation/sonic-onie-menu.png 1.5x, /images/SONiC/installation/sonic-onie-menu.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-menu.png" />
-            </a><figcaption class="image-caption">ONIE Menu 選單</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-menu.png" title="/images/SONiC/installation/sonic-onie-menu.png" data-thumbnail="/images/SONiC/installation/sonic-onie-menu.png" data-sub-html="<h2>ONIE Menu 選單</h2>"><img src="/images/SONiC/installation/sonic-onie-menu.png" alt="/images/SONiC/installation/sonic-onie-menu.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE Menu 選單</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="2-ztp-auto-discovery-mode">2. ZTP Auto Discovery Mode</h3>
+<h3 id="2-ztp-auto-discovery-mode"><a href="#2-ztp-auto-discovery-mode" class="header-mark" aria-labelledby="loveit-heading-b91ec605bcf7ee831d4d880ce68b466d961cb2c68a60a424f4c11ebedd89ead9"></a><span id="loveit-heading-b91ec605bcf7ee831d4d880ce68b466d961cb2c68a60a424f4c11ebedd89ead9">2. ZTP Auto Discovery Mode</span></h3>
 <p>在這個階段如果有架設好 ZTP 環境的話也一樣放置 play 等待自動安裝即可，如果沒有的話就看下一步</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-http-fetch.png" title="/images/SONiC/installation/sonic-onie-http-fetch.png" data-thumbnail="/images/SONiC/installation/sonic-onie-http-fetch.png" data-sub-html="<h2>ONIE ZTP 安裝模式自動抓取</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-http-fetch.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-http-fetch.png, /images/SONiC/installation/sonic-onie-http-fetch.png 1.5x, /images/SONiC/installation/sonic-onie-http-fetch.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-http-fetch.png" />
-            </a><figcaption class="image-caption">ONIE ZTP 安裝模式自動抓取</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-http-fetch.png" title="/images/SONiC/installation/sonic-onie-http-fetch.png" data-thumbnail="/images/SONiC/installation/sonic-onie-http-fetch.png" data-sub-html="<h2>ONIE ZTP 安裝模式自動抓取</h2>"><img src="/images/SONiC/installation/sonic-onie-http-fetch.png" alt="/images/SONiC/installation/sonic-onie-http-fetch.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE ZTP 安裝模式自動抓取</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="3-手動輸入-ftp-image-url">3. 手動輸入 FTP Image URL</h3>
+<h3 id="3-手動輸入-ftp-image-url"><a href="#3-%e6%89%8b%e5%8b%95%e8%bc%b8%e5%85%a5-ftp-image-url" class="header-mark" aria-labelledby="loveit-heading-eeec17e7da96bf3ed4536d605c78ccdb33fafcfdfbac7f70828b3033e31206d7"></a><span id="loveit-heading-eeec17e7da96bf3ed4536d605c78ccdb33fafcfdfbac7f70828b3033e31206d7">3. 手動輸入 FTP Image URL</span></h3>
 <p>首先先停止 ZTP 干擾你的 console 畫面</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-stop-discover.png" title="/images/SONiC/installation/sonic-onie-stop-discover.png" data-thumbnail="/images/SONiC/installation/sonic-onie-stop-discover.png" data-sub-html="<h2>ONIE 關閉 ZTP</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-stop-discover.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-stop-discover.png, /images/SONiC/installation/sonic-onie-stop-discover.png 1.5x, /images/SONiC/installation/sonic-onie-stop-discover.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-stop-discover.png" />
-            </a><figcaption class="image-caption">ONIE 關閉 ZTP</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-stop-discover.png" title="/images/SONiC/installation/sonic-onie-stop-discover.png" data-thumbnail="/images/SONiC/installation/sonic-onie-stop-discover.png" data-sub-html="<h2>ONIE 關閉 ZTP</h2>"><img src="/images/SONiC/installation/sonic-onie-stop-discover.png" alt="/images/SONiC/installation/sonic-onie-stop-discover.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE 關閉 ZTP</figcaption>
             </figure>
     </div>
 </div>
@@ -354,15 +284,7 @@ Windows 的話自己想辦法不想寫^^</p>
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-assign-ip.png" title="/images/SONiC/installation/sonic-onie-assign-ip.png" data-thumbnail="/images/SONiC/installation/sonic-onie-assign-ip.png" data-sub-html="<h2>ONIE 手動設定 IP</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-assign-ip.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-assign-ip.png, /images/SONiC/installation/sonic-onie-assign-ip.png 1.5x, /images/SONiC/installation/sonic-onie-assign-ip.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-assign-ip.png" />
-            </a><figcaption class="image-caption">ONIE 手動設定 IP</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-assign-ip.png" title="/images/SONiC/installation/sonic-onie-assign-ip.png" data-thumbnail="/images/SONiC/installation/sonic-onie-assign-ip.png" data-sub-html="<h2>ONIE 手動設定 IP</h2>"><img src="/images/SONiC/installation/sonic-onie-assign-ip.png" alt="/images/SONiC/installation/sonic-onie-assign-ip.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE 手動設定 IP</figcaption>
             </figure>
     </div>
 </div>
@@ -372,45 +294,21 @@ Windows 的話自己想辦法不想寫^^</p>
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-url-install.png" title="/images/SONiC/installation/sonic-onie-url-install.png" data-thumbnail="/images/SONiC/installation/sonic-onie-url-install.png" data-sub-html="<h2>ONIE 手動輸入 Image URL</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-url-install.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-url-install.png, /images/SONiC/installation/sonic-onie-url-install.png 1.5x, /images/SONiC/installation/sonic-onie-url-install.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-url-install.png" />
-            </a><figcaption class="image-caption">ONIE 手動輸入 Image URL</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-url-install.png" title="/images/SONiC/installation/sonic-onie-url-install.png" data-thumbnail="/images/SONiC/installation/sonic-onie-url-install.png" data-sub-html="<h2>ONIE 手動輸入 Image URL</h2>"><img src="/images/SONiC/installation/sonic-onie-url-install.png" alt="/images/SONiC/installation/sonic-onie-url-install.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE 手動輸入 Image URL</figcaption>
             </figure>
     </div>
 </div>
 <p>等待安裝完後會自動重開機，到此就結束了，只要等待開機進系統即可～</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" title="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" data-thumbnail="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" data-sub-html="<h2>ONIE 安裝成功畫面</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-onie-http-success-screenshot.png"
-                    data-srcset="/images/SONiC/installation/sonic-onie-http-success-screenshot.png, /images/SONiC/installation/sonic-onie-http-success-screenshot.png 1.5x, /images/SONiC/installation/sonic-onie-http-success-screenshot.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" />
-            </a><figcaption class="image-caption">ONIE 安裝成功畫面</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" title="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" data-thumbnail="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" data-sub-html="<h2>ONIE 安裝成功畫面</h2>"><img src="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" alt="/images/SONiC/installation/sonic-onie-http-success-screenshot.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ONIE 安裝成功畫面</figcaption>
             </figure>
     </div>
 </div>
 <p>安裝完成後登入畫面</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-login-screenshot-01.png" title="/images/SONiC/installation/sonic-login-screenshot-01.png" data-thumbnail="/images/SONiC/installation/sonic-login-screenshot-01.png" data-sub-html="<h2>SONiC Login 畫面</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-login-screenshot-01.png"
-                    data-srcset="/images/SONiC/installation/sonic-login-screenshot-01.png, /images/SONiC/installation/sonic-login-screenshot-01.png 1.5x, /images/SONiC/installation/sonic-login-screenshot-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-login-screenshot-01.png" />
-            </a><figcaption class="image-caption">SONiC Login 畫面</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-login-screenshot-01.png" title="/images/SONiC/installation/sonic-login-screenshot-01.png" data-thumbnail="/images/SONiC/installation/sonic-login-screenshot-01.png" data-sub-html="<h2>SONiC Login 畫面</h2>"><img src="/images/SONiC/installation/sonic-login-screenshot-01.png" alt="/images/SONiC/installation/sonic-login-screenshot-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SONiC Login 畫面</figcaption>
             </figure>
     </div>
 </div>
@@ -418,56 +316,32 @@ Windows 的話自己想辦法不想寫^^</p>
 <p>如果沒有自動安裝，可以自行掛載然後將 URL 改成 image 的絕對路徑即可。<br>
 <code>mount -t vfat /dev/sd? /mnt/usb</code>，可以使用 <code>blkid 查看 /dev/sd? 是哪個</code></p>
 </blockquote>
-<h2 id="sonic-installer-upgrade">sonic-installer (Upgrade)</h2>
+<h2 id="sonic-installer-upgrade"><a href="#sonic-installer-upgrade" class="header-mark" aria-labelledby="loveit-heading-7896be4bd058f46e1ea617fd632e3a89f357a0138612dfa74463babc31736bdc"></a><span id="loveit-heading-7896be4bd058f46e1ea617fd632e3a89f357a0138612dfa74463babc31736bdc">sonic-installer (Upgrade)</span></h2>
 <p>這個方法其實主要是用來升級的，但是同時可以安裝第二個系統～</p>
-<h3 id="1-list-目前硬碟上有裝哪些-nos">1. List 目前硬碟上有裝哪些 NOS</h3>
+<h3 id="1-list-目前硬碟上有裝哪些-nos"><a href="#1-list-%e7%9b%ae%e5%89%8d%e7%a1%ac%e7%a2%9f%e4%b8%8a%e6%9c%89%e8%a3%9d%e5%93%aa%e4%ba%9b-nos" class="header-mark" aria-labelledby="loveit-heading-6b09b098380f4fc91494f940dd5ffe0aff84fb800d320000831847e77f6e9719"></a><span id="loveit-heading-6b09b098380f4fc91494f940dd5ffe0aff84fb800d320000831847e77f6e9719">1. List 目前硬碟上有裝哪些 NOS</span></h3>
 <p>如果只有一個系統就會長這樣：</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-list-01.png" title="/images/SONiC/installation/sonic-installer-list-01.png" data-thumbnail="/images/SONiC/installation/sonic-installer-list-01.png" data-sub-html="<h2>sonic-installer list 一個 NOS 輸出</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-installer-list-01.png"
-                    data-srcset="/images/SONiC/installation/sonic-installer-list-01.png, /images/SONiC/installation/sonic-installer-list-01.png 1.5x, /images/SONiC/installation/sonic-installer-list-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-installer-list-01.png" />
-            </a><figcaption class="image-caption">sonic-installer list 一個 NOS 輸出</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-list-01.png" title="/images/SONiC/installation/sonic-installer-list-01.png" data-thumbnail="/images/SONiC/installation/sonic-installer-list-01.png" data-sub-html="<h2>sonic-installer list 一個 NOS 輸出</h2>"><img src="/images/SONiC/installation/sonic-installer-list-01.png" alt="/images/SONiC/installation/sonic-installer-list-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">sonic-installer list 一個 NOS 輸出</figcaption>
             </figure>
     </div>
 </div>
 <p>如果想要兩個系統會長這樣</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-list-02.png" title="/images/SONiC/installation/sonic-installer-list-02.png" data-thumbnail="/images/SONiC/installation/sonic-installer-list-02.png" data-sub-html="<h2>sonic-installer list 兩個 NOS 輸出</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-installer-list-02.png"
-                    data-srcset="/images/SONiC/installation/sonic-installer-list-02.png, /images/SONiC/installation/sonic-installer-list-02.png 1.5x, /images/SONiC/installation/sonic-installer-list-02.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-installer-list-02.png" />
-            </a><figcaption class="image-caption">sonic-installer list 兩個 NOS 輸出</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-list-02.png" title="/images/SONiC/installation/sonic-installer-list-02.png" data-thumbnail="/images/SONiC/installation/sonic-installer-list-02.png" data-sub-html="<h2>sonic-installer list 兩個 NOS 輸出</h2>"><img src="/images/SONiC/installation/sonic-installer-list-02.png" alt="/images/SONiC/installation/sonic-installer-list-02.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">sonic-installer list 兩個 NOS 輸出</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="2-install-command">2. Install Command</h3>
+<h3 id="2-install-command"><a href="#2-install-command" class="header-mark" aria-labelledby="loveit-heading-ba2588c7b28380282d062d64a945610c2cbc18e85cc894c858995d2419cbd1da"></a><span id="loveit-heading-ba2588c7b28380282d062d64a945610c2cbc18e85cc894c858995d2419cbd1da">2. Install Command</span></h3>
 <p>指令就如下，按完之後可以使用 <code>sudo sonic-installer list</code> 來檢查是否有出現第二的 NOS</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-install-command.png" title="/images/SONiC/installation/sonic-installer-install-command.png" data-thumbnail="/images/SONiC/installation/sonic-installer-install-command.png" data-sub-html="<h2>sonic-installer 安裝指令</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-installer-install-command.png"
-                    data-srcset="/images/SONiC/installation/sonic-installer-install-command.png, /images/SONiC/installation/sonic-installer-install-command.png 1.5x, /images/SONiC/installation/sonic-installer-install-command.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-installer-install-command.png" />
-            </a><figcaption class="image-caption">sonic-installer 安裝指令</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-installer-install-command.png" title="/images/SONiC/installation/sonic-installer-install-command.png" data-thumbnail="/images/SONiC/installation/sonic-installer-install-command.png" data-sub-html="<h2>sonic-installer 安裝指令</h2>"><img src="/images/SONiC/installation/sonic-installer-install-command.png" alt="/images/SONiC/installation/sonic-installer-install-command.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">sonic-installer 安裝指令</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="切換-nos">切換 NOS</h3>
+<h3 id="切換-nos"><a href="#%e5%88%87%e6%8f%9b-nos" class="header-mark" aria-labelledby="loveit-heading-62945428872f09ce64a8b691127ab01305535ba5676a0b5399fe9bd17796189c"></a><span id="loveit-heading-62945428872f09ce64a8b691127ab01305535ba5676a0b5399fe9bd17796189c">切換 NOS</span></h3>
 <p>先使用 <code>sudo sonic-installer list</code> 列出有哪些 NOS<br>
 如果不要去 console 手動在 GRUB 選擇另一個 NOS 的話，可以使用該指令去切換。</p>
 <blockquote>
@@ -475,37 +349,31 @@ Windows 的話自己想辦法不想寫^^</p>
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-switch-next-boot-nos.png" title="/images/SONiC/installation/sonic-switch-next-boot-nos.png" data-thumbnail="/images/SONiC/installation/sonic-switch-next-boot-nos.png" data-sub-html="<h2>sonic-installer 切換 NOS</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/SONiC/installation/sonic-switch-next-boot-nos.png"
-                    data-srcset="/images/SONiC/installation/sonic-switch-next-boot-nos.png, /images/SONiC/installation/sonic-switch-next-boot-nos.png 1.5x, /images/SONiC/installation/sonic-switch-next-boot-nos.png 2x"
-                    data-sizes="auto"
-                    alt="/images/SONiC/installation/sonic-switch-next-boot-nos.png" />
-            </a><figcaption class="image-caption">sonic-installer 切換 NOS</figcaption>
+        <figure><a class="lightgallery" href="/images/SONiC/installation/sonic-switch-next-boot-nos.png" title="/images/SONiC/installation/sonic-switch-next-boot-nos.png" data-thumbnail="/images/SONiC/installation/sonic-switch-next-boot-nos.png" data-sub-html="<h2>sonic-installer 切換 NOS</h2>"><img src="/images/SONiC/installation/sonic-switch-next-boot-nos.png" alt="/images/SONiC/installation/sonic-switch-next-boot-nos.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">sonic-installer 切換 NOS</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="升級-sonic-版本">升級 SONiC 版本</h3>
+<h3 id="升級-sonic-版本"><a href="#%e5%8d%87%e7%b4%9a-sonic-%e7%89%88%e6%9c%ac" class="header-mark" aria-labelledby="loveit-heading-7f471ff11d216b1cb01b65a1b3b595cc392a372f13f1e3c052c5bea488839c92"></a><span id="loveit-heading-7f471ff11d216b1cb01b65a1b3b595cc392a372f13f1e3c052c5bea488839c92">升級 SONiC 版本</span></h3>
 <p>看完上述後可以知道其實就是安裝，然後再切換版本醬子，沒啥好說的 BJ4 ～</p>
-<h3 id="刪除-nos">刪除 NOS</h3>
+<h3 id="刪除-nos"><a href="#%e5%88%aa%e9%99%a4-nos" class="header-mark" aria-labelledby="loveit-heading-051df36014f3db6b1c9cadc15606a594ec7d42a679033f0369d781e278eab46a"></a><span id="loveit-heading-051df36014f3db6b1c9cadc15606a594ec7d42a679033f0369d781e278eab46a">刪除 NOS</span></h3>
 <p>使用 sonic-installer 刪除 NOS 的方式是刪除另一個 NOS，假如硬碟有 NOS-A, NOS-B 也就是你現在是跑 NOS-A 然後你下
 <code>sonic-installer remove/cleanup</code> 的話就是刪掉另一個 NOS-B</p>
-<h2 id="cheatsheet---macbook-http--dhcp-server-架設">Cheatsheet - Macbook HTTP &amp; DHCP Server 架設</h2>
+<h2 id="cheatsheet---macbook-http--dhcp-server-架設"><a href="#cheatsheet---macbook-http--dhcp-server-%e6%9e%b6%e8%a8%ad" class="header-mark" aria-labelledby="loveit-heading-a42a3a6ca003c7fe71c312d5089383d78fd5fe8c993fa87bef947bd968f62601"></a><span id="loveit-heading-a42a3a6ca003c7fe71c312d5089383d78fd5fe8c993fa87bef947bd968f62601">Cheatsheet - Macbook HTTP &amp; DHCP Server 架設</span></h2>
 <p>當外出幫客人裝系統的時候如果沒有 HTTP Server 就可以用這招~<br>
 只要把檔案放在 <code>/Library/WebServer/Documents</code> 下就可以了，記得使用 <code>sudo</code> 去 copy<br>
 當然 Macbook 與 switch 都要互聯與設定 IP，直接拿一條 RJ45 與 Macbook 對接然後設定 IP 即可，就不多贅述了。</p>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-shell">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo apachectl start
 </span></span><span class="line"><span class="cl">sudo apachectl restart
 </span></span><span class="line"><span class="cl">sudo apachectl stop
 </span></span><span class="line"><span class="cl"><span class="c1"># 網站根目錄：/Library/WebServer/Documents</span></span></span></code></pre></div></div>
-</div><div class="post-footer" id="post-footer">
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
@@ -514,37 +382,38 @@ Windows 的話自己想辦法不想寫^^</p>
         <div class="post-info-line">
             <div class="post-info-md"></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學" data-hashtags="ONIE,SONiC"><i class="fab fa-x-twitter" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學"><i class="fab fa-threads" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學" data-description=""><i class="fab fa-diaspora" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2fsonic%2fsonic-installation-via-onie%2f&amp;text=SONiC%20Image%20%e5%ae%89%e8%a3%9d%e6%95%99%e5%ad%b8" target="_blank" title="分享到 Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></span>
+                <span><button type="button" class="link-like" title="分享到 X" aria-label="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學" data-hashtags="ONIE,SONiC"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="分享到 Threads" aria-label="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="分享到 Diaspora" aria-label="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/" data-title="SONiC Image 安裝教學" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2fsonic%2fsonic-installation-via-onie%2f&amp;text=SONiC%20Image%20%e5%ae%89%e8%a3%9d%e6%95%99%e5%ad%b8" target="_blank" title="分享到 Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
             </div>
         </div>
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/zh-tw/tags/onie/">ONIE</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a></section>
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/zh-tw/tags/onie/">ONIE</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a></section>
         <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">主頁</a></span>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">首頁</a></span>
         </section>
     </div>
 
-    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-01/" class="prev" rel="prev" title="Fiber Optic Transceiver Module 光纖收發器模組型號簡介"><i class="fas fa-angle-left" aria-hidden="true"></i>Fiber Optic Transceiver Module 光纖收發器模組型號簡介</a>
-            <a href="/zh-tw/posts/transceiver/transceiver-intro-02/" class="next" rel="next" title="Fiber Optic Transceiver Module EEPROM 簡介">Fiber Optic Transceiver Module EEPROM 簡介<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-01/" class="prev" rel="prev" title="Fiber Optic Transceiver Module 光纖收發器模組型號簡介"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Fiber Optic Transceiver Module 光纖收發器模組型號簡介</a>
+            <a href="/zh-tw/posts/transceiver/transceiver-intro-02/" class="next" rel="next" title="Fiber Optic Transceiver Module EEPROM 簡介">Fiber Optic Transceiver Module EEPROM 簡介<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
 </div>
-<div id="comments"><div id="disqus_thread" class="comment"></div><noscript>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
-            </noscript></div></article></div>
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
-                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到頂部">
-                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
             </a>
         </div>
 
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
-                <i class="fas fa-comment" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://.disqus.com/embed.js" defer></script><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="/lib/lunr/lunr.stemmer.support.min.js"></script><script src="/lib/lunr/lunr.zh.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config={"comment":{},"search":{"highlightTag":"em","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};</script><script src="/js/theme.js"></script></body>
+        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>

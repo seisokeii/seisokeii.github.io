@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/categories/onie/</link>
         <description>ONIE - 分類 - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/categories/onie/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/categories/onie/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Open Network Install Environment (ONIE) How to build?</title>
     <link>https://seisokeii.github.io/zh-tw/posts/onie/onie-build/</link>
     <pubDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/onie/onie-build/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
             </div><p>上面這張圖是窩在開發用的機器，長得有點像是 1U 的 N3k 誒XD</p>
 <hr>
 <p>繼上一篇 <code>ONIE 白話文簡介</code> ，來稍微分享一下 ONIE 這東東是怎麼 build 起來的唄！</p>
@@ -24,7 +24,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
             </div><p>上面這張圖是叫 Gemini 產的，說想要一張日本 ONIE 的圖，結果就變這樣了XD</p>
 <hr>
 <p>用過 whitebox 交換機應該加減都會知道 Open Network Install Environment 這東東吧！<br>

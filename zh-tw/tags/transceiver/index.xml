@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/tags/transceiver/</link>
         <description>Transceiver - 標籤 - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/transceiver/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/transceiver/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Edgecore Switch Transceiver Interoperability</title>
     <link>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/</link>
     <pubDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
             </div><p>走過路過差點錯過，最近機櫃長出一台 1.6T 的 Tomahawk 6C 交換器，老實說滿重的，自己上架機器要小心的~</p>
 <p>從大學 10/100M fast ethernet 玩到現在 1.6T 都已經麻木了QQ 從原本的拿到機器快樂好幾個月到現在上架後就不快樂XD</p>]]></description>
 </item>
@@ -22,7 +22,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
             </div><p>長這麼大第一次碰到電信級的設備 <del>我目前好像也才碩畢一年多而已</del>
 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~</p>
 <hr>
@@ -36,7 +36,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
             </div><p>AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。
 根本是網工的噩夢&hellip;</p>
 <hr>
@@ -52,7 +52,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
             </div><p>上面這張圖是 Gemini 的 Nano Banana 產的，看起來有點像是 transceiver RD 的桌子(?<br>
 老實說瑕疵還是不少～ 不知道哪天 AI 產圖可以達到沒瑕疵的程度</p>
 <hr>
@@ -66,7 +66,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-01/xcver-32O-cage.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png" referrerpolicy="no-referrer">
             </div><p>上面這張圖是 OSFP 洞洞的交換器，越來越粗了呢(灬ºωº灬)</p>
 <hr>
 <p>當手上有錢了以後，想要買 400G 跟 800G switch 來玩 AI 網路時，發現光纖模組一大堆，到底要挑哪款&hellip;</p>]]></description>

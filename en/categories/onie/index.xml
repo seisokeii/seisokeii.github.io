@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/en/categories/onie/</link>
         <description>ONIE - Category - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/categories/onie/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/categories/onie/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Open Network Install Environment (ONIE) How to build?</title>
     <link>https://seisokeii.github.io/en/posts/onie/onie-build/</link>
     <pubDate>Thu, 19 Sep 2024 17:03:33 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/en/posts/onie/onie-build/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
             </div><p>Above images is the machine I used for development, it looks like a 1U N3k XD</p>
 <hr>
 <p>Following the previous article <code>ONIE Simple Introduction</code>, let&rsquo;s briefly share how ONIE is built!</p>
@@ -27,7 +27,7 @@ look at how a network equipment manufacturer makes this thing.</p>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/en/posts/onie/onie-intro/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
             </div><p>Above image is generate by Gemini. I just say that I want a Japanese style ONIE image, and it becomes like this XD</p>
 <hr>
 <p>If you have ever used a whitebox switch, you maybe know what Open Network Install Environment is ~

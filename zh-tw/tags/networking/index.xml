@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/tags/networking/</link>
         <description>Networking - 標籤 - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/networking/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/networking/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Hedgehog 基本介紹</title>
     <link>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</link>
     <pubDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
             </div><p>這圖片是 Gemini 香蕉3 生出來的東東，每次看到這個 AI 圖就覺得很好笑，之前很常看到短影片有那種 RJ45 插進去 SFP+ 的孔，有夠鬧&hellip;
 其實這張圖也不遑多讓啊XDD</p>]]></description>
 </item>

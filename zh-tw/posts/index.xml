@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/posts/</link>
         <description>所有文章 | seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/posts/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/posts/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Hedgehog 基本介紹</title>
     <link>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</link>
     <pubDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
             </div><p>這圖片是 Gemini 香蕉3 生出來的東東，每次看到這個 AI 圖就覺得很好笑，之前很常看到短影片有那種 RJ45 插進去 SFP+ 的孔，有夠鬧&hellip;
 其實這張圖也不遑多讓啊XDD</p>]]></description>
 </item>
@@ -22,7 +22,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/infrastructure/infra-server-rear-nics.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/infrastructure/infra-server-rear-nics.jpeg" referrerpolicy="no-referrer">
             </div><p>這台速度很快喔 這樣太危險～ 飛太遠～
 總是有酷酷的玩具可以玩好開心的。直接來兩張 BF3，兩張 CX7, 一張 CX8 可惜的是還有一張 CX8 不知道插哪跟另一張 BF3 加強版，測試就是這麼重成本QQ</p>]]></description>
 </item>
@@ -33,7 +33,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/AINetworking/ai-net-dgx-spark-01.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg" referrerpolicy="no-referrer">
             </div><p>兩台小金磚，原本以為是完整的 CX7，結果是閹割版的&hellip; 不過至少可以拿來測試一點東西～
 哇哩咧現在 AI 真的是比工具人還好用了，都不用自己動手去做實驗誒！ 出一張最就可以拿到測試報告了&hellip; 感覺再這樣下去會變成廢人誒QQ</p>]]></description>
 </item>
@@ -44,7 +44,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
             </div><p>走過路過差點錯過，最近機櫃長出一台 1.6T 的 Tomahawk 6C 交換器，老實說滿重的，自己上架機器要小心的~</p>
 <p>從大學 10/100M fast ethernet 玩到現在 1.6T 都已經麻木了QQ 從原本的拿到機器快樂好幾個月到現在上架後就不快樂XD</p>]]></description>
 </item>
@@ -55,7 +55,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/gns3/how-to-add-qcow2/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/GNS3/qcow2/gns3-qcow2-page.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/GNS3/qcow2/gns3-qcow2-page.png" referrerpolicy="no-referrer">
             </div><p>感覺網工的控制欲是不是都很強啊？ 不管現在已經有很多現成的東西了，最後還是想要客製化成自己想要的形狀&hellip;
 還是說每個人都這樣？？？</p>
 <hr>
@@ -70,7 +70,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/gns3/bare-metal-installation/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/GNS3/installation/gns3-installation-page.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/GNS3/installation/gns3-installation-page.png" referrerpolicy="no-referrer">
             </div><p>用過了好多模擬器 (GNS3, EVE-ng, PNETLab, CML, packet <del>bug-it</del> tracer &hellip;) 感覺還是變色龍好用😈
 俗話說的好免錢的最貴&hellip; 但是我倒是覺得其他模擬器付費後好像服務也不是很優&hellip;</p>]]></description>
 </item>
@@ -81,7 +81,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
             </div><p>長這麼大第一次碰到電信級的設備 <del>我目前好像也才碩畢一年多而已</del>
 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~</p>
 <hr>
@@ -95,7 +95,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
             </div><p>AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。
 根本是網工的噩夢&hellip;</p>
 <hr>
@@ -111,7 +111,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
             </div><p>上面這張圖是 Gemini 的 Nano Banana 產的，看起來有點像是 transceiver RD 的桌子(?<br>
 老實說瑕疵還是不少～ 不知道哪天 AI 產圖可以達到沒瑕疵的程度</p>
 <hr>
@@ -125,7 +125,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/SONiC/installation/sonic-ais800-64o-2pcs.png" referrerpolicy="no-referrer">
             </div><p>每次看到 AIS800-64O 都不會是接滿的狀態&hellip; Transceiver 接滿的時候比一台機器還貴&hellip;</p>
 <hr>
 <p>近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件&hellip;</p>]]></description>

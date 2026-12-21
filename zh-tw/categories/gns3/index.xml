@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/categories/gns3/</link>
         <description>GNS3 - 分類 - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Sun, 12 Jul 2026 18:26:16 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/categories/gns3/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Sun, 12 Jul 2026 18:26:16 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/categories/gns3/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>GNS3 新增客製化 qcow2</title>
     <link>https://seisokeii.github.io/zh-tw/posts/gns3/how-to-add-qcow2/</link>
     <pubDate>Sun, 12 Jul 2026 18:26:16 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/gns3/how-to-add-qcow2/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/GNS3/qcow2/gns3-qcow2-page.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/GNS3/qcow2/gns3-qcow2-page.png" referrerpolicy="no-referrer">
             </div><p>感覺網工的控制欲是不是都很強啊？ 不管現在已經有很多現成的東西了，最後還是想要客製化成自己想要的形狀&hellip;
 還是說每個人都這樣？？？</p>
 <hr>
@@ -26,7 +26,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/gns3/bare-metal-installation/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/GNS3/installation/gns3-installation-page.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/GNS3/installation/gns3-installation-page.png" referrerpolicy="no-referrer">
             </div><p>用過了好多模擬器 (GNS3, EVE-ng, PNETLab, CML, packet <del>bug-it</del> tracer &hellip;) 感覺還是變色龍好用😈
 俗話說的好免錢的最貴&hellip; 但是我倒是覺得其他模擬器付費後好像服務也不是很優&hellip;</p>]]></description>
 </item>

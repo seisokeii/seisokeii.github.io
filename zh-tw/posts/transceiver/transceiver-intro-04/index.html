@@ -1,63 +1,66 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
         <title>CFP2 與 ZR Transceiver 簡介 - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/">
-  <meta property="og:site_name" content="seisokeii blog">
-  <meta property="og:title" content="CFP2 與 ZR Transceiver 簡介">
-  <meta property="og:description" content="長這麼大第一次碰到電信級的設備 我目前好像也才碩畢一年多而已 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="CFP2 與 ZR Transceiver 簡介">
+    <meta property="og:description" content="長這麼大第一次碰到電信級的設備 我目前好像也才碩畢一年多而已 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~
 每個縣市都有房且都各有一座 home datacenter 的人都知道，要把自己分散在各個縣市的機房網路串起來會是一個頭痛的問題， 尤其是自己半夜偷拉了光纜把所有機房都串在一起後會發現，好像沒辦法直接把光纖接上去 router 跟 switch 上，這樣更苦惱了。">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-07-03T15:20:21+08:00">
-    <meta property="article:modified_time" content="2026-07-04T18:22:30+08:00">
-    <meta property="article:tag" content="Transceiver">
-    <meta property="article:tag" content="SONiC">
-    <meta property="article:tag" content="Edgecore">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-07-03T15:20:21+08:00">
+        <meta property="article:modified_time" content="2026-07-04T18:22:30+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="SONiC">
+        <meta property="article:tag" content="Edgecore">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CFP2 與 ZR Transceiver 簡介">
-  <meta name="twitter:description" content="長這麼大第一次碰到電信級的設備 我目前好像也才碩畢一年多而已 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg">
+    <meta name="twitter:title" content="CFP2 與 ZR Transceiver 簡介">
+    <meta name="twitter:description" content="長這麼大第一次碰到電信級的設備 我目前好像也才碩畢一年多而已 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~
 每個縣市都有房且都各有一座 home datacenter 的人都知道，要把自己分散在各個縣市的機房網路串起來會是一個頭痛的問題， 尤其是自己半夜偷拉了光纜把所有機房都串在一起後會發現，好像沒辦法直接把光纖接上去 router 跟 switch 上，這樣更苦惱了。">
 <meta name="application-name" content="seisokeii の blog">
-<meta name="apple-mobile-web-app-title" content="seisokeii の blog">
-<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/gns3/bare-metal-installation/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "headline": "CFP2 與 ZR Transceiver 簡介",
-        "inLanguage": "zh-TW",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/transceiver\/transceiver-intro-04\/"
-        },"genre": "posts","keywords": "Transceiver, SONiC, Edgecore","wordcount":  8265 ,
-        "url": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/transceiver\/transceiver-intro-04\/","datePublished": "2026-07-03T15:20:21+08:00","dateModified": "2026-07-04T18:22:30+08:00","publisher": {
-            "@type": "Organization",
-            "name": ""},"author": {
-                "@type": "Person",
-                "name": "seisokeii"
-            },"description": ""
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || 'dark';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/gns3/bare-metal-installation/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-07-04T18:22:30+08:00","datePublished":"2026-07-03T15:20:21+08:00","genre":"posts","headline":"CFP2 與 ZR Transceiver 簡介","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg"],"inLanguage":"zh-TW","keywords":"Transceiver, SONiC, Edgecore","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/","wordCount":8265}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
 
-          applyTheme();
-          query.addEventListener('change', applyTheme);
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
         </script>
+
+        <a href="#main-content" class="skip-link">跳至主要內容</a>
 
         <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
     <div class="header-wrapper">
@@ -65,23 +68,14 @@
             <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-desktop">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-desktop">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                    <i class="fas fa-adjust" aria-hidden="true"></i>
-                </a><a href="javascript:void(0);" class="menu-item language" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-04/" selected>繁體中文</option></select>
-                </a></div>
+            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-04/" selected>繁體中文</option></select>
+                </span></div>
         </div>
     </div>
 </header><header class="mobile" id="header-mobile">
@@ -90,57 +84,65 @@
             <div class="header-title">
                 <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="選單" aria-label="選單" aria-controls="menu-mobile" aria-expanded="false">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
         <div class="menu" id="menu-mobile"><div class="search-wrapper">
-                    <div class="search mobile" id="search-mobile">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-mobile">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-mobile">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-                        取消
-                    </a>
-                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                <i class="fas fa-adjust" aria-hidden="true"></i>
-            </a><a href="javascript:void(0);" class="menu-item" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-04/" selected>繁體中文</option></select>
-                </a></div>
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">搜索文章標題或內容...</span>
+                    </button>
+                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-04/" selected>繁體中文</option></select>
+                </span></div>
     </div>
-</header><div class="search-dropdown desktop">
-        <div id="search-dropdown-desktop"></div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="搜索" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="搜索文章標題或內容..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="清空" aria-label="清空" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">取消</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋結果" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> 按 / 鍵開啟搜尋
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
     </div>
-    <div class="search-dropdown mobile">
-        <div id="search-dropdown-mobile"></div>
-    </div><main class="main">
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目錄</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">CFP2 與 ZR Transceiver 簡介</h1><div class="post-meta">
-            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/transceiver/"><i class="far fa-folder" aria-hidden="true"></i>Transceiver</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-07-03">2026-07-03</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;約 8265 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;預計閱讀 17 分鐘&nbsp;</div>
-        </div><div class="featured-image"><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg"
-        data-srcset="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg, /images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg 1.5x, /images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg 2x"
-        data-sizes="auto"
-        alt="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg"
-        title="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" /></div><div class="details toc" id="toc-static"  data-kept="">
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="CFP2 與 ZR Transceiver 簡介">CFP2 與 ZR Transceiver 簡介</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-07-03">2026-07-03</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 8265 字&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 17 分鐘&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" alt="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" title="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目錄</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
@@ -190,7 +192,7 @@
 <blockquote>
 <p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
 </blockquote>
-<h2 id="modulation">Modulation</h2>
+<h2 id="modulation"><a href="#modulation" class="header-mark" aria-labelledby="loveit-heading-9f7e30a9be220cdfbe7c619302a27210020402c7e470b4dae73a6e51908eddd4"></a><span id="loveit-heading-9f7e30a9be220cdfbe7c619302a27210020402c7e470b4dae73a6e51908eddd4">Modulation</span></h2>
 <p>這小標題&hellip; 沒錯！講到 xcver 最重要的就是 modulation 調變了。</p>
 <p>老樣子來講一下歷史演變，在很久以前主要是先出現 AM (Amplitude Modulation)，這東東也就是廣播的那個 AM，講白了就是高電壓低電壓這樣的打出來的波，對應到光就是暗與亮 (0/1)，
 這樣其實蠻容易被干擾的，當然實際沒有我講的這麼簡單還是有衍伸的技術改善 AM。</p>
@@ -204,7 +206,7 @@
 也就是 ASK / FSK / PSK。在 switch 或 router 的設定裡，我們面對的當然都是這些數位進化的產物。</p>
 <p>大致就是 AM 是很簡單成本低的方式但是抗噪性差，FM 提供比 AM 好的抗噪能力但是要求較寬的頻寬，PM 的頻寬更優於 FM 但是實作更複雜。</p>
 <p>提到數位調變，就要講一下一些術語，這些東西在 switch/router/transponder 的設定指令上應該會看見的詞彙。</p>
-<h3 id="ask--fsk--psk">ASK / FSK / PSK</h3>
+<h3 id="ask--fsk--psk"><a href="#ask--fsk--psk" class="header-mark" aria-labelledby="loveit-heading-44f7512a9d9bdd9758780da4e5cb32e3e26b134ea731eb22ea38189d940a14bc"></a><span id="loveit-heading-44f7512a9d9bdd9758780da4e5cb32e3e26b134ea731eb22ea38189d940a14bc">ASK / FSK / PSK</span></h3>
 <p>這三個對應到傳統的那三個調變，分別是 Amplitude Shift Keying (ASK)，Frequency Shift Keying (FSK)，Phase Shift Keying (PSK)。</p>
 <ul>
 <li>ASK: Amplitude Shift Keying: 改變載波(高頻正弦波)的振幅來代表不同的位元，白話就類似摩斯密碼那樣 OOK (On-Off Keying) 開跟關代表 0/1。但跟 AM 一樣抗噪能力差。</li>
@@ -213,11 +215,11 @@
 </ul>
 <p>知道這三個後會發現，相較於 FSK，PSK 在相同的訊號功率下，通常可以提供更低的誤碼率，也就是功率效率更高。
 所以可以看到光纖模組的 datasheet 上面都會出現 BPSK, QPSK 這個字眼。</p>
-<h3 id="bpsk--qpsk">BPSK / QPSK</h3>
+<h3 id="bpsk--qpsk"><a href="#bpsk--qpsk" class="header-mark" aria-labelledby="loveit-heading-899858be8c513107cb4cddd9a3ee0a897e5a7d821e7b2f385c3e80c9f6389d8d"></a><span id="loveit-heading-899858be8c513107cb4cddd9a3ee0a897e5a7d821e7b2f385c3e80c9f6389d8d">BPSK / QPSK</span></h3>
 <p>二元相移鍵控 BPSK (Binary PSK)、四元相移鍵控 QPSK (Quadrature PSK)，其實從字面上就可以看到 二元跟四元 <del>廢話XD</del></p>
 <p>BPSK 它使用兩個相隔180度的相位（像是 0° or 180°）來分別代表0/1，每個符號傳輸1個bit，反正就是很穩，對 SNR 的要求很低，適合惡劣環境，所以像是衛星通訊會考慮使用。</p>
 <p>QPSK 它使用四個離散的相位（像是 45°、135°、225°、315°）來代表 00/01/10/11，厲害的是它可以不增加頻寬的前提是 BPSK 傳輸速率的兩倍，像是光纖這樣穩定的環境當然會考慮使用這種方式才有經濟效益。</p>
-<h3 id="qam">QAM</h3>
+<h3 id="qam"><a href="#qam" class="header-mark" aria-labelledby="loveit-heading-a1d7ea07d6346fbf49174e921743e8cd787144e5ed9c19177389cd34f794d531"></a><span id="loveit-heading-a1d7ea07d6346fbf49174e921743e8cd787144e5ed9c19177389cd34f794d531">QAM</span></h3>
 <p>這個詞在無線通訊很常見呢～</p>
 <p>正交振幅調變 QAM（Quadrature Amplitude Modulation)，資訊爆炸的時代來了，那怎麼在有限的頻譜資源中壓榨出更高的傳輸效率，而 QAM 就誕生了。</p>
 <p>QAM 融合了 ASK 與 PSK 的原理，所以 QAM 不再是改變載波的單一屬性的東西了，而是同時對載波的 &ldquo;振幅&rdquo; 與 &ldquo;相位&rdquo; 進行調變。所以傳輸量就翻倍再翻倍醬子～</p>
@@ -227,25 +229,9 @@
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" title="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-sub-html="<h2>QAM 星座圖</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg, /images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg 1.5x, /images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" />
-            </a><figcaption class="image-caption">QAM 星座圖</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" title="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-sub-html="<h2>QAM 星座圖</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" alt="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" loading="lazy" decoding="async" /></a><figcaption class="image-caption">QAM 星座圖</figcaption>
             </figure>
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" title="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-sub-html="<h2>QuantifiPhotonics 產品 White Paper 中截圖的</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png, /images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png 1.5x, /images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" />
-            </a><figcaption class="image-caption">QuantifiPhotonics 產品 White Paper 中截圖的</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" title="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-sub-html="<h2>QuantifiPhotonics 產品 White Paper 中截圖的</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" alt="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">QuantifiPhotonics 產品 White Paper 中截圖的</figcaption>
             </figure>
     </div>
 </div>
@@ -270,19 +256,19 @@
 <blockquote>
 <p>當科學家腦袋是不是要容易 ㄆㄧㄚˇ 一下才會有靈感然後發明新東西呀？？？</p>
 </blockquote>
-<h2 id="fec">FEC</h2>
+<h2 id="fec"><a href="#fec" class="header-mark" aria-labelledby="loveit-heading-c129fcea4fcda30773bdb01e5581287eafd261aed5e03f8829b859f8be8ff887"></a><span id="loveit-heading-c129fcea4fcda30773bdb01e5581287eafd261aed5e03f8829b859f8be8ff887">FEC</span></h2>
 <p>不管訊號多好，都是會被外在因素消磨掉的 <del>跟人的耐心一樣</del><br>
 這時候就是需要有方法來善後了，也就是熟悉的糾錯方法～</p>
 <p>在糾錯之前 DSP 主要會用 CD、PMD、CPE 三種方式去修正感光元件收到的爛訊號。</p>
 <p>大致流程是，感光元件收到 Analog 訊號後，會先透過 ADC (類比數位轉換器) 把它切成 Digital 數位訊號。接著就輪到 DSP 來變魔法 (CD/PMD/CPE) 修圖，最後才交給 FEC 演算法去進行最終的錯字糾正。</p>
-<h3 id="cd-chromatic-dispersion">CD (Chromatic Dispersion)</h3>
+<h3 id="cd-chromatic-dispersion"><a href="#cd-chromatic-dispersion" class="header-mark" aria-labelledby="loveit-heading-5c7b7c4a6768a65eafda46ca47998f7735c2adf41c018715aeec82237d741c8d"></a><span id="loveit-heading-5c7b7c4a6768a65eafda46ca47998f7735c2adf41c018715aeec82237d741c8d">CD (Chromatic Dispersion)</span></h3>
 <p>你一定聽過三稜鏡可以把白光折射成彩虹，說的就是不同頻率的光跑的速度不一樣。
 打出去的一個光脈衝（代表一個位元），其實是由極微小的一小段頻帶組成的。當這個脈衝在光纖裡跑了幾百公里後，跑得快的頻率會跑到前面，跑得慢的頻率會落在後面。
 原本一個方方正正的訊號，到了接收端就會被「拉長、糊掉」，甚至跟下一個訊號疊在一起（這叫符號間干擾 ISI)。</p>
 <p>在過去其實有個東西叫做色散補償光纖 (DCF)，這就是用來把跑的慢的光拉快用的，不過我沒實際用過就是了QQ</p>
 <p>現在的 DSP 裡面的 FIR 會去把這件事情做掉，因為光纖的色散係數是固定的（像是每公里差多少皮秒），DSP 只要知道這條光纖有多長，它就能寫出一個反向的數學公式，
 故意把跑得快的訊號延遲，把跑得慢的訊號提早。經過矩陣運算後，原本拉稀般的大便般訊號瞬間收斂，變回完美的一束光(?</p>
-<h3 id="pmd-polarization-mode-dispersion">PMD (Polarization Mode Dispersion)</h3>
+<h3 id="pmd-polarization-mode-dispersion"><a href="#pmd-polarization-mode-dispersion" class="header-mark" aria-labelledby="loveit-heading-5532841ed90260decda3d52b512cbfd8d11108aa1095a03f686f9e48c14e9060"></a><span id="loveit-heading-5532841ed90260decda3d52b512cbfd8d11108aa1095a03f686f9e48c14e9060">PMD (Polarization Mode Dispersion)</span></h3>
 <p>之前提到的 DP/PM，打個譬喻就像是 X 軸和 Y 軸那樣兩條獨立的高速公路。
 理想中，光纖是完美的圓柱體。但現實中，光纖可能會因為製造瑕疵、被彎折、甚至是外面的風吹日曬熱脹冷縮，變成稍微橢圓形的。
 這會導致兩個嚴重的後果：</p>
@@ -293,14 +279,14 @@
 <p>DSP 裡面有一個被稱為蝴蝶結構 (Butterfly Structure) 的動態濾波器。
 它不像 CD 是套用固定公式，PMD 補償是動態的，它會無時無刻監控收到訊號的誤差，用機器學習裡常見的演算法(像是 CMA 盲目均衡演算法)，
 以毫秒級的速度動態調整濾波器參數，把混在一起的 X 和 Y 軸訊號拆開拆乾淨。</p>
-<h3 id="cpe-carrier-phase-estimation">CPE (Carrier Phase Estimation)</h3>
+<h3 id="cpe-carrier-phase-estimation"><a href="#cpe-carrier-phase-estimation" class="header-mark" aria-labelledby="loveit-heading-6e66107ff0edfff7c8d308eedf4a7b0294ba086d82fcd183fef42e4d6d567404"></a><span id="loveit-heading-6e66107ff0edfff7c8d308eedf4a7b0294ba086d82fcd183fef42e4d6d567404">CPE (Carrier Phase Estimation)</span></h3>
 <p>既然我們用的是 QAM / PSK (相位調變)，那接收端要知道現在是 45度 還是 135度，在相干接收器裡面，有一顆雷射叫做本地振盪器 (Local Oscillator, LO)，它就是那把量角器。
 但問題來了，發射端的雷射跟接收端的雷射，是兩顆獨立的物理元件。它們的頻率不可能完全一模一樣，而且雷射先天會有相位雜訊 (Phase Noise)，
 如果頻率差了一點點，你收到的 QAM 星座圖就不會是乖乖停在原地的 16 個點，而是會像 OIIAI 一樣瘋狂旋轉~</p>
 <p>CPE 它會去分析這個正在旋轉的星座圖，算出它旋轉的速度和角度(頻率偏移與相位雜訊)，然後在數位空間裡把它反向轉回來！</p>
 <p>以上三個讓 DSP 就像是魔法師一樣，先用 CD 補償，把時間軸上的殘影收束，再用 PMD 補償，把 X 與 Y 軸的糾纏解開，最後用 CPE，把旋轉的相位牢牢鎖定。
 做完後這才交給下一站的 FEC 去做最後的錯字校對。</p>
-<h3 id="hd-fec--sd-fec">HD-FEC / SD-FEC</h3>
+<h3 id="hd-fec--sd-fec"><a href="#hd-fec--sd-fec" class="header-mark" aria-labelledby="loveit-heading-265f0f4721e784df1826892acf1fc38b3ef61bb70f8b9541c6232e8a5865c830"></a><span id="loveit-heading-265f0f4721e784df1826892acf1fc38b3ef61bb70f8b9541c6232e8a5865c830">HD-FEC / SD-FEC</span></h3>
 <ul>
 <li>HD: Hard Decision FEC</li>
 <li>SD: Soft Decision FEC</li>
@@ -308,7 +294,7 @@
 <p>HD 白話解釋：這是老派的作法。接收端的晶片看到一個電壓，它只做一翻兩瞪眼的決定，大於 0.5 就是 1，小於 0.5 就是 0。</p>
 <p>SD 就是晶片不再只給 0 或 1，而是會多一個信心指數，像是這個訊號我判斷是 1，但我只有 60% 的把握；另一個訊號我也是 1，但我有 99% 的把握。</p>
 <p>想想也合理，最一開始的東西就是最簡單的想法，不過在速率越來越快後，這樣的方式肯定不夠用，量大引起質變呀～</p>
-<h3 id="c-fec--o-fec">C-FEC / O-FEC</h3>
+<h3 id="c-fec--o-fec"><a href="#c-fec--o-fec" class="header-mark" aria-labelledby="loveit-heading-a57921e65bd1da6c09e4129657c22df671f7e0f630abc313a3e044c49fcb5f89"></a><span id="loveit-heading-a57921e65bd1da6c09e4129657c22df671f7e0f630abc313a3e044c49fcb5f89">C-FEC / O-FEC</span></h3>
 <p>C / O 分別是指 Concatenated FEC, OpenROADM FEC。</p>
 <p>進入了 400G 世代，各大廠商發現大家各搞各的 SD-FEC，導致 A 牌模組跟 B 牌模組根本無法互通。為了解決這個問題，業界誕生了兩大主流 FEC 標準。</p>
 <p>C-FEC 這是由 OIF 400ZR 組織制定的標準。它的目的是讓資料中心互連 (DCI) 能夠便宜、省電、且跨廠牌互通。
@@ -319,7 +305,7 @@
 通常用在 400G ZR+ 或是 CFP2-DCO 這種大型模組上，用來跨越好幾個縣市、甚至跑 500~1000 公里的長途骨幹網。</p>
 <p>跑短途的 400ZR，裝上輕量級的 C-FEC，省電且足夠安全。
 跑長途的 ZR+ 或 CFP2，換上重量級的 O-FEC (SD-FEC)，雖然耗電，但能保證訊號在幾百公里的消磨後依然毫髮無傷。</p>
-<h2 id="grid--dwdm">Grid &amp; DWDM</h2>
+<h2 id="grid--dwdm"><a href="#grid--dwdm" class="header-mark" aria-labelledby="loveit-heading-bca82ffbbe4a58e18599f14b3046118bf0615b0887bf96bd61f54499b51f44b2"></a><span id="loveit-heading-bca82ffbbe4a58e18599f14b3046118bf0615b0887bf96bd61f54499b51f44b2">Grid &amp; DWDM</span></h2>
 <p>前面提到的都是怎麼把資料變成光(QAM)，那傳輸需要通道呀，這時候一個殘酷的物理問題來了，因為加了這麼多嗚欸某欸，光譜的寬度變得超級寬<del>跟我的腰一樣</del>
 這邊講的寬就要提到大學資工工程數學這門課中那位赫赫有名的傅立葉了XD</p>
 <p>傅立葉說過 &ldquo;你在時間上變化的速度越快，你在頻率空間上佔用的範圍就越寬。&rdquo;</p>
@@ -331,10 +317,10 @@
 在之前介紹 xcver 文章提到的 WDM 就是 &ldquo;怎麼在單一光纖上同時傳輸多路不同的光信號(如何使用不同波長)&quot;，那其中的 DWDM 就是「高密度」波長多工，也就是把光纖的頻寬切成超級多個極窄的車道。(色散少的那段)，
 要如何在那一段空間中切出許多通道，頻率/波長的距離的切法就很重要了，這個距離也就是 Grid。</p>
 <p>Grid 定義了絕對的中心座標（例如 193.10THz）以及每個車道的寬度。MUX 廠商照著 Grid 去挖閘門，網工照著 Grid 去設定 Switch 上的雷射頻率（Channel），這樣兩邊才能完美對接。</p>
-<h3 id="fixed-grid">Fixed Grid</h3>
+<h3 id="fixed-grid"><a href="#fixed-grid" class="header-mark" aria-labelledby="loveit-heading-4e7c127961cc2da2c56103d199d355d666d29f1792383e8766da33674ae8b0ac"></a><span id="loveit-heading-4e7c127961cc2da2c56103d199d355d666d29f1792383e8766da33674ae8b0ac">Fixed Grid</span></h3>
 <p>在以前像是 100G 的時代，訊號都瘦瘦的(Baud小)，所以 ITU-T 就像畫停車格一樣，把光譜切成一個一個固定大小的格子，最常見的就是 50GHz 或 100GHz 為一格。
 那 100G 的訊號寬度大概才 30 幾 GHz，停進 50GHz 的 MUX 閘門裡簡直游刃有餘。</p>
-<h3 id="flex-grid">Flex Grid</h3>
+<h3 id="flex-grid"><a href="#flex-grid" class="header-mark" aria-labelledby="loveit-heading-1dc00f69d1f81a8901972a5725f2e5cc2dd9d647593c909868bfe1ebd403741c"></a><span id="loveit-heading-1dc00f69d1f81a8901972a5725f2e5cc2dd9d647593c909868bfe1ebd403741c">Flex Grid</span></h3>
 <p>但時代變了，像是 400G ZR (16QAM) 的寬度高達 69 GHz 啊！
 如果你硬要把這台 69 GHz 的大卡車，開進傳統 50 GHz 的 Fixed Grid 閘門裡&hellip; 阿嬤來了都沒用。</p>
 <p>那如果我給 100GHz 去跑 400G 又浪費掉了約 30 GHz 的頻寬，所以 Flex Grid 就應運而生了。</p>
@@ -342,15 +328,7 @@
 <p>這邊來看一下 CFP2 的 datasheet，剛好手上有 200G CFP2~</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" title="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-sub-html="<h2>200G CFP2 datasheet</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png, /images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png 1.5x, /images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" />
-            </a><figcaption class="image-caption">200G CFP2 datasheet</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" title="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-sub-html="<h2>200G CFP2 datasheet</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" alt="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">200G CFP2 datasheet</figcaption>
             </figure>
     </div>
 </div>
@@ -371,7 +349,7 @@
 </ul>
 <p>有個有趣的點就是其實</p>
 <p>其實到這裡應該就差不多可以理解 ZR/CFP2 這種長距離傳輸的 xcver 背後原理了，再深入的話就另請高人ＱＱ</p>
-<h3 id="有趣的小發現">有趣的小發現</h3>
+<h3 id="有趣的小發現"><a href="#%e6%9c%89%e8%b6%a3%e7%9a%84%e5%b0%8f%e7%99%bc%e7%8f%be" class="header-mark" aria-labelledby="loveit-heading-a24c3f7d1ec7b2f070dd4058199f015d558c7acd7066661a9a495d8df81c3270"></a><span id="loveit-heading-a24c3f7d1ec7b2f070dd4058199f015d558c7acd7066661a9a495d8df81c3270">有趣的小發現</span></h3>
 <p>在找這些資料時發現很酷的就是一個 CFP2/ZR 只能打出一束光(只有一種顏色)&hellip;
 誒不對捏！那這樣我幹嘛還需要 DWDM 切成這麼多種頻率(顏色)的光 0.0</p>
 <p>有個方法可以實現多種頻率同時在一條光纖容納不同頻率的光，就是買一堆 CFP2 然後每個 CFP2 打出對應波長的光，最後再由一個 MUX 把所有不同顏色的光塞在一條光纖中。</p>
@@ -381,29 +359,21 @@
 <p>如果這個難點可以克服的話，那說不定一顆 CFP2 假設可以打 64 個頻道，總容量高達 64×400G=25.6 Tbps 哇！恭喜發明出了 25.6Tbps 的 xcver XD</p>
 <p>BTW. CPO 說不定可以來解決這個問題呦～</p>
 <p>那回來為什麼還需要 DWDM? 目前應該是光纖海纜站那邊會用到吧，畢竟全球網際網路的命脈再貴也花得下去～</p>
-<p>我的想法是在海纜登陸站那裡面應該會有一台專門 <a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreffer ">MUX 光的機器</a>，把一堆不同頻率的光塞到同一個海纜光纖中，這樣才是極致的使用那條光纖吧。
+<p>我的想法是在海纜登陸站那裡面應該會有一台專門 <a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreferrer ">MUX 光的機器</a>，把一堆不同頻率的光塞到同一個海纜光纖中，這樣才是極致的使用那條光纖吧。
 然後海纜中間再透過 EDFA (摻鉺光纖放大器)，這個鉺離子可以把光給訊號不管好與壞的去放大，讓光有能量繼續跑。</p>
-<p>嘿嘿～ 那另一個問題又來了，EDFA 這個放大器不是被動元件是要<a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreffer ">供電的</a>，但是海纜這麼遠電阻不就把電壓都消耗光了嗎，更別說電是需要湊成一個回路&hellip;</p>
+<p>嘿嘿～ 那另一個問題又來了，EDFA 這個放大器不是被動元件是要<a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreferrer ">供電的</a>，但是海纜這麼遠電阻不就把電壓都消耗光了嗎，更別說電是需要湊成一個回路&hellip;</p>
 <p>目前看到 wiki 是寫說 <code>&quot;Typically both ends share the current generation with one end providing a positive voltage and the other a negative voltage. A virtual earth point exists roughly halfway along the cable under normal operation.&quot;</code></p>
 <p>翻譯: 通常兩端一起發電，一端給正電壓，另一端給負電壓。在正常運作下，電纜大約一半的地方會存在一個「虛擬接地點 (Virtual earth point)」。</p>
 <p>白話文就是：從台灣打 7500V 出去，一路掉電壓，到了太平洋正中央剛好變成 0V，然後一路變成負電壓到達美國，最後透過海水流回台灣完成迴路！</p>
-<p>那再看到<a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreffer ">這篇論文</a>，開頭就直接寫到 <code>sea/seabed-return</code> 也就是使用海水接地迴路&hellip; 真的滿神奇的，都不知道是不是在唬爛&hellip;</p>
+<p>那再看到<a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreferrer ">這篇論文</a>，開頭就直接寫到 <code>sea/seabed-return</code> 也就是使用海水接地迴路&hellip; 真的滿神奇的，都不知道是不是在唬爛&hellip;</p>
 <p>以上是查資料中發現的很好玩的小知識，如果未來有認識相關行業的人我再來仔細問問看能不能寫一篇來分享～</p>
-<h2 id="實際設定與操作">實際設定與操作</h2>
+<h2 id="實際設定與操作"><a href="#%e5%af%a6%e9%9a%9b%e8%a8%ad%e5%ae%9a%e8%88%87%e6%93%8d%e4%bd%9c" class="header-mark" aria-labelledby="loveit-heading-6e3a9a02c2e7b034a709c309da79f35925d0c67c68bcbe8c98b9d3e82b0c5420"></a><span id="loveit-heading-6e3a9a02c2e7b034a709c309da79f35925d0c67c68bcbe8c98b9d3e82b0c5420">實際設定與操作</span></h2>
 <p>我就是那種沒有試過就不信的人，所以這邊我就簡單做個小實驗。</p>
-<h3 id="amx3200-with-csr440">AMX3200 With CSR440</h3>
+<h3 id="amx3200-with-csr440"><a href="#amx3200-with-csr440" class="header-mark" aria-labelledby="loveit-heading-92a75cf0fb821e0b36f182f4f7b9c731b183437f7db9873976c54435a7d1f03e"></a><span id="loveit-heading-92a75cf0fb821e0b36f182f4f7b9c731b183437f7db9873976c54435a7d1f03e">AMX3200 With CSR440</span></h3>
 <p>簡單接了一下，透過這樣最簡單的接法來知道說 AMX3200 這種 transponder 實際在做什麼。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" title="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-sub-html="<h2>AMX3200 with CSR440 Topology</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png, /images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png 1.5x, /images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" />
-            </a><figcaption class="image-caption">AMX3200 with CSR440 Topology</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" title="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-sub-html="<h2>AMX3200 with CSR440 Topology</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" alt="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">AMX3200 with CSR440 Topology</figcaption>
             </figure>
     </div>
 </div>
@@ -411,11 +381,13 @@
 <p>大致說明一下怎麼回事，
 目前實體拓樸是把兩台 CSR440 的 100G QSFP28 接入到 AMX3200 的第一個 QSFP28 上，AMX3200 左右兩個 SLED 卡板的 CFP2-1 loopback 對接。</p>
 <p>設定的部分 CSR440 的 QSFP 設定成 L3 interface，AMX3200 的部分就是對兩個 SLED 去做第一孔 QSFP28 mapping 到 CFP2-1。</p>
-<div class="code-block code-line-numbers" style="counter-reset: code-block 0">
+<div class="code-block" style="counter-reset: code-block 0">
     <div class="code-header language-shell">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="false" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">RU32-CSR440&gt;show ip int b
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="s1">&#39;*&#39;</span> - address is assigned by dhcp client
@@ -450,11 +422,13 @@
 </span></span><span class="line"><span class="cl"><span class="m">2</span> packets transmitted, <span class="m">2</span> received, 0% packet loss, <span class="nb">time</span> 999ms
 </span></span><span class="line"><span class="cl">rtt min/avg/max/mdev <span class="o">=</span> 0.870/0.927/0.985/0.057 ms
 </span></span><span class="line"><span class="cl">RU32-CSR440&gt;</span></span></code></pre></div></div>
-<div class="code-block code-line-numbers" style="counter-reset: code-block 0">
+<div class="code-block" style="counter-reset: code-block 0">
     <div class="code-header language-shell">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="false" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">RU33-CSR440&gt;show ip int b
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="s1">&#39;*&#39;</span> - address is assigned by dhcp client
@@ -493,34 +467,18 @@
 <p>看到這個 ping 截圖後應該會發現，AMX3200 其實可以看成一個很長的光纖線，它不會做任何的 packet switch 還啥的操作，就是左手進右手出這樣而已。(當然還有一些功能我這邊就不多提了)</p>
 <p>那 AMX3200 有個限制就是你單看一個 SLED (卡板)，會有兩個 CFP2 跟八個 QSFP28，其實 QSFP28 又分成左四又四，左四對應到 CFP2-1，右四對應到 CFP2-2，這樣剛剛好可以吃滿 CFP2 的 400G (100G * 4 QSFP28)。</p>
 <p>其實公司還有一個產品叫做 OWS (Optical Wavelength Switch)，這個改天有機會我再來寫一篇介紹一下，因為這個會需要搭配到 ZR transceiver~</p>
-<h3 id="zr-transceiver">ZR transceiver</h3>
+<h3 id="zr-transceiver"><a href="#zr-transceiver" class="header-mark" aria-labelledby="loveit-heading-b209d20bfe7b71a7f2e452b8660fd22b1ebce9dbb1be78f56b096407fce04347"></a><span id="loveit-heading-b209d20bfe7b71a7f2e452b8660fd22b1ebce9dbb1be78f56b096407fce04347">ZR transceiver</span></h3>
 <p>那最後還是要來看一下網工比較常接觸到的 ZR 唄～</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-sub-html="<h2>實際兩個 port 對接 Eth48&lt;-&gt;Eth52</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png, /images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png 1.5x, /images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" />
-            </a><figcaption class="image-caption">實際兩個 port 對接 Eth48&lt;-&gt;Eth52</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-sub-html="<h2>實際兩個 port 對接 Eth48&lt;-&gt;Eth52</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" alt="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">實際兩個 port 對接 Eth48&lt;-&gt;Eth52</figcaption>
             </figure>
     </div>
 </div>
 <p>這邊要提醒一下，不管是什麼速度的 ZR 拿到後請先不要直接對接送光，防止的是 TX power 過大而超過 RX power 能接受的最大值，超過了會直接燒壞 RX 端(請不要太依賴硬體保護機制嘿)。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" title="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-sub-html="<h2>ZR EEPROM threshold</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png, /images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png 1.5x, /images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" />
-            </a><figcaption class="image-caption">ZR EEPROM threshold</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" title="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-sub-html="<h2>ZR EEPROM threshold</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" alt="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ZR EEPROM threshold</figcaption>
             </figure>
     </div>
 </div>
@@ -528,30 +486,14 @@
 <p>然後其實 ZR 主要的就是調整他的 Frequency(wavelength)、TX Power 而已。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" title="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-sub-html="<h2>SONiC 中設定 Frequency 與 Grid 指令</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png, /images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png 1.5x, /images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" />
-            </a><figcaption class="image-caption">SONiC 中設定 Frequency 與 Grid 指令</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" title="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-sub-html="<h2>SONiC 中設定 Frequency 與 Grid 指令</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" alt="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SONiC 中設定 Frequency 與 Grid 指令</figcaption>
             </figure>
     </div>
 </div>
 <p>其實設定 Frequency Grid 這裡是已經幫忙做好轉換了，有的 NOS 會要你填入一個 offset 值，那這個 offset 其實是需要去參考 CMIS 文件的轉換公式的。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" title="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-sub-html="<h2>CMIS 5.4 文件中計算 Frequency 公式</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png, /images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png 1.5x, /images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" />
-            </a><figcaption class="image-caption">CMIS 5.4 文件中計算 Frequency 公式</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" title="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-sub-html="<h2>CMIS 5.4 文件中計算 Frequency 公式</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" alt="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">CMIS 5.4 文件中計算 Frequency 公式</figcaption>
             </figure>
     </div>
 </div>
@@ -561,15 +503,7 @@
 <p>手算有點麻煩就是了~</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-sub-html="<h2>800G IHS OSFP ZR 溫度</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png"
-                    data-srcset="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png, /images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png 1.5x, /images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" />
-            </a><figcaption class="image-caption">800G IHS OSFP ZR 溫度</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-sub-html="<h2>800G IHS OSFP ZR 溫度</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" alt="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">800G IHS OSFP ZR 溫度</figcaption>
             </figure>
     </div>
 </div>
@@ -577,23 +511,23 @@
 <p>剛好有做完一個 24 小時的打流量測試，測試後撈了一下溫度變化(15:00 之前的是還在打流量)，可以看到其實 IHS 有散熱鰭片的 OSFP ZR 還是一樣超燙，那真的可以煎雞蛋了。</p>
 <p>好啦，寫到目前 transceiver 的部分應該可以告個段落了，幾乎網工該要有的知識都已經有了，接下來要來寫一些 AI datacenter 的分享了，畢竟自己算是在做 AI DC 架構規劃的工作XD</p>
 <hr>
-<h2 id="reference-參考文章">Reference 參考文章</h2>
+<h2 id="reference-參考文章"><a href="#reference-%e5%8f%83%e8%80%83%e6%96%87%e7%ab%a0" class="header-mark" aria-labelledby="loveit-heading-e5870429db55c31fdbce5483ce868515a07c495bd71b33977384f2eccd688f6d"></a><span id="loveit-heading-e5870429db55c31fdbce5483ce868515a07c495bd71b33977384f2eccd688f6d">Reference 參考文章</span></h2>
 <p>非常感謝以下博主讓小弟可以參考～</p>
 <ul>
-<li><a href="https://info.support.huawei.com/info-finder/encyclopedia/zh/QAM.html" target="_blank" rel="noopener noreffer ">什么是QAM？</a></li>
-<li><a href="https://www.ultrontek.com/news_detail/evolution-of-rf-modulation-techniques" target="_blank" rel="noopener noreffer ">從AM到6G：一文看懂無線調變技術的演進、應用與未來 | 包含QAM/OFDM詳解</a></li>
-<li><a href="https://www.youtube.com/watch?v=1asY7-NZ93g" target="_blank" rel="noopener noreffer ">Quadrature Amplitude Modlation (QAM): Explained</a></li>
-<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m-configuring-400g-digital-coherent-optics.html" target="_blank" rel="noopener noreffer ">Chapter: Configuring 400G Digital Coherent Optics</a></li>
-<li><a href="https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E4%BA%A4%E5%B9%85%E5%BA%A6%E8%B0%83%E5%88%B6" target="_blank" rel="noopener noreffer ">正交振幅調變 維基百科</a></li>
-<li><a href="https://exdbm.com/article-detail/BOAd14wW" target="_blank" rel="noopener noreffer ">可调光源Tunable Laser/Sweeping Laser相关技术</a></li>
-<li><a href="https://cdn.quantifiphotonics.com/20240501154320/QP_AppNote_Selecting_OMA_v1.3.pdf" target="_blank" rel="noopener noreffer ">QantifiPhotonics 示波器 White Paper</a></li>
-<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreffer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
-<li><a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreffer ">Ground-Return Parameters of Submarine Cables Buried in the Seabed</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Submarine_communications_cable" target="_blank" rel="noopener noreffer ">Submarine communications cable</a></li>
-<li><a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreffer ">Power Feed Equipment (PFE) - Spellman</a></li>
-<li><a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreffer ">6500 Series - Ciena</a></li>
+<li><a href="https://info.support.huawei.com/info-finder/encyclopedia/zh/QAM.html" target="_blank" rel="noopener noreferrer ">什么是QAM？</a></li>
+<li><a href="https://www.ultrontek.com/news_detail/evolution-of-rf-modulation-techniques" target="_blank" rel="noopener noreferrer ">從AM到6G：一文看懂無線調變技術的演進、應用與未來 | 包含QAM/OFDM詳解</a></li>
+<li><a href="https://www.youtube.com/watch?v=1asY7-NZ93g" target="_blank" rel="noopener noreferrer ">Quadrature Amplitude Modlation (QAM): Explained</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m-configuring-400g-digital-coherent-optics.html" target="_blank" rel="noopener noreferrer ">Chapter: Configuring 400G Digital Coherent Optics</a></li>
+<li><a href="https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E4%BA%A4%E5%B9%85%E5%BA%A6%E8%B0%83%E5%88%B6" target="_blank" rel="noopener noreferrer ">正交振幅調變 維基百科</a></li>
+<li><a href="https://exdbm.com/article-detail/BOAd14wW" target="_blank" rel="noopener noreferrer ">可调光源Tunable Laser/Sweeping Laser相关技术</a></li>
+<li><a href="https://cdn.quantifiphotonics.com/20240501154320/QP_AppNote_Selecting_OMA_v1.3.pdf" target="_blank" rel="noopener noreferrer ">QantifiPhotonics 示波器 White Paper</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
+<li><a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreferrer ">Ground-Return Parameters of Submarine Cables Buried in the Seabed</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Submarine_communications_cable" target="_blank" rel="noopener noreferrer ">Submarine communications cable</a></li>
+<li><a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreferrer ">Power Feed Equipment (PFE) - Spellman</a></li>
+<li><a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreferrer ">6500 Series - Ciena</a></li>
 </ul>
-</div><div class="post-footer" id="post-footer">
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
@@ -602,37 +536,38 @@
         <div class="post-info-line">
             <div class="post-info-md"></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介" data-hashtags="Transceiver,SONiC,Edgecore"><i class="fab fa-x-twitter" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介"><i class="fab fa-threads" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介" data-description=""><i class="fab fa-diaspora" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2ftransceiver%2ftransceiver-intro-04%2f&amp;text=CFP2%20%e8%88%87%20ZR%20Transceiver%20%e7%b0%a1%e4%bb%8b" target="_blank" title="分享到 Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></span>
+                <span><button type="button" class="link-like" title="分享到 X" aria-label="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介" data-hashtags="Transceiver,SONiC,Edgecore"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="分享到 Threads" aria-label="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="分享到 Diaspora" aria-label="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" data-title="CFP2 與 ZR Transceiver 簡介" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2ftransceiver%2ftransceiver-intro-04%2f&amp;text=CFP2%20%e8%88%87%20ZR%20Transceiver%20%e7%b0%a1%e4%bb%8b" target="_blank" title="分享到 Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
             </div>
         </div>
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/zh-tw/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a>,&nbsp;<a href="/zh-tw/tags/edgecore/">Edgecore</a></section>
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/zh-tw/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a>,&nbsp;<a href="/zh-tw/tags/edgecore/">Edgecore</a></section>
         <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">主頁</a></span>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">首頁</a></span>
         </section>
     </div>
 
-    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-03/" class="prev" rel="prev" title="Transceiver 與 SONiC 互動"><i class="fas fa-angle-left" aria-hidden="true"></i>Transceiver 與 SONiC 互動</a>
-            <a href="/zh-tw/posts/gns3/bare-metal-installation/" class="next" rel="next" title="GNS3 Bare Metal 安裝">GNS3 Bare Metal 安裝<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-03/" class="prev" rel="prev" title="Transceiver 與 SONiC 互動"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Transceiver 與 SONiC 互動</a>
+            <a href="/zh-tw/posts/gns3/bare-metal-installation/" class="next" rel="next" title="GNS3 Bare Metal 安裝">GNS3 Bare Metal 安裝<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
 </div>
-<div id="comments"><div id="disqus_thread" class="comment"></div><noscript>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
-            </noscript></div></article></div>
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
-                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到頂部">
-                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
             </a>
         </div>
 
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
-                <i class="fas fa-comment" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://.disqus.com/embed.js" defer></script><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="/lib/lunr/lunr.stemmer.support.min.js"></script><script src="/lib/lunr/lunr.zh.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config={"comment":{},"search":{"highlightTag":"em","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};</script><script src="/js/theme.js"></script></body>
+        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>

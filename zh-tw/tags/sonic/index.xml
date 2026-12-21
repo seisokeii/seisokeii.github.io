@@ -4,14 +4,14 @@
         <link>https://seisokeii.github.io/zh-tw/tags/sonic/</link>
         <description>SONiC - 標籤 - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-TW</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/sonic/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/zh-tw/tags/sonic/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>CFP2 與 ZR Transceiver 簡介</title>
     <link>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/</link>
     <pubDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</pubDate>
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
             </div><p>長這麼大第一次碰到電信級的設備 <del>我目前好像也才碩畢一年多而已</del>
 圖片上插了四個 200G CFP2 跟三支 400G ZR，好貴好貴~</p>
 <hr>
@@ -25,7 +25,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
             </div><p>AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。
 根本是網工的噩夢&hellip;</p>
 <hr>
@@ -41,7 +41,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/SONiC/installation/sonic-ais800-64o-2pcs.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/SONiC/installation/sonic-ais800-64o-2pcs.png" referrerpolicy="no-referrer">
             </div><p>每次看到 AIS800-64O 都不會是接滿的狀態&hellip; Transceiver 接滿的時候比一台機器還貴&hellip;</p>
 <hr>
 <p>近期很常遇到說不會安裝 SONiC 的人，想說就寫了一篇教學以後省得每次在傳教學文件&hellip;</p>]]></description>
@@ -53,10 +53,10 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/sonic/sonic-kvm-init-setup/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/SONiC/community-init-gns3/sonic-preview01.png" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/SONiC/community-init-gns3/sonic-preview01.png" referrerpolicy="no-referrer">
             </div><p>上面這張圖就只是為了驗證一些概念而接上去的一個小小的 Lab 而已QQ</p>
 <hr>
-<p>在 EVE-NG 或 GNS3 模擬器中跑 <a href="https://sonic.software/" target="_blank" rel="noopener noreffer ">SONiC KVM image</a>，在開機後都會留下一大堆設定，每次拉一台新機器開機就要拔掉一堆設定有夠惱人。</p>]]></description>
+<p>在 EVE-NG 或 GNS3 模擬器中跑 <a href="https://sonic.software/" target="_blank" rel="noopener noreferrer ">SONiC KVM image</a>，在開機後都會留下一大堆設定，每次拉一台新機器開機就要拔掉一堆設定有夠惱人。</p>]]></description>
 </item>
 <item>
     <title>Open Network Install Environment (ONIE) How to build?</title>
@@ -65,7 +65,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/onie/onie-build/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-dev-machine.jpeg" referrerpolicy="no-referrer">
             </div><p>上面這張圖是窩在開發用的機器，長得有點像是 1U 的 N3k 誒XD</p>
 <hr>
 <p>繼上一篇 <code>ONIE 白話文簡介</code> ，來稍微分享一下 ONIE 這東東是怎麼 build 起來的唄！</p>
@@ -78,7 +78,7 @@
     <author>Noway@bimbimbambam (seisokeii)</author>
     <guid>https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/</guid>
     <description><![CDATA[<div class="featured-image">
-                <img src="/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
+                <img src="https://seisokeii.github.io/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
             </div><p>上面這張圖是叫 Gemini 產的，說想要一張日本 ONIE 的圖，結果就變這樣了XD</p>
 <hr>
 <p>用過 whitebox 交換機應該加減都會知道 Open Network Install Environment 這東東吧！<br>

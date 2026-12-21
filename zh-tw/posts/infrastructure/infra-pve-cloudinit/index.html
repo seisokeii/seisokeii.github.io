@@ -1,60 +1,63 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
         <title>Proxmox Cloud Init 製作 VM Template - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/">
-  <meta property="og:site_name" content="seisokeii blog">
-  <meta property="og:title" content="Proxmox Cloud Init 製作 VM Template">
-  <meta property="og:description" content="這台速度很快喔 這樣太危險～ 飛太遠～ 總是有酷酷的玩具可以玩好開心的。直接來兩張 BF3，兩張 CX7, 一張 CX8 可惜的是還有一張 CX8 不知道插哪跟另一張 BF3 加強版，測試就是這麼重成本QQ">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-11-13T14:17:12+08:00">
-    <meta property="article:modified_time" content="2026-11-13T15:51:13+08:00">
-    <meta property="article:tag" content="Infrastructure">
-    <meta property="article:tag" content="Proxmox">
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="Proxmox Cloud Init 製作 VM Template">
+    <meta property="og:description" content="這台速度很快喔 這樣太危險～ 飛太遠～ 總是有酷酷的玩具可以玩好開心的。直接來兩張 BF3，兩張 CX7, 一張 CX8 可惜的是還有一張 CX8 不知道插哪跟另一張 BF3 加強版，測試就是這麼重成本QQ">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-11-13T14:17:12+08:00">
+        <meta property="article:modified_time" content="2026-12-21T16:14:35+08:00">
+        <meta property="article:tag" content="Infrastructure">
+        <meta property="article:tag" content="Proxmox">
+    <meta property="og:image" content="https://seisokeii.github.io/images/infrastructure/infra-server-rear-nics.jpeg">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Proxmox Cloud Init 製作 VM Template">
-  <meta name="twitter:description" content="這台速度很快喔 這樣太危險～ 飛太遠～ 總是有酷酷的玩具可以玩好開心的。直接來兩張 BF3，兩張 CX7, 一張 CX8 可惜的是還有一張 CX8 不知道插哪跟另一張 BF3 加強版，測試就是這麼重成本QQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/infrastructure/infra-server-rear-nics.jpeg">
+    <meta name="twitter:title" content="Proxmox Cloud Init 製作 VM Template">
+    <meta name="twitter:description" content="這台速度很快喔 這樣太危險～ 飛太遠～ 總是有酷酷的玩具可以玩好開心的。直接來兩張 BF3，兩張 CX7, 一張 CX8 可惜的是還有一張 CX8 不知道插哪跟另一張 BF3 加強版，測試就是這麼重成本QQ">
 <meta name="application-name" content="seisokeii の blog">
-<meta name="apple-mobile-web-app-title" content="seisokeii の blog">
-<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Proxmox Cloud Init 製作 VM Template",
-        "inLanguage": "zh-TW",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/infrastructure\/infra-pve-cloudinit\/"
-        },"genre": "posts","keywords": "infrastructure, Proxmox","wordcount":  1411 ,
-        "url": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/infrastructure\/infra-pve-cloudinit\/","datePublished": "2026-11-13T14:17:12+08:00","dateModified": "2026-11-13T15:51:13+08:00","publisher": {
-            "@type": "Organization",
-            "name": ""},"author": {
-                "@type": "Person",
-                "name": "seisokeii"
-            },"description": ""
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || 'dark';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-12-21T16:14:35+08:00","datePublished":"2026-11-13T14:17:12+08:00","genre":"posts","headline":"Proxmox Cloud Init 製作 VM Template","image":["https://seisokeii.github.io/images/infrastructure/infra-server-rear-nics.jpeg"],"inLanguage":"zh-TW","keywords":"infrastructure, Proxmox","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/","wordCount":1411}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
 
-          applyTheme();
-          query.addEventListener('change', applyTheme);
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
         </script>
+
+        <a href="#main-content" class="skip-link">跳至主要內容</a>
 
         <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
     <div class="header-wrapper">
@@ -62,23 +65,14 @@
             <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-desktop">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-desktop">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                    <i class="fas fa-adjust" aria-hidden="true"></i>
-                </a><a href="javascript:void(0);" class="menu-item language" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/zh-tw/posts/infrastructure/infra-pve-cloudinit/" selected>繁體中文</option></select>
-                </a></div>
+            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/infrastructure/infra-pve-cloudinit/" selected>繁體中文</option></select>
+                </span></div>
         </div>
     </div>
 </header><header class="mobile" id="header-mobile">
@@ -87,57 +81,65 @@
             <div class="header-title">
                 <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="選單" aria-label="選單" aria-controls="menu-mobile" aria-expanded="false">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
         <div class="menu" id="menu-mobile"><div class="search-wrapper">
-                    <div class="search mobile" id="search-mobile">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-mobile">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-mobile">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-                        取消
-                    </a>
-                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                <i class="fas fa-adjust" aria-hidden="true"></i>
-            </a><a href="javascript:void(0);" class="menu-item" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;"><option value="/zh-tw/posts/infrastructure/infra-pve-cloudinit/" selected>繁體中文</option></select>
-                </a></div>
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">搜索文章標題或內容...</span>
+                    </button>
+                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/infrastructure/infra-pve-cloudinit/" selected>繁體中文</option></select>
+                </span></div>
     </div>
-</header><div class="search-dropdown desktop">
-        <div id="search-dropdown-desktop"></div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="搜索" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="搜索文章標題或內容..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="清空" aria-label="清空" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">取消</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋結果" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> 按 / 鍵開啟搜尋
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
     </div>
-    <div class="search-dropdown mobile">
-        <div id="search-dropdown-mobile"></div>
-    </div><main class="main">
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目錄</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Proxmox Cloud Init 製作 VM Template</h1><div class="post-meta">
-            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/infrastructure/"><i class="far fa-folder" aria-hidden="true"></i>Infrastructure</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-11-13">2026-11-13</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;約 1411 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;預計閱讀 3 分鐘&nbsp;</div>
-        </div><div class="featured-image"><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/images/infrastructure/infra-server-rear-nics.jpeg"
-        data-srcset="/images/infrastructure/infra-server-rear-nics.jpeg, /images/infrastructure/infra-server-rear-nics.jpeg 1.5x, /images/infrastructure/infra-server-rear-nics.jpeg 2x"
-        data-sizes="auto"
-        alt="/images/infrastructure/infra-server-rear-nics.jpeg"
-        title="/images/infrastructure/infra-server-rear-nics.jpeg" /></div><div class="details toc" id="toc-static"  data-kept="">
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Proxmox Cloud Init 製作 VM Template">Proxmox Cloud Init 製作 VM Template</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/infrastructure/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Infrastructure</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-11-13">2026-11-13</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 1411 字&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 3 分鐘&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/infrastructure/infra-server-rear-nics.jpeg" alt="/images/infrastructure/infra-server-rear-nics.jpeg" title="/images/infrastructure/infra-server-rear-nics.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目錄</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
@@ -165,73 +167,65 @@
 之後有機會再來分享真實的 AI server 跑起來是怎樣吧～ 反正有 Gaudi2,Gaudi3,MI300X,MI350X,&hellip; 這些可以用＾＾</p>
 <p>手邊目前只有老舊的 server 上面跑 PVE 剛好要建立一堆虛擬機去直通網卡，所以來記錄一下，以防之後又忘記怎麼搞～</p>
 <p>從很久以前搞維運的時候就知道 cloud init 了，可惜一直懶得去用，現在趁著個機會來體驗一下～</p>
-<h2 id="下載-cloud-image">下載 Cloud Image</h2>
+<h2 id="下載-cloud-image"><a href="#%e4%b8%8b%e8%bc%89-cloud-image" class="header-mark" aria-labelledby="loveit-heading-fcf75e8da5cf735f173141eac0b0610024b154bfd6b1b0abc33e1240b1144802"></a><span id="loveit-heading-fcf75e8da5cf735f173141eac0b0610024b154bfd6b1b0abc33e1240b1144802">下載 Cloud Image</span></h2>
 <p>首先就是去下載 cloud image 專們用來做 cloud init 的～
-官方下載點 =&gt; <a href="https://cloud-images.ubuntu.com/noble/current/" target="_blank" rel="noopener noreffer ">點我</a></p>
+官方下載點 =&gt; <a href="https://cloud-images.ubuntu.com/noble/current/" target="_blank" rel="noopener noreferrer ">點我</a></p>
 <p>這邊我使用 24.04 LTS 來當範例</p>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="bash"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">wget -O /tmp/ubuntu-24.04.img https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
 </span></span><span class="line"><span class="cl">qemu-img info /tmp/ubuntu-24.04.img</span></span></code></pre></div></div>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-image-info.png" title="/images/infrastructure/infra-image-info.png" data-thumbnail="/images/infrastructure/infra-image-info.png" data-sub-html="<h2>qemu-img info 指令檢查是否為 qcow2</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-image-info.png"
-                    data-srcset="/images/infrastructure/infra-image-info.png, /images/infrastructure/infra-image-info.png 1.5x, /images/infrastructure/infra-image-info.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-image-info.png" />
-            </a><figcaption class="image-caption">qemu-img info 指令檢查是否為 qcow2</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-image-info.png" title="/images/infrastructure/infra-image-info.png" data-thumbnail="/images/infrastructure/infra-image-info.png" data-sub-html="<h2>qemu-img info 指令檢查是否為 qcow2</h2>"><img src="/images/infrastructure/infra-image-info.png" alt="/images/infrastructure/infra-image-info.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">qemu-img info 指令檢查是否為 qcow2</figcaption>
             </figure>
     </div>
 </div>
-<h2 id="建立-vm--template">建立 VM &amp; Template</h2>
+<h2 id="建立-vm--template"><a href="#%e5%bb%ba%e7%ab%8b-vm--template" class="header-mark" aria-labelledby="loveit-heading-3ebedc81d25905e421e1ae26123de0e297434e73a7ada396d4f2e2de89becbeb"></a><span id="loveit-heading-3ebedc81d25905e421e1ae26123de0e297434e73a7ada396d4f2e2de89becbeb">建立 VM &amp; Template</span></h2>
 <p>沒錯，要先建立一個 VM 然後再轉成 Template 呦～</p>
 <p>這邊我使用我的配置來當範例，每個人的 PVE 網路跟儲存應該都不太一樣的～
 以下我會使用指令的方式來建立，因為可以複製貼上比較快XD</p>
-<h3 id="新增-vm">新增 VM</h3>
+<h3 id="新增-vm"><a href="#%e6%96%b0%e5%a2%9e-vm" class="header-mark" aria-labelledby="loveit-heading-aa032ae4c422ed414acaf45ec6695f2575188a64f8e0fa03cfcd6e55fb8a24df"></a><span id="loveit-heading-aa032ae4c422ed414acaf45ec6695f2575188a64f8e0fa03cfcd6e55fb8a24df">新增 VM</span></h3>
 <p>注意的是要看你的環境網卡是什麼呦～</p>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="bash"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 建立 ID 411 的虛擬機，配置 8GB RAM、4 核心 (host 模式)、連接至 vmbr1</span>
 </span></span><span class="line"><span class="cl">qm create <span class="m">411</span> --name <span class="s2">&#34;ubuntu-2404-tpl&#34;</span> --memory <span class="m">8192</span> --cores <span class="m">4</span> --cpu host --net0 virtio,bridge<span class="o">=</span>vmbr1 --scsihw virtio-scsi-single</span></span></code></pre></div></div>
-<h3 id="把-image-匯入-storage-中">把 image 匯入 storage 中</h3>
+<h3 id="把-image-匯入-storage-中"><a href="#%e6%8a%8a-image-%e5%8c%af%e5%85%a5-storage-%e4%b8%ad" class="header-mark" aria-labelledby="loveit-heading-1b3d0362e39cfca3111e2990aec90497a65b4d876bb8e8a93bed8ed7fbaf10b3"></a><span id="loveit-heading-1b3d0362e39cfca3111e2990aec90497a65b4d876bb8e8a93bed8ed7fbaf10b3">把 image 匯入 storage 中</span></h3>
 <p>儲存池這邊在我的環境是</p>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="bash"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 將下載的映像檔匯入至 vm-data 儲存池</span>
 </span></span><span class="line"><span class="cl">qm importdisk <span class="m">411</span> /tmp/ubuntu-24.04.img vm-data</span></span></code></pre></div></div>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-import-image.png" title="/images/infrastructure/infra-import-image.png" data-thumbnail="/images/infrastructure/infra-import-image.png" data-sub-html="<h2>匯入 image 到新建立的 VM</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-import-image.png"
-                    data-srcset="/images/infrastructure/infra-import-image.png, /images/infrastructure/infra-import-image.png 1.5x, /images/infrastructure/infra-import-image.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-import-image.png" />
-            </a><figcaption class="image-caption">匯入 image 到新建立的 VM</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-import-image.png" title="/images/infrastructure/infra-import-image.png" data-thumbnail="/images/infrastructure/infra-import-image.png" data-sub-html="<h2>匯入 image 到新建立的 VM</h2>"><img src="/images/infrastructure/infra-import-image.png" alt="/images/infrastructure/infra-import-image.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">匯入 image 到新建立的 VM</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="vm-hardware-相關設定">VM Hardware 相關設定</h3>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<h3 id="vm-hardware-相關設定"><a href="#vm-hardware-%e7%9b%b8%e9%97%9c%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-8024fa3ce835c1c0bc5b61c351bc4d2948d58ebc97f8515efa980ae13a1c95eb"></a><span id="loveit-heading-8024fa3ce835c1c0bc5b61c351bc4d2948d58ebc97f8515efa980ae13a1c95eb">VM Hardware 相關設定</span></h3>
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="bash"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 掛載剛匯入的系統碟為 scsi0 並啟用 iothread</span>
 </span></span><span class="line"><span class="cl">qm <span class="nb">set</span> <span class="m">411</span> --scsi0 vm-data:vm-411-disk-0,iothread<span class="o">=</span><span class="m">1</span>
 </span></span><span class="line"><span class="cl">
@@ -248,198 +242,121 @@
 </span></span><span class="line"><span class="cl">qm resize <span class="m">411</span> scsi0 50G</span></span></code></pre></div></div>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-hardware-setup.png" title="/images/infrastructure/infra-vm-hardware-setup.png" data-thumbnail="/images/infrastructure/infra-vm-hardware-setup.png" data-sub-html="<h2>設定 VM 的 Hardware 相關周邊</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-hardware-setup.png"
-                    data-srcset="/images/infrastructure/infra-vm-hardware-setup.png, /images/infrastructure/infra-vm-hardware-setup.png 1.5x, /images/infrastructure/infra-vm-hardware-setup.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-hardware-setup.png" />
-            </a><figcaption class="image-caption">設定 VM 的 Hardware 相關周邊</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-hardware-setup.png" title="/images/infrastructure/infra-vm-hardware-setup.png" data-thumbnail="/images/infrastructure/infra-vm-hardware-setup.png" data-sub-html="<h2>設定 VM 的 Hardware 相關周邊</h2>"><img src="/images/infrastructure/infra-vm-hardware-setup.png" alt="/images/infrastructure/infra-vm-hardware-setup.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">設定 VM 的 Hardware 相關周邊</figcaption>
             </figure>
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-hardware-webUI.png" title="/images/infrastructure/infra-vm-hardware-webUI.png" data-thumbnail="/images/infrastructure/infra-vm-hardware-webUI.png" data-sub-html="<h2>設定 VM 的 Hardware 網頁顯示</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-hardware-webUI.png"
-                    data-srcset="/images/infrastructure/infra-vm-hardware-webUI.png, /images/infrastructure/infra-vm-hardware-webUI.png 1.5x, /images/infrastructure/infra-vm-hardware-webUI.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-hardware-webUI.png" />
-            </a><figcaption class="image-caption">設定 VM 的 Hardware 網頁顯示</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-hardware-webUI.png" title="/images/infrastructure/infra-vm-hardware-webUI.png" data-thumbnail="/images/infrastructure/infra-vm-hardware-webUI.png" data-sub-html="<h2>設定 VM 的 Hardware 網頁顯示</h2>"><img src="/images/infrastructure/infra-vm-hardware-webUI.png" alt="/images/infrastructure/infra-vm-hardware-webUI.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">設定 VM 的 Hardware 網頁顯示</figcaption>
             </figure>
     </div>
 </div>
 <p>Hardware 這邊要記得看一下有沒有 cloud init 的裝置，有了才可以去 VM 的 Cloud-Init 設定。
 到這邊差不多把麻煩要狂點跟輸入的東西用指令搞定了，接下來可以回到 WebUI 來看看～</p>
-<h3 id="設定-vm-cloud-init">設定 VM Cloud-Init</h3>
+<h3 id="設定-vm-cloud-init"><a href="#%e8%a8%ad%e5%ae%9a-vm-cloud-init" class="header-mark" aria-labelledby="loveit-heading-f170dd3835686144b98a0276fee39cd5d4f5131faba649d9d198e3ff718d30e5"></a><span id="loveit-heading-f170dd3835686144b98a0276fee39cd5d4f5131faba649d9d198e3ff718d30e5">設定 VM Cloud-Init</span></h3>
 <p>在 Hardware 那邊添加完 cloud-init 裝置後就可以來設定了。
 可以設定使用者帳密、DNS、ssh key、ip，這邊保留 IP 不設定，到時候 clone 後每台再去手動設定，或是可以使用自動化工具像是 Terraform 去設定也可以。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-cloud-init-setting.png" title="/images/infrastructure/infra-vm-cloud-init-setting.png" data-thumbnail="/images/infrastructure/infra-vm-cloud-init-setting.png" data-sub-html="<h2>設定 VM 的 Cloud-Init 的設定</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-cloud-init-setting.png"
-                    data-srcset="/images/infrastructure/infra-vm-cloud-init-setting.png, /images/infrastructure/infra-vm-cloud-init-setting.png 1.5x, /images/infrastructure/infra-vm-cloud-init-setting.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-cloud-init-setting.png" />
-            </a><figcaption class="image-caption">設定 VM 的 Cloud-Init 的設定</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-cloud-init-setting.png" title="/images/infrastructure/infra-vm-cloud-init-setting.png" data-thumbnail="/images/infrastructure/infra-vm-cloud-init-setting.png" data-sub-html="<h2>設定 VM 的 Cloud-Init 的設定</h2>"><img src="/images/infrastructure/infra-vm-cloud-init-setting.png" alt="/images/infrastructure/infra-vm-cloud-init-setting.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">設定 VM 的 Cloud-Init 的設定</figcaption>
             </figure>
     </div>
 </div>
-<h3 id="vm-轉換成-template">VM 轉換成 Template</h3>
+<h3 id="vm-轉換成-template"><a href="#vm-%e8%bd%89%e6%8f%9b%e6%88%90-template" class="header-mark" aria-labelledby="loveit-heading-21c148cca2f8a202b87b46e2d5ab3495189a79cb183f522b9d212a6b17144942"></a><span id="loveit-heading-21c148cca2f8a202b87b46e2d5ab3495189a79cb183f522b9d212a6b17144942">VM 轉換成 Template</span></h3>
 <p>去 VM 列表右鍵，然後選擇 Convert to Template，然後轉完後會看到圖示有變化，多了一個可愛的資料夾～</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-convert-template.png" title="/images/infrastructure/infra-vm-convert-template.png" data-thumbnail="/images/infrastructure/infra-vm-convert-template.png" data-sub-html="<h2>將設置好的 VM 轉換成 Template</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-convert-template.png"
-                    data-srcset="/images/infrastructure/infra-vm-convert-template.png, /images/infrastructure/infra-vm-convert-template.png 1.5x, /images/infrastructure/infra-vm-convert-template.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-convert-template.png" />
-            </a><figcaption class="image-caption">將設置好的 VM 轉換成 Template</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-convert-template.png" title="/images/infrastructure/infra-vm-convert-template.png" data-thumbnail="/images/infrastructure/infra-vm-convert-template.png" data-sub-html="<h2>將設置好的 VM 轉換成 Template</h2>"><img src="/images/infrastructure/infra-vm-convert-template.png" alt="/images/infrastructure/infra-vm-convert-template.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">將設置好的 VM 轉換成 Template</figcaption>
             </figure>
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-icon.png" title="/images/infrastructure/infra-template-icon.png" data-thumbnail="/images/infrastructure/infra-template-icon.png" data-sub-html="<h2>Template 的 ICON 會有個資料夾</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-template-icon.png"
-                    data-srcset="/images/infrastructure/infra-template-icon.png, /images/infrastructure/infra-template-icon.png 1.5x, /images/infrastructure/infra-template-icon.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-template-icon.png" />
-            </a><figcaption class="image-caption">Template 的 ICON 會有個資料夾</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-icon.png" title="/images/infrastructure/infra-template-icon.png" data-thumbnail="/images/infrastructure/infra-template-icon.png" data-sub-html="<h2>Template 的 ICON 會有個資料夾</h2>"><img src="/images/infrastructure/infra-template-icon.png" alt="/images/infrastructure/infra-template-icon.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Template 的 ICON 會有個資料夾</figcaption>
             </figure>
     </div>
 </div>
-<h2 id="從-template-複製出-vm">從 Template 複製出 VM</h2>
+<h2 id="從-template-複製出-vm"><a href="#%e5%be%9e-template-%e8%a4%87%e8%a3%bd%e5%87%ba-vm" class="header-mark" aria-labelledby="loveit-heading-8d95d2a463a06ddb3f3bee02601a8db8d887e8aa67495354d96939802f5aa16e"></a><span id="loveit-heading-8d95d2a463a06ddb3f3bee02601a8db8d887e8aa67495354d96939802f5aa16e">從 Template 複製出 VM</span></h2>
 <p>點選 VM 選單的 Template 右鍵一下，然後選擇 Clone 然後就會跳出一個選單，填一填就好了。</p>
 <p>另外選單中有 <code>Mode</code> 這個我都習慣使用 Full Clone 也就是會有獨立的虛擬硬碟，環境切乾淨的好。除非只是想要短暫測試後刪掉，那就可以選 Link Clone。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-clone-01.png" title="/images/infrastructure/infra-template-clone-01.png" data-thumbnail="/images/infrastructure/infra-template-clone-01.png" data-sub-html="<h2>Template 選擇 Clone</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-template-clone-01.png"
-                    data-srcset="/images/infrastructure/infra-template-clone-01.png, /images/infrastructure/infra-template-clone-01.png 1.5x, /images/infrastructure/infra-template-clone-01.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-template-clone-01.png" />
-            </a><figcaption class="image-caption">Template 選擇 Clone</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-clone-01.png" title="/images/infrastructure/infra-template-clone-01.png" data-thumbnail="/images/infrastructure/infra-template-clone-01.png" data-sub-html="<h2>Template 選擇 Clone</h2>"><img src="/images/infrastructure/infra-template-clone-01.png" alt="/images/infrastructure/infra-template-clone-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Template 選擇 Clone</figcaption>
             </figure>
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-clone-02.png" title="/images/infrastructure/infra-template-clone-02.png" data-thumbnail="/images/infrastructure/infra-template-clone-02.png" data-sub-html="<h2>整體配置大概如圖所示</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-template-clone-02.png"
-                    data-srcset="/images/infrastructure/infra-template-clone-02.png, /images/infrastructure/infra-template-clone-02.png 1.5x, /images/infrastructure/infra-template-clone-02.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-template-clone-02.png" />
-            </a><figcaption class="image-caption">整體配置大概如圖所示</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-template-clone-02.png" title="/images/infrastructure/infra-template-clone-02.png" data-thumbnail="/images/infrastructure/infra-template-clone-02.png" data-sub-html="<h2>整體配置大概如圖所示</h2>"><img src="/images/infrastructure/infra-template-clone-02.png" alt="/images/infrastructure/infra-template-clone-02.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">整體配置大概如圖所示</figcaption>
             </figure>
     </div>
 </div>
-<h2 id="檢查複製出來的-vm-設定">檢查複製出來的 VM 設定</h2>
+<h2 id="檢查複製出來的-vm-設定"><a href="#%e6%aa%a2%e6%9f%a5%e8%a4%87%e8%a3%bd%e5%87%ba%e4%be%86%e7%9a%84-vm-%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-0c0a0f64e51133bc0784d296757482b324e1d9d5b9690c453e3a10cca119cbda"></a><span id="loveit-heading-0c0a0f64e51133bc0784d296757482b324e1d9d5b9690c453e3a10cca119cbda">檢查複製出來的 VM 設定</span></h2>
 <p>剛複製出來的 VM 設定會跟 Template 一樣沒有 IP，這邊再添加上去即可。</p>
 <p>添加完成後要記得去上方的 <code>Regenerate Image</code> 來套用設定。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-new-vm-cloud-init.png" title="/images/infrastructure/infra-new-vm-cloud-init.png" data-thumbnail="/images/infrastructure/infra-new-vm-cloud-init.png" data-sub-html="<h2>新的 VM cloud init 設定</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-new-vm-cloud-init.png"
-                    data-srcset="/images/infrastructure/infra-new-vm-cloud-init.png, /images/infrastructure/infra-new-vm-cloud-init.png 1.5x, /images/infrastructure/infra-new-vm-cloud-init.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-new-vm-cloud-init.png" />
-            </a><figcaption class="image-caption">新的 VM cloud init 設定</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-new-vm-cloud-init.png" title="/images/infrastructure/infra-new-vm-cloud-init.png" data-thumbnail="/images/infrastructure/infra-new-vm-cloud-init.png" data-sub-html="<h2>新的 VM cloud init 設定</h2>"><img src="/images/infrastructure/infra-new-vm-cloud-init.png" alt="/images/infrastructure/infra-new-vm-cloud-init.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">新的 VM cloud init 設定</figcaption>
             </figure>
     </div>
 </div>
 <p>這樣就大功告成了～～～ 接下來只需要直接開機，就可以使用 cloud-init 原本的帳密去登入了，以後建立 VM 會超級快的！！！</p>
-<h2 id="測試開機">測試開機</h2>
+<h2 id="測試開機"><a href="#%e6%b8%ac%e8%a9%a6%e9%96%8b%e6%a9%9f" class="header-mark" aria-labelledby="loveit-heading-ec5a65ca9ca1a9110c9fe4b24336c4b7017fbe96f1f8a86561969743447e0b55"></a><span id="loveit-heading-ec5a65ca9ca1a9110c9fe4b24336c4b7017fbe96f1f8a86561969743447e0b55">測試開機</span></h2>
 <p>目前我的 PVE cluster 是全部 M.2 SSD 開機大概 25 秒，然後 cloud-init 大概 5 分鐘就做完了～</p>
 <p>過去手動安裝會耗費超多時間在把 iso 檔案解壓縮並寫到硬碟，然後完成安裝後還要去 apt update 所有套件，耗時超久的&hellip;</p>
 <p>登入 VM 後可以使用該指令查看是否 cloud-init 已經完成了。</p>
-<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+<div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
-        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
-        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
-        <span class="copy" title="複製到剪貼板"><i class="far fa-copy" aria-hidden="true"></i></span>
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="bash"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="行號" aria-label="行號" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cloud-init status --wait</span></span></code></pre></div></div>
 <p>有了 Cloud-Init 後，建立一台 VM 大概是 10 分鐘以內就可以有一台可以用了虛擬機了，超開勳的！！！</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-boot-time.png" title="/images/infrastructure/infra-vm-boot-time.png" data-thumbnail="/images/infrastructure/infra-vm-boot-time.png" data-sub-html="<h2>新的 VM 開機時間</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-boot-time.png"
-                    data-srcset="/images/infrastructure/infra-vm-boot-time.png, /images/infrastructure/infra-vm-boot-time.png 1.5x, /images/infrastructure/infra-vm-boot-time.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-boot-time.png" />
-            </a><figcaption class="image-caption">新的 VM 開機時間</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-boot-time.png" title="/images/infrastructure/infra-vm-boot-time.png" data-thumbnail="/images/infrastructure/infra-vm-boot-time.png" data-sub-html="<h2>新的 VM 開機時間</h2>"><img src="/images/infrastructure/infra-vm-boot-time.png" alt="/images/infrastructure/infra-vm-boot-time.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">新的 VM 開機時間</figcaption>
             </figure>
-        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-cloud-init-status.png" title="/images/infrastructure/infra-vm-cloud-init-status.png" data-thumbnail="/images/infrastructure/infra-vm-cloud-init-status.png" data-sub-html="<h2>開機後大約5分鐘就好了</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/infrastructure/infra-vm-cloud-init-status.png"
-                    data-srcset="/images/infrastructure/infra-vm-cloud-init-status.png, /images/infrastructure/infra-vm-cloud-init-status.png 1.5x, /images/infrastructure/infra-vm-cloud-init-status.png 2x"
-                    data-sizes="auto"
-                    alt="/images/infrastructure/infra-vm-cloud-init-status.png" />
-            </a><figcaption class="image-caption">開機後大約5分鐘就好了</figcaption>
+        <figure><a class="lightgallery" href="/images/infrastructure/infra-vm-cloud-init-status.png" title="/images/infrastructure/infra-vm-cloud-init-status.png" data-thumbnail="/images/infrastructure/infra-vm-cloud-init-status.png" data-sub-html="<h2>開機後大約5分鐘就好了</h2>"><img src="/images/infrastructure/infra-vm-cloud-init-status.png" alt="/images/infrastructure/infra-vm-cloud-init-status.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">開機後大約5分鐘就好了</figcaption>
             </figure>
     </div>
 </div>
-<h2 id="結論">結論</h2>
+<h2 id="結論"><a href="#%e7%b5%90%e8%ab%96" class="header-mark" aria-labelledby="loveit-heading-fff5e1a22bb3971e3a61cbb141eaea7e9ebe853f9a086d715a6f288246778b48"></a><span id="loveit-heading-fff5e1a22bb3971e3a61cbb141eaea7e9ebe853f9a086d715a6f288246778b48">結論</span></h2>
 <p>雖然這個東西現在看應該已經很過時了，但維運或是像我這樣很常做實驗的，非常推薦弄一個 template 來讓之後作業更加快速省時間，
 維運的話還可以再來看怎麼使用 Terraform 或是其他自動化 framework 來做 DevOps ~</p>
-<h2 id="參考">參考</h2>
-<p><a href="https://cloud-images.ubuntu.com/noble/current/" target="_blank" rel="noopener noreffer ">Ubuntu Cloud Image</a></p>
-</div><div class="post-footer" id="post-footer">
+<h2 id="參考"><a href="#%e5%8f%83%e8%80%83" class="header-mark" aria-labelledby="loveit-heading-31fbf61d3d903c48d2a45c413f8c72b3453fc3a46e2be496d5095471c6b31b68"></a><span id="loveit-heading-31fbf61d3d903c48d2a45c413f8c72b3453fc3a46e2be496d5095471c6b31b68">參考</span></h2>
+<p><a href="https://cloud-images.ubuntu.com/noble/current/" target="_blank" rel="noopener noreferrer ">Ubuntu Cloud Image</a></p>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
-                <span>更新於 2026-11-13</span>
+                <span>更新於 2026-12-21</span>
             </div></div>
         <div class="post-info-line">
             <div class="post-info-md"></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template" data-hashtags="infrastructure,Proxmox"><i class="fab fa-x-twitter" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template"><i class="fab fa-threads" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template" data-description=""><i class="fab fa-diaspora" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2finfrastructure%2finfra-pve-cloudinit%2f&amp;text=Proxmox%20Cloud%20Init%20%e8%a3%bd%e4%bd%9c%20VM%20Template" target="_blank" title="分享到 Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></span>
+                <span><button type="button" class="link-like" title="分享到 X" aria-label="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template" data-hashtags="infrastructure,Proxmox"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="分享到 Threads" aria-label="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="分享到 Diaspora" aria-label="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" data-title="Proxmox Cloud Init 製作 VM Template" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2finfrastructure%2finfra-pve-cloudinit%2f&amp;text=Proxmox%20Cloud%20Init%20%e8%a3%bd%e4%bd%9c%20VM%20Template" target="_blank" title="分享到 Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
             </div>
         </div>
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/zh-tw/tags/infrastructure/">Infrastructure</a>,&nbsp;<a href="/zh-tw/tags/proxmox/">Proxmox</a></section>
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/zh-tw/tags/infrastructure/">Infrastructure</a>,&nbsp;<a href="/zh-tw/tags/proxmox/">Proxmox</a></section>
         <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">主頁</a></span>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">首頁</a></span>
         </section>
     </div>
 
-    <div class="post-nav"><a href="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" class="prev" rel="prev" title="NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover"><i class="fas fa-angle-left" aria-hidden="true"></i>NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover</a>
-            <a href="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" class="next" rel="next" title="Hedgehog 基本介紹">Hedgehog 基本介紹<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" class="prev" rel="prev" title="NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover</a>
+            <a href="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" class="next" rel="next" title="Hedgehog 基本介紹">Hedgehog 基本介紹<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
 </div>
-<div id="comments"><div id="disqus_thread" class="comment"></div><noscript>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
-            </noscript></div></article></div>
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
-                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到頂部">
-                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
             </a>
         </div>
 
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
-                <i class="fas fa-comment" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://.disqus.com/embed.js" defer></script><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="/lib/lunr/lunr.stemmer.support.min.js"></script><script src="/lib/lunr/lunr.zh.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config={"comment":{},"search":{"highlightTag":"em","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};</script><script src="/js/theme.js"></script></body>
+        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>

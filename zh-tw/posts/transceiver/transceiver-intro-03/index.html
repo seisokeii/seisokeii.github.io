@@ -1,63 +1,66 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
         <title>Transceiver 與 SONiC 互動 - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/">
-  <meta property="og:site_name" content="seisokeii blog">
-  <meta property="og:title" content="Transceiver 與 SONiC 互動">
-  <meta property="og:description" content="AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。 根本是網工的噩夢…
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="Transceiver 與 SONiC 互動">
+    <meta property="og:description" content="AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。 根本是網工的噩夢…
 剛到公司的時候其實剛好趕上 800G 正在起飛，然後隨著速度越來越快 transceiver 有了 CMIS 這個連很多 xcver 廠商都覺得難的東西出現後， 複雜度開始指數性起飛… 過去 100G 以下的 xcver 幾乎是插上去系統就可以讀到就 linkup 了 沒那麼複雜但是讚嘆 CMIS 這咚咚，現在 transceiver 種類越來越多，功能越來越多， 導致說插上去要做很多判斷動作，這在之前搞維運機房的時候根本沒去在意的點現在都變成坑(跟台灣的路一樣XD)">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-06-14T22:07:14+08:00">
-    <meta property="article:modified_time" content="2026-07-04T18:22:30+08:00">
-    <meta property="article:tag" content="Transceiver">
-    <meta property="article:tag" content="Edgecore">
-    <meta property="article:tag" content="SONiC">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-06-14T22:07:14+08:00">
+        <meta property="article:modified_time" content="2026-07-04T18:22:30+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="Edgecore">
+        <meta property="article:tag" content="SONiC">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Transceiver 與 SONiC 互動">
-  <meta name="twitter:description" content="AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。 根本是網工的噩夢…
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg">
+    <meta name="twitter:title" content="Transceiver 與 SONiC 互動">
+    <meta name="twitter:description" content="AI 一直無法產出我想要的圖片，突然某天在 lab 看到這坨東西就有靈感了。 根本是網工的噩夢…
 剛到公司的時候其實剛好趕上 800G 正在起飛，然後隨著速度越來越快 transceiver 有了 CMIS 這個連很多 xcver 廠商都覺得難的東西出現後， 複雜度開始指數性起飛… 過去 100G 以下的 xcver 幾乎是插上去系統就可以讀到就 linkup 了 沒那麼複雜但是讚嘆 CMIS 這咚咚，現在 transceiver 種類越來越多，功能越來越多， 導致說插上去要做很多判斷動作，這在之前搞維運機房的時候根本沒去在意的點現在都變成坑(跟台灣的路一樣XD)">
 <meta name="application-name" content="seisokeii の blog">
-<meta name="apple-mobile-web-app-title" content="seisokeii の blog">
-<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Transceiver 與 SONiC 互動",
-        "inLanguage": "zh-TW",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/transceiver\/transceiver-intro-03\/"
-        },"genre": "posts","keywords": "Transceiver, Edgecore, SONiC","wordcount":  9745 ,
-        "url": "https:\/\/seisokeii.github.io\/zh-tw\/posts\/transceiver\/transceiver-intro-03\/","datePublished": "2026-06-14T22:07:14+08:00","dateModified": "2026-07-04T18:22:30+08:00","publisher": {
-            "@type": "Organization",
-            "name": ""},"author": {
-                "@type": "Person",
-                "name": "seisokeii"
-            },"description": ""
-    }
-    </script></head>
-    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || 'dark';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-07-04T18:22:30+08:00","datePublished":"2026-06-14T22:07:14+08:00","genre":"posts","headline":"Transceiver 與 SONiC 互動","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg"],"inLanguage":"zh-TW","keywords":"Transceiver, Edgecore, SONiC","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/","wordCount":9745}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
 
-          applyTheme();
-          query.addEventListener('change', applyTheme);
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
         </script>
+
+        <a href="#main-content" class="skip-link">跳至主要內容</a>
 
         <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
     <div class="header-wrapper">
@@ -65,23 +68,14 @@
             <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-desktop">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-desktop">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                    <i class="fas fa-adjust" aria-hidden="true"></i>
-                </a><a href="javascript:void(0);" class="menu-item language" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-03/" selected>繁體中文</option></select>
-                </a></div>
+            <div class="menu-inner"><a class="menu-item" href="/zh-tw/posts/"> 文章 </a><a class="menu-item" href="/zh-tw/tags/"> 標籤 </a><a class="menu-item" href="/zh-tw/categories/"> 分類 </a><a class="menu-item" href="/zh-tw/about/about"> About </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-03/" selected>繁體中文</option></select>
+                </span></div>
         </div>
     </div>
 </header><header class="mobile" id="header-mobile">
@@ -90,57 +84,65 @@
             <div class="header-title">
                 <a href="/zh-tw/" title="seisokeii blog">seisokeii の blog</a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="選單" aria-label="選單" aria-controls="menu-mobile" aria-expanded="false">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
         <div class="menu" id="menu-mobile"><div class="search-wrapper">
-                    <div class="search mobile" id="search-mobile">
-                        <input type="text" placeholder="搜索文章標題或內容..." id="search-input-mobile">
-                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
-                            <i class="fas fa-times-circle" aria-hidden="true"></i>
-                        </a>
-                        <span class="search-button search-loading" id="search-loading-mobile">
-                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
-                        取消
-                    </a>
-                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切換主題">
-                <i class="fas fa-adjust" aria-hidden="true"></i>
-            </a><a href="javascript:void(0);" class="menu-item" title="選擇語言">
-                    <i class="fa fa-globe" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-03/" selected>繁體中文</option></select>
-                </a></div>
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">搜索文章標題或內容...</span>
+                    </button>
+                </div><a class="menu-item" href="/zh-tw/posts/" title="">文章</a><a class="menu-item" href="/zh-tw/tags/" title="">標籤</a><a class="menu-item" href="/zh-tw/categories/" title="">分類</a><a class="menu-item" href="/zh-tw/about/about" title="">About</a><button type="button" class="menu-item theme-switch link-like" title="切換主題" aria-label="切換主題" data-label="切換主題" data-label-auto="跟隨系統" data-label-light="淺色" data-label-dark="深色"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="選擇語言">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/transceiver/transceiver-intro-03/" selected>繁體中文</option></select>
+                </span></div>
     </div>
-</header><div class="search-dropdown desktop">
-        <div id="search-dropdown-desktop"></div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="搜索" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="搜索文章標題或內容..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="清空" aria-label="清空" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">取消</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋結果" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> 按 / 鍵開啟搜尋
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
     </div>
-    <div class="search-dropdown mobile">
-        <div id="search-dropdown-mobile"></div>
-    </div><main class="main">
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目錄</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Transceiver 與 SONiC 互動</h1><div class="post-meta">
-            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/transceiver/"><i class="far fa-folder" aria-hidden="true"></i>Transceiver</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-06-14">2026-06-14</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;約 9745 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;預計閱讀 20 分鐘&nbsp;</div>
-        </div><div class="featured-image"><img
-        class="lazyload"
-        src="/svg/loading.min.svg"
-        data-src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg"
-        data-srcset="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg, /images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg 1.5x, /images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg 2x"
-        data-sizes="auto"
-        alt="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg"
-        title="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" /></div><div class="details toc" id="toc-static"  data-kept="">
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Transceiver 與 SONiC 互動">Transceiver 與 SONiC 互動</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-06-14">2026-06-14</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 9745 字&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 20 分鐘&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" alt="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" title="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目錄</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
@@ -210,16 +212,16 @@
 <blockquote>
 <p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
 </blockquote>
-<h1 id="transceiver-initialization-流程分析">Transceiver Initialization 流程分析</h1>
-<h2 id="簡介">簡介</h2>
+<h1 id="transceiver-initialization-流程分析"><a href="#transceiver-initialization-%e6%b5%81%e7%a8%8b%e5%88%86%e6%9e%90" class="header-mark" aria-labelledby="loveit-heading-bd2dda687aa1b4f6c3e930f81dc379a1ab0c2816b3e837181e08c8a5d76ab42f"></a><span id="loveit-heading-bd2dda687aa1b4f6c3e930f81dc379a1ab0c2816b3e837181e08c8a5d76ab42f">Transceiver Initialization 流程分析</span></h1>
+<h2 id="簡介"><a href="#%e7%b0%a1%e4%bb%8b" class="header-mark" aria-labelledby="loveit-heading-5ccd688b7a832d8e2966200eb721d09a39714356b96624550c63fe0cac4d687d"></a><span id="loveit-heading-5ccd688b7a832d8e2966200eb721d09a39714356b96624550c63fe0cac4d687d">簡介</span></h2>
 <div class="details admonition info open">
     <div class="details-summary admonition-title">
-        <i class="icon fas fa-info" aria-hidden="true"></i>信息<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 192 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M48 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM0 192c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 256 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-224-32 0c-17.7 0-32-14.3-32-32z"/></svg>信息<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>本篇內容參考 CMIS 5.3（2026/5 發佈的 CMIS 5.4 為維護更新，暫存器佈局與本文相容，
 故下述 offset 在 5.3 / 5.4 皆適用）。</p>
-<p><a href="https://www.oiforum.com/technical-work/implementation-agreements-ias/" target="_blank" rel="noopener noreffer ">OIF Official Documents</a></p>
+<p><a href="https://www.oiforum.com/technical-work/implementation-agreements-ias/" target="_blank" rel="noopener noreferrer ">OIF Official Documents</a></p>
 <blockquote>
 <p>Appendix D Examples of Initialization and Deinitialization</p>
 </blockquote>
@@ -233,7 +235,7 @@
 </div>
 <div class="details admonition warning open">
     <div class="details-summary admonition-title">
-        <i class="icon fas fa-exclamation" aria-hidden="true"></i>警告<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 128 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 432c22.1 0 40 17.9 40 40s-17.9 40-40 40-40-17.9-40-40c0-22.1 17.9-40 40-40zM64 0c26.5 0 48 21.5 48 48 0 .6 0 1.1 0 1.7l-16 304c-.9 17-15 30.3-32 30.3S33 370.7 32 353.7L16 49.7c0-.6 0-1.1 0-1.7 0-26.5 21.5-48 48-48z"/></svg>警告<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><strong>閱讀前請注意流程的「範疇」：</strong></p>
@@ -261,10 +263,10 @@
 <li><strong>Host 端 → SONiC NOS 行為</strong></li>
 <li><strong>Module 端 → Firmware 行為</strong></li>
 </ul>
-<h2 id="第一階段發現與識別-discovery--identification"><strong>第一階段</strong>：發現與識別 (Discovery &amp; Identification)</h2>
+<h2 id="第一階段發現與識別-discovery--identification"><a href="#%e7%ac%ac%e4%b8%80%e9%9a%8e%e6%ae%b5%e7%99%bc%e7%8f%be%e8%88%87%e8%ad%98%e5%88%a5-discovery--identification" class="header-mark" aria-labelledby="loveit-heading-c08f4fcbf3a4d7c9028cf2c98b727512c380d14178e9d834863bda0a5678f7ba"></a><span id="loveit-heading-c08f4fcbf3a4d7c9028cf2c98b727512c380d14178e9d834863bda0a5678f7ba"><strong>第一階段</strong>：發現與識別 (Discovery &amp; Identification)</span></h2>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><code>ModPrsL</code> (Module Present Low) 是一根 <strong>實體針腳 (Hardware Pin)，</strong></p>
@@ -299,7 +301,7 @@
 </div>
     </div>
 </div>
-<h3 id="step0-host-applies-vcc-asserts-lowpwrrequesthw">Step0: Host applies Vcc, asserts <code>LowPwrRequestHW</code>…</h3>
+<h3 id="step0-host-applies-vcc-asserts-lowpwrrequesthw"><a href="#step0-host-applies-vcc-asserts-lowpwrrequesthw" class="header-mark" aria-labelledby="loveit-heading-b186788f6e1c755991180b333f87fead43e26bb97045513cf24dd608ac3311f3"></a><span id="loveit-heading-b186788f6e1c755991180b333f87fead43e26bb97045513cf24dd608ac3311f3">Step0: Host applies Vcc, asserts <code>LowPwrRequestHW</code>…</span></h3>
 <blockquote>
 <p>Host 啟用 Vcc 供電，並設定好 pin 預設值。</p>
 </blockquote>
@@ -316,7 +318,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="step1-hot-plug">Step1: Hot Plug</h3>
+<h3 id="step1-hot-plug"><a href="#step1-hot-plug" class="header-mark" aria-labelledby="loveit-heading-caf0d211b00a7cbf9a4565ed04d4f2beeb1ddec9d316976f2b34cf54b84830ad"></a><span id="loveit-heading-caf0d211b00a7cbf9a4565ed04d4f2beeb1ddec9d316976f2b34cf54b84830ad">Step1: Hot Plug</span></h3>
 <blockquote>
 <p>當 Transceiver 插入。</p>
 </blockquote>
@@ -336,7 +338,7 @@
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><strong>關於 <code>ModPrsL</code> pin：</strong> QSFP-DD / OSFP / QSFP 等 form factor 都有定義這根
@@ -346,11 +348,11 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
-        <div class="admonition-content"><h4 id="補充說明">補充說明：</h4>
-<h4 id="module-讀取-i2c-read">Module 讀取 (I2C Read)</h4>
+        <div class="admonition-content"><h4 id="補充說明"><a href="#%e8%a3%9c%e5%85%85%e8%aa%aa%e6%98%8e" class="header-mark" aria-labelledby="loveit-heading-c55fa223196f222c2150c972ca89f8feda1d72e094cb64e339c0937dbe403a13"></a><span id="loveit-heading-c55fa223196f222c2150c972ca89f8feda1d72e094cb64e339c0937dbe403a13">補充說明：</span></h4>
+<h4 id="module-讀取-i2c-read"><a href="#module-%e8%ae%80%e5%8f%96-i2c-read" class="header-mark" aria-labelledby="loveit-heading-2445672b10527bbea396c19acd905bdafdbc08d429b523ae1592d83a9963bc79"></a><span id="loveit-heading-2445672b10527bbea396c19acd905bdafdbc08d429b523ae1592d83a9963bc79">Module 讀取 (I2C Read)</span></h4>
 <ul>
 <li><strong>動作</strong>：Host 軟體透過 I2C 讀取基本資訊。</li>
 <li><strong>讀取資訊 (Register)</strong>：
@@ -384,7 +386,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><strong>Flat Memory 為什麼不走這套流程？</strong></p>
@@ -398,8 +400,8 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h2 id="第二階段管理層啟動-management-initialization"><strong>第二階段</strong>：<strong>管理層啟動 (Management Initialization)</strong></h2>
-<h3 id="step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0">Step2: Module powers up&hellip; sets <strong><code>LowPwrRequestSW=0</code></strong>, <strong><code>LowPwrAllowRequestHW=1</code></strong>&hellip;to Active Control Set and Staged Control Set 0.</h3>
+<h2 id="第二階段管理層啟動-management-initialization"><a href="#%e7%ac%ac%e4%ba%8c%e9%9a%8e%e6%ae%b5%e7%ae%a1%e7%90%86%e5%b1%a4%e5%95%9f%e5%8b%95-management-initialization" class="header-mark" aria-labelledby="loveit-heading-00a31f6d5b202f7d1e299486ec62fa70e4a02dc27ac6a06b88eca24f9e05a26b"></a><span id="loveit-heading-00a31f6d5b202f7d1e299486ec62fa70e4a02dc27ac6a06b88eca24f9e05a26b"><strong>第二階段</strong>：<strong>管理層啟動 (Management Initialization)</strong></span></h2>
+<h3 id="step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0"><a href="#step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-5ec59a1afadf872e9e18201a47a3d2e4c33a27cf848f340ed52e5c7817ad487b"></a><span id="loveit-heading-5ec59a1afadf872e9e18201a47a3d2e4c33a27cf848f340ed52e5c7817ad487b">Step2: Module powers up&hellip; sets <strong><code>LowPwrRequestSW=0</code></strong>, <strong><code>LowPwrAllowRequestHW=1</code></strong>&hellip;to Active Control Set and Staged Control Set 0.</span></h3>
 <blockquote>
 <p>Module 因 Vcc 啟動電源，但因為 Host <code>LowPwrRequestSW</code> 的訊號，所以載入一些相應設定。</p>
 <p>將這些基本設定寫入到 <code>Active Control Set</code>, <code>Staged Control Set 0</code>。</p>
@@ -427,22 +429,14 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>Staged Control Set 0-1, Active Control Set</code> ?</p>
 <p>簡單來說 CMIS 定義了「暫存區 Staged」「啟用區 Active」的分離設計。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" title="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-thumbnail="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-sub-html="<h2>6.2.3.3 Control Set Usage (Applying a Staged Control Set)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png, /images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png 1.5x, /images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" />
-            </a><figcaption class="image-caption">6.2.3.3 Control Set Usage (Applying a Staged Control Set)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" title="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-thumbnail="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-sub-html="<h2>6.2.3.3 Control Set Usage (Applying a Staged Control Set)</h2>"><img src="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" alt="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">6.2.3.3 Control Set Usage (Applying a Staged Control Set)</figcaption>
             </figure>
     </div>
 </div>
@@ -489,7 +483,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr">Step3: Module sets <code>ModuleStateChangedFlag</code> on entry into <strong>ModuleLowPwr</strong></h3>
+<h3 id="step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr"><a href="#step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr" class="header-mark" aria-labelledby="loveit-heading-5d505657d2e94e6e8128a4d537a0cb812fbcb6856c7107f0f846a9aaf66c6d8f"></a><span id="loveit-heading-5d505657d2e94e6e8128a4d537a0cb812fbcb6856c7107f0f846a9aaf66c6d8f">Step3: Module sets <code>ModuleStateChangedFlag</code> on entry into <strong>ModuleLowPwr</strong></span></h3>
 <blockquote>
 <p>當 Module 確認進入 Low Power Mode 後改變 Flag 。</p>
 <p><br>
@@ -513,7 +507,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>有關 <code>ModuleStateChangedFlag</code> 變化可以參考以下表格：</p>
@@ -523,21 +517,13 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" title="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-thumbnail="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-sub-html="<h2>State Change Indication</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png, /images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png 1.5x, /images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" />
-            </a><figcaption class="image-caption">State Change Indication</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" title="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-thumbnail="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-sub-html="<h2>State Change Indication</h2>"><img src="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" alt="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">State Change Indication</figcaption>
             </figure>
     </div>
 </div></div>
     </div>
 </div>
-<h3 id="step4-host-detects-assertion-of-interrupt-and--reads-all-flag">Step4: Host detects assertion of Interrupt and  reads all Flag…</h3>
+<h3 id="step4-host-detects-assertion-of-interrupt-and--reads-all-flag"><a href="#step4-host-detects-assertion-of-interrupt-and--reads-all-flag" class="header-mark" aria-labelledby="loveit-heading-02ddb4f2df4367f4e4e8142add367671970aa9bedfd38b75fe2fab31e5b0933e"></a><span id="loveit-heading-02ddb4f2df4367f4e4e8142add367671970aa9bedfd38b75fe2fab31e5b0933e">Step4: Host detects assertion of Interrupt and  reads all Flag…</span></h3>
 <blockquote>
 <p>偵測到來自 Module 的 interrupt 訊號 (assertion of Interrupt)。</p>
 </blockquote>
@@ -558,7 +544,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step5-host-reads-module-power-requirements">Step5: Host reads module power requirements</h3>
+<h3 id="step5-host-reads-module-power-requirements"><a href="#step5-host-reads-module-power-requirements" class="header-mark" aria-labelledby="loveit-heading-9aee14c364c88215593055bdd7d1287a0cedaf148025d197b4717cfd1e31c69f"></a><span id="loveit-heading-9aee14c364c88215593055bdd7d1287a0cedaf148025d197b4717cfd1e31c69f">Step5: Host reads module power requirements</span></h3>
 <blockquote>
 <p>讀取 Module 電力需求。</p>
 </blockquote>
@@ -578,7 +564,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><strong><code>ModuleStateChangedFlag</code> 在哪裡讀？</strong></p>
@@ -591,7 +577,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step6-host-writes-ffh-due-to-prevent-automatic">Step6: Host writes FFh due to prevent automatic…</h3>
+<h3 id="step6-host-writes-ffh-due-to-prevent-automatic"><a href="#step6-host-writes-ffh-due-to-prevent-automatic" class="header-mark" aria-labelledby="loveit-heading-b22d84370a5e9df0949254e8d26a49790587dbb5d7492396101786a6f7e0bb19"></a><span id="loveit-heading-b22d84370a5e9df0949254e8d26a49790587dbb5d7492396101786a6f7e0bb19">Step6: Host writes FFh due to prevent automatic…</span></h3>
 <blockquote>
 <p>Host 寫入相關 register <code>FFh</code>，避免一當 <code>ModuleReady</code> 時會自動初始化 Data Path。</p>
 </blockquote>
@@ -612,7 +598,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><strong>關於 <code>OutputDisableTx</code>（Page 10h, Byte 130）— 經 CMIS 5.3 Table 8-69 確認：</strong></p>
@@ -627,7 +613,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step7-clears-lowpwrallowrequesthw-bit">Step7: clears LowPwrAllowRequestHW bit…</h3>
+<h3 id="step7-clears-lowpwrallowrequesthw-bit"><a href="#step7-clears-lowpwrallowrequesthw-bit" class="header-mark" aria-labelledby="loveit-heading-756d6395f66f0384743dc3c39cffc3f1c9afb45c30a2b1383b4aa3a5213a545f"></a><span id="loveit-heading-756d6395f66f0384743dc3c39cffc3f1c9afb45c30a2b1383b4aa3a5213a545f">Step7: clears LowPwrAllowRequestHW bit…</span></h3>
 <blockquote>
 <p>此時 <code>M=ModuleLowPwr</code>, <code>D=DPDeactivated</code>，Host 這邊也做好預防行為。</p>
 <p><br>
@@ -651,7 +637,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p><code>LowPwrAllowRequestHW</code></p>
@@ -661,7 +647,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul></div>
     </div>
 </div>
-<h3 id="step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup">Step8: Module sees <code>LowPwrS</code> become <code>FALSE</code> and transitions to <code>ModulePwrUp</code>.</h3>
+<h3 id="step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup"><a href="#step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup" class="header-mark" aria-labelledby="loveit-heading-79a65caf2d03cc8cfa27e3d593bd7a6368708ec963f6e17b853c20039cc42917"></a><span id="loveit-heading-79a65caf2d03cc8cfa27e3d593bd7a6368708ec963f6e17b853c20039cc42917">Step8: Module sees <code>LowPwrS</code> become <code>FALSE</code> and transitions to <code>ModulePwrUp</code>.</span></h3>
 <blockquote>
 <p>因為 Step7 Host 放開了對 Module 的電源控制，所以偵測到運作模式已改變。</p>
 </blockquote>
@@ -681,7 +667,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>LowPwrS</code>？</p>
@@ -692,15 +678,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </blockquote>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" title="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-thumbnail="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-sub-html="<h2>Table 6-12 LowPwrS transition signal truth table</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png, /images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png 1.5x, /images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" />
-            </a><figcaption class="image-caption">Table 6-12 LowPwrS transition signal truth table</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" title="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-thumbnail="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-sub-html="<h2>Table 6-12 LowPwrS transition signal truth table</h2>"><img src="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" alt="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-12 LowPwrS transition signal truth table</figcaption>
             </figure>
     </div>
 </div>
@@ -718,7 +696,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step9-module-powers-up-to-high-power-mode">Step9: Module powers up to High Power Mode.</h3>
+<h3 id="step9-module-powers-up-to-high-power-mode"><a href="#step9-module-powers-up-to-high-power-mode" class="header-mark" aria-labelledby="loveit-heading-2631acccddc4a40c2dd1ac486df5a7d76eb9c2e1277f50d4745e9a42f6d41671"></a><span id="loveit-heading-2631acccddc4a40c2dd1ac486df5a7d76eb9c2e1277f50d4745e9a42f6d41671">Step9: Module powers up to High Power Mode.</span></h3>
 <blockquote>
 <p>啟動電源 Data Path 依然保持 <code>DPDeactivated</code>。</p>
 <p><br>
@@ -740,7 +718,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step10-module-sets-modulestatechangedflag-on-entry-into-moduleready">Step10: Module sets <code>ModuleStateChangedFlag</code> on entry into <code>ModuleReady</code>.</h3>
+<h3 id="step10-module-sets-modulestatechangedflag-on-entry-into-moduleready"><a href="#step10-module-sets-modulestatechangedflag-on-entry-into-moduleready" class="header-mark" aria-labelledby="loveit-heading-84f7e034e3ac9d642f578e860def0dd0e76201def8dfa7535a439beb59f96806"></a><span id="loveit-heading-84f7e034e3ac9d642f578e860def0dd0e76201def8dfa7535a439beb59f96806">Step10: Module sets <code>ModuleStateChangedFlag</code> on entry into <code>ModuleReady</code>.</span></h3>
 <blockquote>
 <p>狀態由 <code>ModulePwrUp -&gt; ModuleReady</code>，</p>
 <p>Data Path 依然保持 <code>DPDeactivated</code>。</p>
@@ -766,8 +744,8 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </li>
 </ul>
 <p>\</p>
-<h2 id="第三階段應用配置-application-configuration"><strong>第三階段</strong>：<strong>應用配置 (Application Configuration)</strong></h2>
-<h3 id="step11-host-detects-assertion-of-interrupt">Step11: Host detects assertion of Interrupt…</h3>
+<h2 id="第三階段應用配置-application-configuration"><a href="#%e7%ac%ac%e4%b8%89%e9%9a%8e%e6%ae%b5%e6%87%89%e7%94%a8%e9%85%8d%e7%bd%ae-application-configuration" class="header-mark" aria-labelledby="loveit-heading-b156a79b2c239f456c1b61b4831894aff9ad54dc20dc930696ac860e1da155c8"></a><span id="loveit-heading-b156a79b2c239f456c1b61b4831894aff9ad54dc20dc930696ac860e1da155c8"><strong>第三階段</strong>：<strong>應用配置 (Application Configuration)</strong></span></h2>
+<h3 id="step11-host-detects-assertion-of-interrupt"><a href="#step11-host-detects-assertion-of-interrupt" class="header-mark" aria-labelledby="loveit-heading-b7c0b019a714f1171e509d94c9250d1b6026dd938adce51aa682ff0f1bab9bbd"></a><span id="loveit-heading-b7c0b019a714f1171e509d94c9250d1b6026dd938adce51aa682ff0f1bab9bbd">Step11: Host detects assertion of Interrupt…</span></h3>
 <blockquote>
 <p>第二階段結束後，此時 <code>M=ModuleReady, D=DPDeactivated</code>，</p>
 <p>因為 **<code>ModuleReady</code>**所以有送出 interrupt 到 Host。</p>
@@ -788,7 +766,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step12-host-reads-application-advertising-registers">Step12: Host reads Application advertising registers</h3>
+<h3 id="step12-host-reads-application-advertising-registers"><a href="#step12-host-reads-application-advertising-registers" class="header-mark" aria-labelledby="loveit-heading-5729b28f8a910b26309a7d0cee80ec8431c673fad773c4763818b87ad61a8821"></a><span id="loveit-heading-5729b28f8a910b26309a7d0cee80ec8431c673fad773c4763818b87ad61a8821">Step12: Host reads Application advertising registers</span></h3>
 <blockquote>
 <p>讀取模組支援的速率列表。</p>
 </blockquote>
@@ -810,7 +788,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>當在讀取 I2C 有關 <code>AppSel</code> 這裡有很大一部分需要靠另外一個文件參照：</p>
@@ -828,7 +806,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0">Step13: Host writes desired AppSel code into applicable Data Path Configuration Control registers in Staged Control Set 0</h3>
+<h3 id="step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0"><a href="#step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-cd2cc36c718683e525e5a29d8811887171880eaabc498d4fd633b95e497d5d50"></a><span id="loveit-heading-cd2cc36c718683e525e5a29d8811887171880eaabc498d4fd633b95e497d5d50">Step13: Host writes desired AppSel code into applicable Data Path Configuration Control registers in Staged Control Set 0</span></h3>
 <blockquote>
 <p>Host 瀏覽過所有 Module 支援的速率列表，並挑選一個適當的 application 套用。</p>
 <p>通常 AppSel 1 是 Default。</p>
@@ -851,27 +829,19 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>AppSelCodeLane</code> ？</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" title="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-thumbnail="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-sub-html="<h2>Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png, /images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png 1.5x, /images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" />
-            </a><figcaption class="image-caption">Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" title="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-thumbnail="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-sub-html="<h2>Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" alt="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</figcaption>
             </figure>
     </div>
 </div></div>
     </div>
 </div>
-<h3 id="step14-host-configures-and-enables-host-transmitters">Step14: Host configures and enables host transmitters…</h3>
+<h3 id="step14-host-configures-and-enables-host-transmitters"><a href="#step14-host-configures-and-enables-host-transmitters" class="header-mark" aria-labelledby="loveit-heading-09c0896a6874f659562616111cc3c833e049df72fb73f060c018ac08e4e1b62b"></a><span id="loveit-heading-09c0896a6874f659562616111cc3c833e049df72fb73f060c018ac08e4e1b62b">Step14: Host configures and enables host transmitters…</span></h3>
 <blockquote>
 <p>啟動 Host  Tx 訊號，也就是 SerDes（Serializer/Deserializer，序列化/解序列化器）本身。</p>
 </blockquote>
@@ -891,7 +861,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step15-host-write-a-1-to-the-bits-in-the-applydpinit-register">Step15: Host write a 1 to the bits in the ApplyDPInit register…</h3>
+<h3 id="step15-host-write-a-1-to-the-bits-in-the-applydpinit-register"><a href="#step15-host-write-a-1-to-the-bits-in-the-applydpinit-register" class="header-mark" aria-labelledby="loveit-heading-203104352a325fff138f953c6c9ce5e14519789b2670a2144e5019b63955b28f"></a><span id="loveit-heading-203104352a325fff138f953c6c9ce5e14519789b2670a2144e5019b63955b28f">Step15: Host write a 1 to the bits in the ApplyDPInit register…</span></h3>
 <blockquote>
 <p>從 Step13 (Host 設定想要的 AppSel) → Step14 (Host 啟動 SerDes)。</p>
 <p>現在 Step15 像是 commit config 的行為，</p>
@@ -917,7 +887,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>ApplyDPInitLane</code> ?</p>
@@ -926,15 +896,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 <p>因為目前將設定寫在 Staged Control Set 0，等待 Active Control Set 應用。</p>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" title="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-thumbnail="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-sub-html="<h2>Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png, /images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png 1.5x, /images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" />
-            </a><figcaption class="image-caption">Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" title="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-thumbnail="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-sub-html="<h2>Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" alt="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</figcaption>
             </figure>
     </div>
 </div>
@@ -958,7 +920,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step16-module-validates-the-configuration-requested-in-staged-control-set-0">Step16: Module validates the configuration requested in Staged Control Set 0…</h3>
+<h3 id="step16-module-validates-the-configuration-requested-in-staged-control-set-0"><a href="#step16-module-validates-the-configuration-requested-in-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-a6ef425de70780413fa418d5c318c33a13d4c63af17ae067cca5b6d431d9db7f"></a><span id="loveit-heading-a6ef425de70780413fa418d5c318c33a13d4c63af17ae067cca5b6d431d9db7f">Step16: Module validates the configuration requested in Staged Control Set 0…</span></h3>
 <blockquote>
 <p>模組內部的 &ldquo;Provisioning&rdquo; (供應) 過程，檢查 Staged Control Set 格式正確及是否生效。</p>
 </blockquote>
@@ -979,7 +941,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><ul>
@@ -987,15 +949,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" title="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-thumbnail="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-sub-html="<h2>Table 8-90 Configuration Command Status registers (Page 11h)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png, /images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png 1.5x, /images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" />
-            </a><figcaption class="image-caption">Table 8-90 Configuration Command Status registers (Page 11h)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" title="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-thumbnail="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-sub-html="<h2>Table 8-90 Configuration Command Status registers (Page 11h)</h2>"><img src="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" alt="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-90 Configuration Command Status registers (Page 11h)</figcaption>
             </figure>
     </div>
 </div>
@@ -1004,15 +958,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" title="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-thumbnail="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-sub-html="<h2>Table 8-96 Data Path Conditions (Page 11h)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png, /images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png 1.5x, /images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" />
-            </a><figcaption class="image-caption">Table 8-96 Data Path Conditions (Page 11h)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" title="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-thumbnail="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-sub-html="<h2>Table 8-96 Data Path Conditions (Page 11h)</h2>"><img src="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" alt="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-96 Data Path Conditions (Page 11h)</figcaption>
             </figure>
     </div>
 </div>
@@ -1033,7 +979,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </div>
     </div>
 </div>
-<h3 id="step17-host-reads-the-configstatus-fields-to-confirm-">Step17: Host reads the ConfigStatus fields to confirm &hellip;</h3>
+<h3 id="step17-host-reads-the-configstatus-fields-to-confirm-"><a href="#step17-host-reads-the-configstatus-fields-to-confirm-" class="header-mark" aria-labelledby="loveit-heading-9b6b9715be535be559b06909451a991bb096e860697114a666f362e614b40a4e"></a><span id="loveit-heading-9b6b9715be535be559b06909451a991bb096e860697114a666f362e614b40a4e">Step17: Host reads the ConfigStatus fields to confirm &hellip;</span></h3>
 <blockquote>
 <p>Host 讀取有關 provisioning 的結果，看預期設定有沒有成功套用到 Active Control Set 上。</p>
 </blockquote>
@@ -1052,8 +998,8 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </li>
 </ul>
 <p>\</p>
-<h2 id="第四階段資料通路啟動-data-path-activation"><strong>第四階段</strong>：<strong>資料通路啟動 (Data Path Activation)</strong></h2>
-<h3 id="step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits">Step18: Host requests initialization of the newly configured Data Path … clearing the <strong><code>DPDeinit</code></strong> bits…</h3>
+<h2 id="第四階段資料通路啟動-data-path-activation"><a href="#%e7%ac%ac%e5%9b%9b%e9%9a%8e%e6%ae%b5%e8%b3%87%e6%96%99%e9%80%9a%e8%b7%af%e5%95%9f%e5%8b%95-data-path-activation" class="header-mark" aria-labelledby="loveit-heading-bfb2e8988b091b9c18f6348c3ef55892f716dd05db48021f58adea5a10ffa52f"></a><span id="loveit-heading-bfb2e8988b091b9c18f6348c3ef55892f716dd05db48021f58adea5a10ffa52f"><strong>第四階段</strong>：<strong>資料通路啟動 (Data Path Activation)</strong></span></h2>
+<h3 id="step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits"><a href="#step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits" class="header-mark" aria-labelledby="loveit-heading-3abeb84e57509e6e114f752d18132da030fbf0f584e11246a02f8d79ff8de10b"></a><span id="loveit-heading-3abeb84e57509e6e114f752d18132da030fbf0f584e11246a02f8d79ff8de10b">Step18: Host requests initialization of the newly configured Data Path … clearing the <strong><code>DPDeinit</code></strong> bits…</span></h3>
 <blockquote>
 <p>在 <strong>Stage 2 (Step 6)</strong> 的時候，</p>
 <p>Host 為了防止 <code>ModuleReady</code> 時自動初始化 Data Path <code>DPInitialized</code> 而將 Tx 訊號送出，所以刻意把 <code>DPDeinit</code> 設為 <code>1</code> (強制鎖定)。</p>
@@ -1076,7 +1022,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit">Step19: Module sees <code>DPDeinitS</code> transition signal is FALSE and transitions the Data Path state to <code>DPInit</code></h3>
+<h3 id="step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit"><a href="#step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit" class="header-mark" aria-labelledby="loveit-heading-edeeabd61bef70359b4494bd22f2e55d5c8cd8be877ab2d4ad9c1176b9ce567e"></a><span id="loveit-heading-edeeabd61bef70359b4494bd22f2e55d5c8cd8be877ab2d4ad9c1176b9ce567e">Step19: Module sees <code>DPDeinitS</code> transition signal is FALSE and transitions the Data Path state to <code>DPInit</code></span></h3>
 <blockquote>
 <p>因內部邏輯訊號改變，所以模組 Data Path 即將載入初始化程序。</p>
 </blockquote>
@@ -1096,7 +1042,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>DPDeinitS</code> ?</p>
@@ -1122,22 +1068,14 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" title="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-thumbnail="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-sub-html="<h2>Table 6-16 DPDeinitS transition signal truth table</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png, /images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png 1.5x, /images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" />
-            </a><figcaption class="image-caption">Table 6-16 DPDeinitS transition signal truth table</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" title="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-thumbnail="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-sub-html="<h2>Table 6-16 DPDeinitS transition signal truth table</h2>"><img src="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" alt="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-16 DPDeinitS transition signal truth table</figcaption>
             </figure>
     </div>
 </div>
 </div>
     </div>
 </div>
-<h3 id="step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits">Step20: Module initializes the Data Path and clears its DPInitPending bits.</h3>
+<h3 id="step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits"><a href="#step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits" class="header-mark" aria-labelledby="loveit-heading-2f21789cc14947786ca767bca67093be14c7d33361f4aecc73a4654acd1fbc83"></a><span id="loveit-heading-2f21789cc14947786ca767bca67093be14c7d33361f4aecc73a4654acd1fbc83">Step20: Module initializes the Data Path and clears its DPInitPending bits.</span></h3>
 <blockquote>
 <p>模組執行內部初始化程序，並更新 <code>DPInitPending</code> 狀態。</p>
 <p><br>
@@ -1157,7 +1095,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized">Step21: Once the Data Path is initialized the module sets the DPStateChangedFlag bits, on entry into DPInitialized.</h3>
+<h3 id="step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized"><a href="#step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized" class="header-mark" aria-labelledby="loveit-heading-140e3918c1323ef407c3fccf8fb459ae8e20e93547e7436c1615abfdb3f9788f"></a><span id="loveit-heading-140e3918c1323ef407c3fccf8fb459ae8e20e93547e7436c1615abfdb3f9788f">Step21: Once the Data Path is initialized the module sets the DPStateChangedFlag bits, on entry into DPInitialized.</span></h3>
 <blockquote>
 <p>模組<strong>完成初始化後</strong>隨之進入 <code>DPInitialized</code> 狀態。</p>
 <p>並更新 <code>DPStateChangedFlag</code> 即通知 Host 端程序已經完成。</p>
@@ -1179,7 +1117,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><ul>
@@ -1187,22 +1125,14 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" title="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-thumbnail="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-sub-html="<h2>Table 6-19 Data Path State Changed Flag behaviors</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png, /images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png 1.5x, /images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" />
-            </a><figcaption class="image-caption">Table 6-19 Data Path State Changed Flag behaviors</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" title="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-thumbnail="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-sub-html="<h2>Table 6-19 Data Path State Changed Flag behaviors</h2>"><img src="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" alt="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-19 Data Path State Changed Flag behaviors</figcaption>
             </figure>
     </div>
 </div>
 </div>
     </div>
 </div>
-<h3 id="step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt">Step22: Host detects assertion of Interrupt and reads all Flags to clear the interrupt.</h3>
+<h3 id="step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt"><a href="#step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt" class="header-mark" aria-labelledby="loveit-heading-b861f0cb6ef6be65a1669e873e59a77f9a873645b8421c33d5d58c5cb9920b55"></a><span id="loveit-heading-b861f0cb6ef6be65a1669e873e59a77f9a873645b8421c33d5d58c5cb9920b55">Step22: Host detects assertion of Interrupt and reads all Flags to clear the interrupt.</span></h3>
 <blockquote>
 <p>檢查目前所有的 Flag 狀態，清除 interrupt。</p>
 <p>此時 Host 讀取到  Module 已經進入到 <code>DPInitialized</code>，因此清除相關 Interrupt ，並準備進入到下一階段（將開始逐步啟用 Tx）。</p>
@@ -1222,7 +1152,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </li>
 </ul>
 <p>\</p>
-<h3 id="step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction">Step23: Host requests activation of the Data Path … Host writes the new contents of the OutputDisableTx register in a single write transaction.</h3>
+<h3 id="step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction"><a href="#step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction" class="header-mark" aria-labelledby="loveit-heading-04fdf60c75e7c630fd15087c6979561b934562c2a375b50b49a7f35a14833fc1"></a><span id="loveit-heading-04fdf60c75e7c630fd15087c6979561b934562c2a375b50b49a7f35a14833fc1">Step23: Host requests activation of the Data Path … Host writes the new contents of the OutputDisableTx register in a single write transaction.</span></h3>
 <blockquote>
 <p>Host 在能互相傳送流量前，需請求啟用 Data Path，設定 <code>0b</code>: clearing the <code>OutputDisableTx</code>。</p>
 <p><br>
@@ -1247,7 +1177,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>在對 <code>OutputDisableTx</code> register 進行操作時要注意以下事項：</p>
@@ -1265,7 +1195,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul></div>
     </div>
 </div>
-<h3 id="step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon">Step24: Module sees DPDeactivateS transition signal is FALSE and transitions the Data Path state to DPTxTurnOn.</h3>
+<h3 id="step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon"><a href="#step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon" class="header-mark" aria-labelledby="loveit-heading-e592908797811f50706055fae180b8d41979c951e1d4c9bb0a1f72bf32eceb86"></a><span id="loveit-heading-e592908797811f50706055fae180b8d41979c951e1d4c9bb0a1f72bf32eceb86">Step24: Module sees DPDeactivateS transition signal is FALSE and transitions the Data Path state to DPTxTurnOn.</span></h3>
 <blockquote>
 <p>內部邏輯訊號改變，Data Path 允許改變狀態至 <code>DPTxTurnOn</code>。</p>
 </blockquote>
@@ -1283,7 +1213,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div class="details admonition tip open">
     <div class="details-summary admonition-title">
-        <i class="icon far fa-lightbulb" aria-hidden="true"></i>提示<i class="details-icon fas fa-angle-right" aria-hidden="true"></i>
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>提示<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
     </div>
     <div class="details-content">
         <div class="admonition-content"><p>什麼是 <code>DPDeactivateS</code> ?</p>
@@ -1298,15 +1228,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" title="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-thumbnail="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-sub-html="<h2>DPDeactivateS (DataPathDeactivateS)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png, /images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png 1.5x, /images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" />
-            </a><figcaption class="image-caption">DPDeactivateS (DataPathDeactivateS)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" title="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-thumbnail="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-sub-html="<h2>DPDeactivateS (DataPathDeactivateS)</h2>"><img src="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" alt="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">DPDeactivateS (DataPathDeactivateS)</figcaption>
             </figure>
     </div>
 </div>
@@ -1335,22 +1257,14 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 <div style="display: flex; justify-content: center;">
     <div style="width: 70%;">
-        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" title="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-thumbnail="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-sub-html="<h2>Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</h2>">
-                <img
-                    class="lazyload"
-                    src="/svg/loading.min.svg"
-                    data-src="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png"
-                    data-srcset="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png, /images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png 1.5x, /images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png 2x"
-                    data-sizes="auto"
-                    alt="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" />
-            </a><figcaption class="image-caption">Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</figcaption>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" title="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-thumbnail="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-sub-html="<h2>Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" alt="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</figcaption>
             </figure>
     </div>
 </div>
 </div>
     </div>
 </div>
-<h3 id="step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated">Step25: Modules enables all Tx outputs for the Data Path being activated</h3>
+<h3 id="step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated"><a href="#step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated" class="header-mark" aria-labelledby="loveit-heading-d0e6ac1970604b7d5cbe06a6ab1941c77d7bf0bc7803c6d3078ffd27e4b8cea3"></a><span id="loveit-heading-d0e6ac1970604b7d5cbe06a6ab1941c77d7bf0bc7803c6d3078ffd27e4b8cea3">Step25: Modules enables all Tx outputs for the Data Path being activated</span></h3>
 <blockquote>
 <p>這是 <strong>Tx Turn On</strong> 過程的物理執行階段。</p>
 <p>現階段由 <code>M=ModuleReady, D=DPInitialized → D=DPTxTurnOn</code>。</p>
@@ -1370,7 +1284,7 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated">Step26: Once the Data Path is activated the module sets the DPStateChangedFlag bits, on entry into DPActivated</h3>
+<h3 id="step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated"><a href="#step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated" class="header-mark" aria-labelledby="loveit-heading-17367cc014ef41d07bc7519b20ddd03c826cf8237785b9564d601627a0af55cc"></a><span id="loveit-heading-17367cc014ef41d07bc7519b20ddd03c826cf8237785b9564d601627a0af55cc">Step26: Once the Data Path is activated the module sets the DPStateChangedFlag bits, on entry into DPActivated</span></h3>
 <blockquote>
 <p>現階段由 <code>M=ModuleReady, D=DPTxTurnOn → D=DPActivated</code>。</p>
 <p>標誌著 Data Path 正式進入運作狀態 (completion of DP activation)。</p>
@@ -1390,8 +1304,8 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h2 id="第五階段傳輸流量-carry-the-traffic">第五階段：傳輸流量 (Carry the traffic)</h2>
-<h3 id="step27-host-detects-assertion-of-interrupt-">Step27: Host detects assertion of Interrupt …</h3>
+<h2 id="第五階段傳輸流量-carry-the-traffic"><a href="#%e7%ac%ac%e4%ba%94%e9%9a%8e%e6%ae%b5%e5%82%b3%e8%bc%b8%e6%b5%81%e9%87%8f-carry-the-traffic" class="header-mark" aria-labelledby="loveit-heading-6a4a1a73c92af004026743634f3aea11b4812553277e8f66ec6e77294ae76797"></a><span id="loveit-heading-6a4a1a73c92af004026743634f3aea11b4812553277e8f66ec6e77294ae76797">第五階段：傳輸流量 (Carry the traffic)</span></h2>
+<h3 id="step27-host-detects-assertion-of-interrupt-"><a href="#step27-host-detects-assertion-of-interrupt-" class="header-mark" aria-labelledby="loveit-heading-7ed1a71ed57ae06a7c7c53dfa8e1ecb57be44adffe4f29a5a6be37579fce8c0a"></a><span id="loveit-heading-7ed1a71ed57ae06a7c7c53dfa8e1ecb57be44adffe4f29a5a6be37579fce8c0a">Step27: Host detects assertion of Interrupt …</span></h3>
 <blockquote>
 <p>Host 讀取到 <strong><code>DPStateChangedFlag</code></strong> Interrupt，發現 Module 已經進入到 <code>DPActivated</code>。</p>
 </blockquote>
@@ -1409,18 +1323,18 @@ Module Present 硬體接腳（QSFP-DD/QSFP 為 Pin 27），用來讓 Host 偵測
 </ul>
 </li>
 </ul>
-<h3 id="step28-host-uses-the-activated-data-path-to-carry-live-traffic">Step28: Host uses the activated Data Path to carry live traffic</h3>
+<h3 id="step28-host-uses-the-activated-data-path-to-carry-live-traffic"><a href="#step28-host-uses-the-activated-data-path-to-carry-live-traffic" class="header-mark" aria-labelledby="loveit-heading-93453554cd2d50bf795430999e7048e2295ccc0ccd754c3f20c98b0eac299771"></a><span id="loveit-heading-93453554cd2d50bf795430999e7048e2295ccc0ccd754c3f20c98b0eac299771">Step28: Host uses the activated Data Path to carry live traffic</span></h3>
 <blockquote>
 <p>Host 使用已啟動的資料通路來傳輸實際流量</p>
 </blockquote>
-<h2 id="收尾">收尾</h2>
+<h2 id="收尾"><a href="#%e6%94%b6%e5%b0%be" class="header-mark" aria-labelledby="loveit-heading-1945b05091c20784b625be16466e2cb8291a3ac586e0b18f8ed7b7c2cf3ee3e1"></a><span id="loveit-heading-1945b05091c20784b625be16466e2cb8291a3ac586e0b18f8ed7b7c2cf3ee3e1">收尾</span></h2>
 <p>讀懂上面的 init flow 後，自然會想：<strong>萬一模組插上去卻 link 不起來，要怎麼知道卡在哪一步？</strong></p>
 <p>藍後啊～ 本文這套 CMIS 狀態機，有寫成了一個唯讀的診斷工具——直接讀模組 EEPROM，
 照同樣的順序逐步檢查（Identifier → ModuleState → ApSel → ConfigStatus → DataPath State →
 Tx/Rx 訊號…），輸出「卡在哪一步」的報告；對 coherent / ZR 模組還會額外解析 C-CMIS 的
 光功率、pre-FEC BER、OSNR / Q margin、雷射頻率與 VDM 告警旗標。</p>
 <blockquote>
-<p>工具：<a href="https://github.com/seisokeii/xcver-eeprom-debug" target="_blank" rel="noopener noreffer "><code>xcver-eeprom-debug</code></a></p>
+<p>工具：<a href="https://github.com/seisokeii/xcver-eeprom-debug" target="_blank" rel="noopener noreferrer "><code>xcver-eeprom-debug</code></a></p>
 </blockquote>
 <blockquote>
 <p>這套工具我打算就先停住開發，因為沒那麼多時間去碰QQ</p>
@@ -1430,20 +1344,20 @@ Tx/Rx 訊號…），輸出「卡在哪一步」的報告；對 coherent / ZR �
 <p>好啦，我知道這一篇其實對於網工來說就當作是一個 0% 水份的乾貨&hellip; 沒幫助XD 但是這對我來說就是一個過程紀錄而已，曾經碰過的東西記錄一下~</p>
 <p>如果有想要成為 transceiver 大師的話，那 NOS 跟 transceiver firmware 都建議要懂，小弟我打包票你絕對會是個萬人迷XD</p>
 <hr>
-<h2 id="reference-參考文章">Reference 參考文章</h2>
+<h2 id="reference-參考文章"><a href="#reference-%e5%8f%83%e8%80%83%e6%96%87%e7%ab%a0" class="header-mark" aria-labelledby="loveit-heading-f48eb50b1070d6f7e56d8ce343bcb3179435ae6e2c25574965cc8a60ca999769"></a><span id="loveit-heading-f48eb50b1070d6f7e56d8ce343bcb3179435ae6e2c25574965cc8a60ca999769">Reference 參考文章</span></h2>
 <p>非常感謝以下博主寫的文章讓小弟可以參考～</p>
 <ul>
-<li><a href="https://members.snia.org/document/dl/25916" target="_blank" rel="noopener noreffer ">PUBLISHED SFF-8472.pdf</a></li>
-<li><a href="https://members.snia.org/document/dl/26418" target="_blank" rel="noopener noreffer ">PUBLISHED SFF-8636.pdf</a></li>
-<li><a href="https://members.snia.org/document/dl/26423" target="_blank" rel="noopener noreffer ">PUBLISHED SFF-8024.pdf</a></li>
-<li><a href="http://www.qsfp-dd.com/wp-content/uploads/2021/05/CMIS5p0.pdf" target="_blank" rel="noopener noreffer ">CMIS5p0-1.pdf CMIS 5.0</a></li>
-<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.2.pdf" target="_blank" rel="noopener noreffer ">OIF-CMIS-05.2.pdf CMIS 5.2</a></li>
-<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.3.pdf" target="_blank" rel="noopener noreffer ">OIF-CMIS-05.3.pdf CMIS 5.3</a></li>
-<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreffer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
-<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-800ZR-01.0.pdf" target="_blank" rel="noopener noreffer ">OIF-800ZR-01.0.pdf</a></li>
-<li><a href="https://github.com/sonic-net/SONiC/blob/master/doc/sfp-cmis/cmis-init.md" target="_blank" rel="noopener noreffer ">SONiC cmis-init document</a></li>
+<li><a href="https://members.snia.org/document/dl/25916" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8472.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26418" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8636.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26423" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8024.pdf</a></li>
+<li><a href="http://www.qsfp-dd.com/wp-content/uploads/2021/05/CMIS5p0.pdf" target="_blank" rel="noopener noreferrer ">CMIS5p0-1.pdf CMIS 5.0</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.2.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.2.pdf CMIS 5.2</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.3.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.3.pdf CMIS 5.3</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-800ZR-01.0.pdf" target="_blank" rel="noopener noreferrer ">OIF-800ZR-01.0.pdf</a></li>
+<li><a href="https://github.com/sonic-net/SONiC/blob/master/doc/sfp-cmis/cmis-init.md" target="_blank" rel="noopener noreferrer ">SONiC cmis-init document</a></li>
 </ul>
-</div><div class="post-footer" id="post-footer">
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
@@ -1452,37 +1366,38 @@ Tx/Rx 訊號…），輸出「卡在哪一步」的報告；對 coherent / ZR �
         <div class="post-info-line">
             <div class="post-info-md"></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動" data-hashtags="Transceiver,Edgecore,SONiC"><i class="fab fa-x-twitter" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動"><i class="fab fa-threads" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動" data-description=""><i class="fab fa-diaspora" aria-hidden="true"></i></a><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2ftransceiver%2ftransceiver-intro-03%2f&amp;text=Transceiver%20%e8%88%87%20SONiC%20%e4%ba%92%e5%8b%95" target="_blank" title="分享到 Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a></span>
+                <span><button type="button" class="link-like" title="分享到 X" aria-label="分享到 X" data-sharer="x" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動" data-hashtags="Transceiver,Edgecore,SONiC"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="分享到 Threads" aria-label="分享到 Threads" data-sharer="threads" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="分享到 Diaspora" aria-label="分享到 Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" data-title="Transceiver 與 SONiC 互動" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fzh-tw%2fposts%2ftransceiver%2ftransceiver-intro-03%2f&amp;text=Transceiver%20%e8%88%87%20SONiC%20%e4%ba%92%e5%8b%95" target="_blank" title="分享到 Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
             </div>
         </div>
     </div>
 
     <div class="post-info-more">
-        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/zh-tw/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/zh-tw/tags/edgecore/">Edgecore</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a></section>
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/zh-tw/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/zh-tw/tags/edgecore/">Edgecore</a>,&nbsp;<a href="/zh-tw/tags/sonic/">SONiC</a></section>
         <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">主頁</a></span>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/zh-tw/">首頁</a></span>
         </section>
     </div>
 
-    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-02/" class="prev" rel="prev" title="Fiber Optic Transceiver Module EEPROM 簡介"><i class="fas fa-angle-left" aria-hidden="true"></i>Fiber Optic Transceiver Module EEPROM 簡介</a>
-            <a href="/zh-tw/posts/transceiver/transceiver-intro-04/" class="next" rel="next" title="CFP2 與 ZR Transceiver 簡介">CFP2 與 ZR Transceiver 簡介<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    <div class="post-nav"><a href="/zh-tw/posts/transceiver/transceiver-intro-02/" class="prev" rel="prev" title="Fiber Optic Transceiver Module EEPROM 簡介"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Fiber Optic Transceiver Module EEPROM 簡介</a>
+            <a href="/zh-tw/posts/transceiver/transceiver-intro-04/" class="next" rel="next" title="CFP2 與 ZR Transceiver 簡介">CFP2 與 ZR Transceiver 簡介<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
 </div>
-<div id="comments"><div id="disqus_thread" class="comment"></div><noscript>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
-            </noscript></div></article></div>
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 1.0.0"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
-                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
 
         <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到頂部">
-                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
             </a>
         </div>
 
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
-                <i class="fas fa-comment" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://.disqus.com/embed.js" defer></script><script src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script><script src="/lib/lunr/lunr.stemmer.support.min.js"></script><script src="/lib/lunr/lunr.zh.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config={"comment":{},"search":{"highlightTag":"em","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};</script><script src="/js/theme.js"></script></body>
+        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>
