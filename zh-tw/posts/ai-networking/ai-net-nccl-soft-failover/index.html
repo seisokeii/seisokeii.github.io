@@ -11,7 +11,7 @@
     <meta property="og:type" content="article">
         <meta property="article:section" content="posts">
         <meta property="article:published_time" content="2026-11-12T15:44:32+08:00">
-        <meta property="article:modified_time" content="2026-11-12T16:18:45+08:00">
+        <meta property="article:modified_time" content="2026-12-22T09:26:28+08:00">
         <meta property="article:tag" content="AI-Networking">
     <meta property="og:image" content="https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg">
 
@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-11-12T16:18:45+08:00","datePublished":"2026-11-12T15:44:32+08:00","genre":"posts","headline":"NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover","image":["https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg"],"inLanguage":"zh-TW","keywords":"AI-Networking","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/","wordCount":14188}</script></head>
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/" /><link rel="next" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-12-22T09:26:28+08:00","datePublished":"2026-11-12T15:44:32+08:00","genre":"posts","headline":"NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover","image":["https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg"],"inLanguage":"zh-TW","keywords":"AI-Networking","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/","wordCount":13997}</script></head>
     <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
           (() => {
             const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -70,7 +70,7 @@
 </button>
 <span class="menu-item language link-like" title="選擇語言">
                     <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
-                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" selected>繁體中文</option></select>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/ai-networking/ai-net-nccl-soft-failover/">English</option><option value="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" selected>繁體中文</option></select>
                 </span></div>
         </div>
     </div>
@@ -93,7 +93,7 @@
 </button>
 <span class="menu-item language link-like" title="選擇語言">
                     <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
-                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" selected>繁體中文</option></select>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/ai-networking/ai-net-nccl-soft-failover/">English</option><option value="/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/" selected>繁體中文</option></select>
                 </span></div>
     </div>
 </header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
@@ -133,8 +133,8 @@
         </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover">NCCL 無 GPU 測試網路層的 Timeout 與 Port Failover</h1><div class="post-meta" data-pagefind-ignore>
             <div class="post-meta-line">
                 <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/ai-networking/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>AI-Networking</a></span></div>
-            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-11-12">2026-11-12</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 14188 字&nbsp;
-                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 29 分鐘&nbsp;
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-11-12">2026-11-12</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 13997 字&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 28 分鐘&nbsp;
             </div></div><figure class="featured-image"><img src="/images/AINetworking/ai-net-dgx-spark-01.jpeg" alt="/images/AINetworking/ai-net-dgx-spark-01.jpeg" title="/images/AINetworking/ai-net-dgx-spark-01.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目錄</span>
@@ -145,114 +145,117 @@
     <li><a href="#前言">前言</a>
       <ul>
         <li><a href="#重點摘要">重點摘要</a></li>
-        <li><a href="#目錄">目錄</a></li>
       </ul>
     </li>
-  </ul>
-
-  <ul>
-    <li><a href="#1-nccl-是什麼">1. NCCL 是什麼</a>
+    <li><a href="#第一部分觀念">第一部分：觀念</a>
       <ul>
-        <li><a href="#為什麼需要它">為什麼需要它</a></li>
-        <li><a href="#資料怎麼傳ring">資料怎麼傳：Ring</a></li>
-      </ul>
-    </li>
-    <li><a href="#2-nccl-的分層以及為什麼可以不用-gpu">2. NCCL 的分層，以及為什麼可以不用 GPU</a></li>
-    <li><a href="#3-rdmaroceqpsoftroce">3. RDMA、RoCE、QP、SoftRoCE</a>
-      <ul>
-        <li><a href="#nccl-怎麼傳一筆資料">NCCL 怎麼傳一筆資料</a></li>
-      </ul>
-    </li>
-    <li><a href="#4-名詞對照表">4. 名詞對照表</a></li>
-  </ul>
-
-  <ul>
-    <li><a href="#5-實驗環境">5. 實驗環境</a>
-      <ul>
-        <li><a href="#硬體與軟體">硬體與軟體</a></li>
-        <li><a href="#拓樸">拓樸</a></li>
-      </ul>
-    </li>
-    <li><a href="#6-步驟一建立-softroce">6. 步驟一：建立 SoftRoCE</a>
-      <ul>
-        <li><a href="#6-1-確認沒有-gpu也沒有-rdma-網卡">6-1. 確認沒有 GPU，也沒有 RDMA 網卡</a></li>
-        <li><a href="#6-2-在兩台都建立-rxe0-和-rxe1">6-2. 在兩台都建立 rxe0 和 rxe1</a></li>
-        <li><a href="#6-3-看一下-gid">6-3. 看一下 GID</a></li>
-        <li><a href="#6-4-用標準工具確認-rdma-能通">6-4. 用標準工具確認 RDMA 能通</a></li>
-      </ul>
-    </li>
-    <li><a href="#7-步驟二編譯-nccl-和測試程式">7. 步驟二：編譯 NCCL 和測試程式</a>
-      <ul>
-        <li><a href="#7-1-安裝-cuda-編譯器但不裝驅動">7-1. 安裝 CUDA 編譯器，但不裝驅動</a></li>
-        <li><a href="#7-2-編譯-nccl">7-2. 編譯 NCCL</a></li>
-        <li><a href="#7-3-測試程式-nccl_net_poc">7-3. 測試程式 <code>nccl_net_poc</code></a></li>
-        <li><a href="#7-4-編譯並確認沒有依賴-cuda-的動態函式庫">7-4. 編譯並確認沒有依賴 CUDA 的動態函式庫</a></li>
-      </ul>
-    </li>
-    <li><a href="#8-步驟三第一次傳輸">8. 步驟三：第一次傳輸</a>
-      <ul>
-        <li><a href="#8-1-設定環境變數">8-1. 設定環境變數</a></li>
-        <li><a href="#8-2-nccl-認得這張網卡嗎">8-2. NCCL 認得這張網卡嗎？</a></li>
-        <li><a href="#8-3-傳-300-筆-4-mb-資料並比對內容">8-3. 傳 300 筆 4 MB 資料，並比對內容</a></li>
-        <li><a href="#nccl_net_poc-和-ib_write_bw-差在哪"><code>nccl_net_poc</code> 和 <code>ib_write_bw</code> 差在哪？</a></li>
-      </ul>
-    </li>
-    <li><a href="#9-步驟四看看線上的封包">9. 步驟四：看看線上的封包</a>
-      <ul>
-        <li><a href="#9-1-一條連線開-4-條-qp">9-1. 一條連線開 4 條 QP</a></li>
-        <li><a href="#9-2-dscp-標記">9-2. DSCP 標記</a></li>
-      </ul>
-    </li>
-  </ul>
-
-  <ul>
-    <li><a href="#10-實驗一roce-timeout">10. 實驗一：RoCE Timeout</a>
-      <ul>
-        <li><a href="#10-1-原理">10-1. 原理</a></li>
-        <li><a href="#10-2-做法">10-2. 做法</a></li>
-        <li><a href="#10-3-傳送端看到的錯誤timeout20retry_cnt6">10-3. 傳送端看到的錯誤（TIMEOUT=20、RETRY_CNT=6）</a></li>
-        <li><a href="#10-4-結果跟公式幾乎一樣">10-4. 結果：跟公式幾乎一樣</a></li>
-        <li><a href="#10-5-為什麼預設值永遠不報錯">10-5. 為什麼預設值永遠不報錯？</a></li>
-      </ul>
-    </li>
-    <li><a href="#11-實驗二port-failover">11. 實驗二：Port Failover</a>
-      <ul>
-        <li><a href="#11-1-原理">11-1. 原理</a></li>
-        <li><a href="#11-2-第一次嘗試失敗了">11-2. 第一次嘗試：失敗了</a></li>
-        <li><a href="#11-3-繞過方法用-bridge-讓-softroce-察覺不到本地斷線">11-3. 繞過方法：用 bridge 讓 SoftRoCE 察覺不到本地斷線</a>
+        <li><a href="#1-nccl-是什麼">1. NCCL 是什麼</a>
           <ul>
-            <li><a href="#備份原本的設定">備份原本的設定</a></li>
-            <li><a href="#套用新設定">套用新設定</a></li>
-            <li><a href="#加入-dummy-成員並把-rxe1-建在-br1-上">加入 dummy 成員，並把 rxe1 建在 br1 上</a></li>
-            <li><a href="#先單獨確認效果">先單獨確認效果</a></li>
+            <li><a href="#為什麼需要它">為什麼需要它</a></li>
+            <li><a href="#資料怎麼傳ring">資料怎麼傳：Ring</a></li>
           </ul>
         </li>
-        <li><a href="#11-4-正式測試">11-4. 正式測試</a>
+        <li><a href="#2-nccl-的分層以及為什麼可以不用-gpu">2. NCCL 的分層，以及為什麼可以不用 GPU</a></li>
+        <li><a href="#3-rdmaroceqpsoftroce">3. RDMA、RoCE、QP、SoftRoCE</a>
           <ul>
-            <li><a href="#環境變數">環境變數</a></li>
-            <li><a href="#啟動傳輸">啟動傳輸</a></li>
-            <li><a href="#傳輸中在交換器上製造斷線">傳輸中，在交換器上製造斷線</a></li>
-            <li><a href="#傳送端看到的完整過程">傳送端看到的完整過程</a></li>
-            <li><a href="#接收端的結果">接收端的結果</a></li>
+            <li><a href="#nccl-怎麼傳一筆資料">NCCL 怎麼傳一筆資料</a></li>
           </ul>
         </li>
-        <li><a href="#11-5-結果整理">11-5. 結果整理</a></li>
-        <li><a href="#11-6-還原設定">11-6. 還原設定</a></li>
+        <li><a href="#4-名詞對照表">4. 名詞對照表</a></li>
       </ul>
     </li>
-  </ul>
-
-  <ul>
-    <li><a href="#12-踩過的坑">12. 踩過的坑</a></li>
-    <li><a href="#13-這個實驗證明了什麼沒證明什麼">13. 這個實驗證明了什麼、沒證明什麼</a></li>
-    <li><a href="#14-對網路設計的啟示">14. 對網路設計的啟示</a></li>
-    <li><a href="#下一步">下一步</a></li>
-    <li><a href="#參考資料">參考資料</a></li>
-    <li><a href="#附錄">附錄</a>
+    <li><a href="#第二部分讓-nccl-網路層跑起來">第二部分：讓 NCCL 網路層跑起來</a>
       <ul>
-        <li><a href="#附錄-a測試程式原始碼">附錄 A：測試程式原始碼</a></li>
-        <li><a href="#附錄-bnetplan-設定">附錄 B：netplan 設定</a></li>
-        <li><a href="#附錄-c本文用到的-nccl-環境變數">附錄 C：本文用到的 NCCL 環境變數</a></li>
+        <li><a href="#5-實驗環境">5. 實驗環境</a>
+          <ul>
+            <li><a href="#硬體與軟體">硬體與軟體</a></li>
+            <li><a href="#拓樸">拓樸</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-步驟一建立-softroce">6. 步驟一：建立 SoftRoCE</a>
+          <ul>
+            <li><a href="#6-1-確認沒有-gpu也沒有-rdma-網卡">6-1. 確認沒有 GPU，也沒有 RDMA 網卡</a></li>
+            <li><a href="#6-2-在兩台都建立-rxe0-和-rxe1">6-2. 在兩台都建立 rxe0 和 rxe1</a></li>
+            <li><a href="#6-3-看一下-gid">6-3. 看一下 GID</a></li>
+            <li><a href="#6-4-用標準工具確認-rdma-能通">6-4. 用標準工具確認 RDMA 能通</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-步驟二編譯-nccl-和測試程式">7. 步驟二：編譯 NCCL 和測試程式</a>
+          <ul>
+            <li><a href="#7-1-安裝-cuda-編譯器但不裝驅動">7-1. 安裝 CUDA 編譯器，但不裝驅動</a></li>
+            <li><a href="#7-2-編譯-nccl">7-2. 編譯 NCCL</a></li>
+            <li><a href="#7-3-測試程式-nccl_net_poc">7-3. 測試程式 <code>nccl_net_poc</code></a></li>
+            <li><a href="#7-4-編譯並確認沒有依賴-cuda-的動態函式庫">7-4. 編譯並確認沒有依賴 CUDA 的動態函式庫</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-步驟三第一次傳輸">8. 步驟三：第一次傳輸</a>
+          <ul>
+            <li><a href="#8-1-設定環境變數">8-1. 設定環境變數</a></li>
+            <li><a href="#8-2-nccl-認得這張網卡嗎">8-2. NCCL 認得這張網卡嗎？</a></li>
+            <li><a href="#8-3-傳-300-筆-4-mb-資料並比對內容">8-3. 傳 300 筆 4 MB 資料，並比對內容</a></li>
+            <li><a href="#nccl_net_poc-和-ib_write_bw-差在哪"><code>nccl_net_poc</code> 和 <code>ib_write_bw</code> 差在哪？</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-步驟四看看線上的封包">9. 步驟四：看看線上的封包</a>
+          <ul>
+            <li><a href="#9-1-一條連線開-4-條-qp">9-1. 一條連線開 4 條 QP</a></li>
+            <li><a href="#9-2-dscp-標記">9-2. DSCP 標記</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#第三部分故障實驗">第三部分：故障實驗</a>
+      <ul>
+        <li><a href="#10-實驗一roce-timeout">10. 實驗一：RoCE Timeout</a>
+          <ul>
+            <li><a href="#10-1-原理">10-1. 原理</a></li>
+            <li><a href="#10-2-做法">10-2. 做法</a></li>
+            <li><a href="#10-3-傳送端看到的錯誤timeout20retry_cnt6">10-3. 傳送端看到的錯誤（TIMEOUT=20、RETRY_CNT=6）</a></li>
+            <li><a href="#10-4-結果跟公式幾乎一樣">10-4. 結果：跟公式幾乎一樣</a></li>
+            <li><a href="#10-5-為什麼預設值永遠不報錯">10-5. 為什麼預設值永遠不報錯？</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-實驗二port-failover">11. 實驗二：Port Failover</a>
+          <ul>
+            <li><a href="#11-1-原理">11-1. 原理</a></li>
+            <li><a href="#11-2-第一次嘗試失敗了">11-2. 第一次嘗試：失敗了</a></li>
+            <li><a href="#11-3-繞過方法用-bridge-讓-softroce-察覺不到本地斷線">11-3. 繞過方法：用 bridge 讓 SoftRoCE 察覺不到本地斷線</a>
+              <ul>
+                <li><a href="#備份原本的設定">備份原本的設定</a></li>
+                <li><a href="#套用新設定">套用新設定</a></li>
+                <li><a href="#加入-dummy-成員並把-rxe1-建在-br1-上">加入 dummy 成員，並把 rxe1 建在 br1 上</a></li>
+                <li><a href="#先單獨確認效果">先單獨確認效果</a></li>
+              </ul>
+            </li>
+            <li><a href="#11-4-正式測試">11-4. 正式測試</a>
+              <ul>
+                <li><a href="#環境變數">環境變數</a></li>
+                <li><a href="#啟動傳輸">啟動傳輸</a></li>
+                <li><a href="#傳輸中在交換器上製造斷線">傳輸中，在交換器上製造斷線</a></li>
+                <li><a href="#傳送端看到的完整過程">傳送端看到的完整過程</a></li>
+                <li><a href="#接收端的結果">接收端的結果</a></li>
+              </ul>
+            </li>
+            <li><a href="#11-5-結果整理">11-5. 結果整理</a></li>
+            <li><a href="#11-6-還原設定">11-6. 還原設定</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#第四部分心得">第四部分：心得</a>
+      <ul>
+        <li><a href="#12-踩過的坑">12. 踩過的坑</a></li>
+        <li><a href="#13-這個實驗證明了什麼沒證明什麼">13. 這個實驗證明了什麼、沒證明什麼</a></li>
+        <li><a href="#14-對網路設計的啟示">14. 對網路設計的啟示</a></li>
+        <li><a href="#下一步">下一步</a></li>
+        <li><a href="#參考資料">參考資料</a></li>
+        <li><a href="#附錄">附錄</a>
+          <ul>
+            <li><a href="#附錄-a測試程式原始碼">附錄 A：測試程式原始碼</a></li>
+            <li><a href="#附錄-bnetplan-設定">附錄 B：netplan 設定</a></li>
+            <li><a href="#附錄-c本文用到的-nccl-環境變數">附錄 C：本文用到的 NCCL 環境變數</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
@@ -281,47 +284,12 @@
 <li><strong>Port Failover</strong>：成功。斷掉一個 plane 後約 2 秒完成切換，傳輸沒有中斷；port 恢復後，NCCL 自動把它加回來。8000 筆 × 4 MB 的資料比對全部正確。</li>
 <li>限制：SoftRoCE 不是實體網卡。這個實驗證明的是 NCCL 的<strong>邏輯</strong>，不是實體網卡上的<strong>效能</strong>。</li>
 </ul>
-<h3 id="目錄"><a href="#%e7%9b%ae%e9%8c%84" class="header-mark" aria-labelledby="loveit-heading-a18dab9c44a0330917a0cf7af50f936334e631c7dc7c6efa81b6d2534bfb6f9b"></a><span id="loveit-heading-a18dab9c44a0330917a0cf7af50f936334e631c7dc7c6efa81b6d2534bfb6f9b">目錄</span></h3>
-<ul>
-<li><a href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e8%a7%80%e5%bf%b5" rel="">第一部分：觀念</a>
-<ul>
-<li><a href="#1-nccl-%e6%98%af%e4%bb%80%e9%ba%bc" rel="">1. NCCL 是什麼</a></li>
-<li><a href="#2-nccl-%e7%9a%84%e5%88%86%e5%b1%a4%e4%bb%a5%e5%8f%8a%e7%82%ba%e4%bb%80%e9%ba%bc%e5%8f%af%e4%bb%a5%e4%b8%8d%e7%94%a8-gpu" rel="">2. NCCL 的分層，以及為什麼可以不用 GPU</a></li>
-<li><a href="#3-rdmaroceqpsoftroce" rel="">3. RDMA、RoCE、QP、SoftRoCE</a></li>
-<li><a href="#4-%e5%90%8d%e8%a9%9e%e5%b0%8d%e7%85%a7%e8%a1%a8" rel="">4. 名詞對照表</a></li>
-</ul>
-</li>
-<li><a href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e8%ae%93-nccl-%e7%b6%b2%e8%b7%af%e5%b1%a4%e8%b7%91%e8%b5%b7%e4%be%86" rel="">第二部分：讓 NCCL 網路層跑起來</a>
-<ul>
-<li><a href="#5-%e5%af%a6%e9%a9%97%e7%92%b0%e5%a2%83" rel="">5. 實驗環境</a></li>
-<li><a href="#6-%e6%ad%a5%e9%a9%9f%e4%b8%80%e5%bb%ba%e7%ab%8b-softroce" rel="">6. 步驟一：建立 SoftRoCE</a></li>
-<li><a href="#7-%e6%ad%a5%e9%a9%9f%e4%ba%8c%e7%b7%a8%e8%ad%af-nccl-%e5%92%8c%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" rel="">7. 步驟二：編譯 NCCL 和測試程式</a></li>
-<li><a href="#8-%e6%ad%a5%e9%a9%9f%e4%b8%89%e7%ac%ac%e4%b8%80%e6%ac%a1%e5%82%b3%e8%bc%b8" rel="">8. 步驟三：第一次傳輸</a></li>
-<li><a href="#9-%e6%ad%a5%e9%a9%9f%e5%9b%9b%e7%9c%8b%e7%9c%8b%e7%b7%9a%e4%b8%8a%e7%9a%84%e5%b0%81%e5%8c%85" rel="">9. 步驟四：看看線上的封包</a></li>
-</ul>
-</li>
-<li><a href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86%e6%95%85%e9%9a%9c%e5%af%a6%e9%a9%97" rel="">第三部分：故障實驗</a>
-<ul>
-<li><a href="#10-%e5%af%a6%e9%a9%97%e4%b8%80roce-timeout" rel="">10. 實驗一：RoCE Timeout</a></li>
-<li><a href="#11-%e5%af%a6%e9%a9%97%e4%ba%8cport-failover" rel="">11. 實驗二：Port Failover</a></li>
-</ul>
-</li>
-<li><a href="#%e7%ac%ac%e5%9b%9b%e9%83%a8%e5%88%86%e5%bf%83%e5%be%97" rel="">第四部分：心得</a>
-<ul>
-<li><a href="#12-%e8%b8%a9%e9%81%8e%e7%9a%84%e5%9d%91" rel="">12. 踩過的坑</a></li>
-<li><a href="#13-%e9%80%99%e5%80%8b%e5%af%a6%e9%a9%97%e8%ad%89%e6%98%8e%e4%ba%86%e4%bb%80%e9%ba%bc%e6%b2%92%e8%ad%89%e6%98%8e%e4%bb%80%e9%ba%bc" rel="">13. 這個實驗證明了什麼、沒證明什麼</a></li>
-<li><a href="#14-%e5%b0%8d%e7%b6%b2%e8%b7%af%e8%a8%ad%e8%a8%88%e7%9a%84%e5%95%9f%e7%a4%ba" rel="">14. 對網路設計的啟示</a></li>
-</ul>
-</li>
-<li><a href="#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99" rel="">參考資料</a></li>
-<li><a href="#%e9%99%84%e9%8c%84" rel="">附錄</a></li>
-</ul>
 <hr>
-<h1 id="第一部分觀念"><a href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e8%a7%80%e5%bf%b5" class="header-mark" aria-labelledby="loveit-heading-334ead5097eff38b447b402dc9365adaf8d991cf53c8680237d3da45520764dd"></a><span id="loveit-heading-334ead5097eff38b447b402dc9365adaf8d991cf53c8680237d3da45520764dd">第一部分：觀念</span></h1>
+<h2 id="第一部分觀念"><a href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e8%a7%80%e5%bf%b5" class="header-mark" aria-labelledby="loveit-heading-334ead5097eff38b447b402dc9365adaf8d991cf53c8680237d3da45520764dd"></a><span id="loveit-heading-334ead5097eff38b447b402dc9365adaf8d991cf53c8680237d3da45520764dd">第一部分：觀念</span></h2>
 <p>如果你已經熟悉 NCCL 和 RDMA，可以直接跳到<a href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e8%ae%93-nccl-%e7%b6%b2%e8%b7%af%e5%b1%a4%e8%b7%91%e8%b5%b7%e4%be%86" rel="">第二部分</a>。</p>
-<h2 id="1-nccl-是什麼"><a href="#1-nccl-%e6%98%af%e4%bb%80%e9%ba%bc" class="header-mark" aria-labelledby="loveit-heading-186ea738b3b04f66cfaa848fde54f5022d888bb09272766d7603245ffcd05815"></a><span id="loveit-heading-186ea738b3b04f66cfaa848fde54f5022d888bb09272766d7603245ffcd05815">1. NCCL 是什麼</span></h2>
+<h3 id="1-nccl-是什麼"><a href="#1-nccl-%e6%98%af%e4%bb%80%e9%ba%bc" class="header-mark" aria-labelledby="loveit-heading-186ea738b3b04f66cfaa848fde54f5022d888bb09272766d7603245ffcd05815"></a><span id="loveit-heading-186ea738b3b04f66cfaa848fde54f5022d888bb09272766d7603245ffcd05815">1. NCCL 是什麼</span></h3>
 <p>NCCL（NVIDIA Collective Communications Library）是 NVIDIA 提供的「GPU 之間互相傳資料」的函式庫。PyTorch 等訓練框架在多張 GPU 之間同步資料時，底層用的就是它。</p>
-<h3 id="為什麼需要它"><a href="#%e7%82%ba%e4%bb%80%e9%ba%bc%e9%9c%80%e8%a6%81%e5%ae%83" class="header-mark" aria-labelledby="loveit-heading-5eccf8edc7ef995a66495e1348762aee5568dec8b1cead53bdb1eb857e59b5b0"></a><span id="loveit-heading-5eccf8edc7ef995a66495e1348762aee5568dec8b1cead53bdb1eb857e59b5b0">為什麼需要它</span></h3>
+<h4 id="為什麼需要它"><a href="#%e7%82%ba%e4%bb%80%e9%ba%bc%e9%9c%80%e8%a6%81%e5%ae%83" class="header-mark" aria-labelledby="loveit-heading-5eccf8edc7ef995a66495e1348762aee5568dec8b1cead53bdb1eb857e59b5b0"></a><span id="loveit-heading-5eccf8edc7ef995a66495e1348762aee5568dec8b1cead53bdb1eb857e59b5b0">為什麼需要它</span></h4>
 <p>訓練大模型時，一張 GPU 算不完，會用很多張 GPU 一起算。常見的流程是：</p>
 <ol>
 <li>每張 GPU 拿到不同的訓練資料，各自算出一份「梯度」，也就是模型要怎麼調整的一組數字。</li>
@@ -342,7 +310,7 @@
 </span></span><span class="line"><span class="cl">GPU2: [3, 6]     再發回每一張         GPU2: [10, 20]
 </span></span><span class="line"><span class="cl">GPU3: [4, 8]                        GPU3: [10, 20]</span></span></code></pre></div></div>
 <p><strong>每一輪訓練都要做一次 AllReduce，每次可能傳好幾 GB。</strong> 只要網路變慢或斷掉，所有 GPU 都要停下來等。這就是網路工程師需要了解 NCCL 的原因。</p>
-<h3 id="資料怎麼傳ring"><a href="#%e8%b3%87%e6%96%99%e6%80%8e%e9%ba%bc%e5%82%b3ring" class="header-mark" aria-labelledby="loveit-heading-57ace29fd09d4a0af11e266608fe2f2e1a2f2ccb70621e0b2ad2c86197cab3d6"></a><span id="loveit-heading-57ace29fd09d4a0af11e266608fe2f2e1a2f2ccb70621e0b2ad2c86197cab3d6">資料怎麼傳：Ring</span></h3>
+<h4 id="資料怎麼傳ring"><a href="#%e8%b3%87%e6%96%99%e6%80%8e%e9%ba%bc%e5%82%b3ring" class="header-mark" aria-labelledby="loveit-heading-57ace29fd09d4a0af11e266608fe2f2e1a2f2ccb70621e0b2ad2c86197cab3d6"></a><span id="loveit-heading-57ace29fd09d4a0af11e266608fe2f2e1a2f2ccb70621e0b2ad2c86197cab3d6">資料怎麼傳：Ring</span></h4>
 <p>NCCL 常把 GPU 排成一個環，每張 GPU 只跟「下一張」傳資料，像接力一樣一圈一圈傳下去：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-">
@@ -357,7 +325,7 @@
 </span></span><span class="line"><span class="cl">      ▲                    │
 </span></span><span class="line"><span class="cl">      └────── GPU3 ◀───────┘</span></span></code></pre></div></div>
 <p>從網路的角度看，這會產生<strong>大量「A 傳給 B」的一對一大流量，而且所有連線同時在傳</strong>。</p>
-<h2 id="2-nccl-的分層以及為什麼可以不用-gpu"><a href="#2-nccl-%e7%9a%84%e5%88%86%e5%b1%a4%e4%bb%a5%e5%8f%8a%e7%82%ba%e4%bb%80%e9%ba%bc%e5%8f%af%e4%bb%a5%e4%b8%8d%e7%94%a8-gpu" class="header-mark" aria-labelledby="loveit-heading-fca190255eb47f97db6b42be49988dadd35348f755964ffe710dab7d364ff018"></a><span id="loveit-heading-fca190255eb47f97db6b42be49988dadd35348f755964ffe710dab7d364ff018">2. NCCL 的分層，以及為什麼可以不用 GPU</span></h2>
+<h3 id="2-nccl-的分層以及為什麼可以不用-gpu"><a href="#2-nccl-%e7%9a%84%e5%88%86%e5%b1%a4%e4%bb%a5%e5%8f%8a%e7%82%ba%e4%bb%80%e9%ba%bc%e5%8f%af%e4%bb%a5%e4%b8%8d%e7%94%a8-gpu" class="header-mark" aria-labelledby="loveit-heading-fca190255eb47f97db6b42be49988dadd35348f755964ffe710dab7d364ff018"></a><span id="loveit-heading-fca190255eb47f97db6b42be49988dadd35348f755964ffe710dab7d364ff018">2. NCCL 的分層，以及為什麼可以不用 GPU</span></h3>
 <p>NCCL 內部大致分成這幾層：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-">
@@ -386,12 +354,12 @@
 <li>NCCL 用一張函式表 <code>ncclNetIb</code> 來使用這一層，裡面有 <code>init</code>、<code>listen</code>、<code>connect</code>、<code>accept</code>、<code>regMr</code>、<code>isend</code>、<code>irecv</code>、<code>test</code> 等函式。</li>
 </ul>
 <p>所以做法是：<strong>寫一個小程式，扮演第 ④ 層的角色，直接呼叫 <code>ncclNetIb</code>。註冊記憶體時傳入一般記憶體（<code>NCCL_PTR_HOST</code>），而不是 GPU 記憶體。</strong> 這樣就完全不會碰到 GPU。</p>
-<h2 id="3-rdmaroceqpsoftroce"><a href="#3-rdmaroceqpsoftroce" class="header-mark" aria-labelledby="loveit-heading-234d82f42b401fbe98d648731e81b78b2bd340d322abf6f7a1d08764a99560eb"></a><span id="loveit-heading-234d82f42b401fbe98d648731e81b78b2bd340d322abf6f7a1d08764a99560eb">3. RDMA、RoCE、QP、SoftRoCE</span></h2>
+<h3 id="3-rdmaroceqpsoftroce"><a href="#3-rdmaroceqpsoftroce" class="header-mark" aria-labelledby="loveit-heading-234d82f42b401fbe98d648731e81b78b2bd340d322abf6f7a1d08764a99560eb"></a><span id="loveit-heading-234d82f42b401fbe98d648731e81b78b2bd340d322abf6f7a1d08764a99560eb">3. RDMA、RoCE、QP、SoftRoCE</span></h3>
 <p><strong>RDMA（Remote Direct Memory Access）</strong>：網卡可以直接把資料寫進<strong>對方機器的記憶體</strong>，不經過對方的 CPU 和作業系統，所以延遲低、CPU 負擔小。</p>
 <p><strong>RoCE（RDMA over Converged Ethernet）</strong>：在乙太網路上跑 RDMA。v2 版把資料包在 UDP 封包裡，目的埠固定是 <strong>4791</strong>。</p>
 <p><strong>QP（Queue Pair）</strong>：兩張 RDMA 網卡之間的一條連線，概念類似 TCP connection，但確認收到（ACK）和重傳都由網卡硬體負責。<strong>每條 QP 在線上有自己的 UDP 來源埠</strong>，交換器做 ECMP 分流時，看的就是這類欄位。</p>
 <p><strong>SoftRoCE（rxe）</strong>：Linux 內建的軟體 RDMA。它能把一般乙太網卡「假裝」成 RDMA 網卡，送出真正的 RoCEv2 封包。缺點是由 CPU 處理，速度比較慢，有些錯誤行為也跟實體網卡不同。這一點在後面的實驗會遇到。</p>
-<h3 id="nccl-怎麼傳一筆資料"><a href="#nccl-%e6%80%8e%e9%ba%bc%e5%82%b3%e4%b8%80%e7%ad%86%e8%b3%87%e6%96%99" class="header-mark" aria-labelledby="loveit-heading-c5bb3a30deb4d3c8a1b41e4000b7c35034c5ff220ca1327fcf0b6d03c922e40e"></a><span id="loveit-heading-c5bb3a30deb4d3c8a1b41e4000b7c35034c5ff220ca1327fcf0b6d03c922e40e">NCCL 怎麼傳一筆資料</span></h3>
+<h4 id="nccl-怎麼傳一筆資料"><a href="#nccl-%e6%80%8e%e9%ba%bc%e5%82%b3%e4%b8%80%e7%ad%86%e8%b3%87%e6%96%99" class="header-mark" aria-labelledby="loveit-heading-c5bb3a30deb4d3c8a1b41e4000b7c35034c5ff220ca1327fcf0b6d03c922e40e"></a><span id="loveit-heading-c5bb3a30deb4d3c8a1b41e4000b7c35034c5ff220ca1327fcf0b6d03c922e40e">NCCL 怎麼傳一筆資料</span></h4>
 <p>NCCL 的做法是<strong>接收端先說「我準備好了」，傳送端才開始傳</strong>：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-">
@@ -407,7 +375,7 @@
 </span></span><span class="line"><span class="cl">                                              3. isend()：看到 CTS 才真的送
 </span></span><span class="line"><span class="cl">   ◀──── 4. RDMA WRITE：資料直接寫進接收端記憶體 ────
 </span></span><span class="line"><span class="cl">5. test()：確認資料到了                       5. test()：確認送完了</span></span></code></pre></div></div>
-<h2 id="4-名詞對照表"><a href="#4-%e5%90%8d%e8%a9%9e%e5%b0%8d%e7%85%a7%e8%a1%a8" class="header-mark" aria-labelledby="loveit-heading-77bb309a17de361d7e9196f784f9f562e02cbec2372d60c8b0498511dbb1c445"></a><span id="loveit-heading-77bb309a17de361d7e9196f784f9f562e02cbec2372d60c8b0498511dbb1c445">4. 名詞對照表</span></h2>
+<h3 id="4-名詞對照表"><a href="#4-%e5%90%8d%e8%a9%9e%e5%b0%8d%e7%85%a7%e8%a1%a8" class="header-mark" aria-labelledby="loveit-heading-77bb309a17de361d7e9196f784f9f562e02cbec2372d60c8b0498511dbb1c445"></a><span id="loveit-heading-77bb309a17de361d7e9196f784f9f562e02cbec2372d60c8b0498511dbb1c445">4. 名詞對照表</span></h3>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -466,9 +434,9 @@
     </tbody>
   </table>
 </div><hr>
-<h1 id="第二部分讓-nccl-網路層跑起來"><a href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e8%ae%93-nccl-%e7%b6%b2%e8%b7%af%e5%b1%a4%e8%b7%91%e8%b5%b7%e4%be%86" class="header-mark" aria-labelledby="loveit-heading-0e3cccc7d79660a4f85b110fd4d70aaadc0d32929edda254dab7f551a38685cf"></a><span id="loveit-heading-0e3cccc7d79660a4f85b110fd4d70aaadc0d32929edda254dab7f551a38685cf">第二部分：讓 NCCL 網路層跑起來</span></h1>
-<h2 id="5-實驗環境"><a href="#5-%e5%af%a6%e9%a9%97%e7%92%b0%e5%a2%83" class="header-mark" aria-labelledby="loveit-heading-3b945cf2a94e3ee70a698541a4a1a7c8886bc52f3768257447714efb05df0fe6"></a><span id="loveit-heading-3b945cf2a94e3ee70a698541a4a1a7c8886bc52f3768257447714efb05df0fe6">5. 實驗環境</span></h2>
-<h3 id="硬體與軟體"><a href="#%e7%a1%ac%e9%ab%94%e8%88%87%e8%bb%9f%e9%ab%94" class="header-mark" aria-labelledby="loveit-heading-3822d1c2c439b75bbd0879f58012b7c796b1d57b29cc0105cf4cbfee4c878d52"></a><span id="loveit-heading-3822d1c2c439b75bbd0879f58012b7c796b1d57b29cc0105cf4cbfee4c878d52">硬體與軟體</span></h3>
+<h2 id="第二部分讓-nccl-網路層跑起來"><a href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e8%ae%93-nccl-%e7%b6%b2%e8%b7%af%e5%b1%a4%e8%b7%91%e8%b5%b7%e4%be%86" class="header-mark" aria-labelledby="loveit-heading-0e3cccc7d79660a4f85b110fd4d70aaadc0d32929edda254dab7f551a38685cf"></a><span id="loveit-heading-0e3cccc7d79660a4f85b110fd4d70aaadc0d32929edda254dab7f551a38685cf">第二部分：讓 NCCL 網路層跑起來</span></h2>
+<h3 id="5-實驗環境"><a href="#5-%e5%af%a6%e9%a9%97%e7%92%b0%e5%a2%83" class="header-mark" aria-labelledby="loveit-heading-3b945cf2a94e3ee70a698541a4a1a7c8886bc52f3768257447714efb05df0fe6"></a><span id="loveit-heading-3b945cf2a94e3ee70a698541a4a1a7c8886bc52f3768257447714efb05df0fe6">5. 實驗環境</span></h3>
+<h4 id="硬體與軟體"><a href="#%e7%a1%ac%e9%ab%94%e8%88%87%e8%bb%9f%e9%ab%94" class="header-mark" aria-labelledby="loveit-heading-3822d1c2c439b75bbd0879f58012b7c796b1d57b29cc0105cf4cbfee4c878d52"></a><span id="loveit-heading-3822d1c2c439b75bbd0879f58012b7c796b1d57b29cc0105cf4cbfee4c878d52">硬體與軟體</span></h4>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -498,7 +466,7 @@
       </tr>
     </tbody>
   </table>
-</div><h3 id="拓樸"><a href="#%e6%8b%93%e6%a8%b8" class="header-mark" aria-labelledby="loveit-heading-1e1d4be384ebac110bcab499c8d8bc3b1f0c78bae2f9389bb7b668002cd2a000"></a><span id="loveit-heading-1e1d4be384ebac110bcab499c8d8bc3b1f0c78bae2f9389bb7b668002cd2a000">拓樸</span></h3>
+</div><h4 id="拓樸"><a href="#%e6%8b%93%e6%a8%b8" class="header-mark" aria-labelledby="loveit-heading-1e1d4be384ebac110bcab499c8d8bc3b1f0c78bae2f9389bb7b668002cd2a000"></a><span id="loveit-heading-1e1d4be384ebac110bcab499c8d8bc3b1f0c78bae2f9389bb7b668002cd2a000">拓樸</span></h4>
 <p>每台伺服器兩個 port，分別接到交換器上兩個不同的 VLAN，形成兩個獨立的 plane：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-">
@@ -517,8 +485,8 @@
 <li><code>rxe0</code>、<code>rxe1</code> 是等一下要建立的 SoftRoCE 網卡。</li>
 <li>交換器沒有開 PFC、ECN 等 RDMA 相關功能，就是一般的 L2 轉發。本文的實驗只會用到交換器的 <code>shutdown</code> / <code>startup</code>。</li>
 </ul>
-<h2 id="6-步驟一建立-softroce"><a href="#6-%e6%ad%a5%e9%a9%9f%e4%b8%80%e5%bb%ba%e7%ab%8b-softroce" class="header-mark" aria-labelledby="loveit-heading-1c1c952c898a74dfcfc4e085d334745048606d92e6ec41dad55e8af264463310"></a><span id="loveit-heading-1c1c952c898a74dfcfc4e085d334745048606d92e6ec41dad55e8af264463310">6. 步驟一：建立 SoftRoCE</span></h2>
-<h3 id="6-1-確認沒有-gpu也沒有-rdma-網卡"><a href="#6-1-%e7%a2%ba%e8%aa%8d%e6%b2%92%e6%9c%89-gpu%e4%b9%9f%e6%b2%92%e6%9c%89-rdma-%e7%b6%b2%e5%8d%a1" class="header-mark" aria-labelledby="loveit-heading-7894660cba1b19807418c344ff73f4c06f4bbaa7aa28dadfbeaebf5ffab11db2"></a><span id="loveit-heading-7894660cba1b19807418c344ff73f4c06f4bbaa7aa28dadfbeaebf5ffab11db2">6-1. 確認沒有 GPU，也沒有 RDMA 網卡</span></h3>
+<h3 id="6-步驟一建立-softroce"><a href="#6-%e6%ad%a5%e9%a9%9f%e4%b8%80%e5%bb%ba%e7%ab%8b-softroce" class="header-mark" aria-labelledby="loveit-heading-1c1c952c898a74dfcfc4e085d334745048606d92e6ec41dad55e8af264463310"></a><span id="loveit-heading-1c1c952c898a74dfcfc4e085d334745048606d92e6ec41dad55e8af264463310">6. 步驟一：建立 SoftRoCE</span></h3>
+<h4 id="6-1-確認沒有-gpu也沒有-rdma-網卡"><a href="#6-1-%e7%a2%ba%e8%aa%8d%e6%b2%92%e6%9c%89-gpu%e4%b9%9f%e6%b2%92%e6%9c%89-rdma-%e7%b6%b2%e5%8d%a1" class="header-mark" aria-labelledby="loveit-heading-7894660cba1b19807418c344ff73f4c06f4bbaa7aa28dadfbeaebf5ffab11db2"></a><span id="loveit-heading-7894660cba1b19807418c344ff73f4c06f4bbaa7aa28dadfbeaebf5ffab11db2">6-1. 確認沒有 GPU，也沒有 RDMA 網卡</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -533,7 +501,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">09:00.0 Ethernet controller: Intel Corporation I210 Gigabit Network Connection (rev 03)
 </span></span></span></code></pre></div></div>
 <p>只有 Intel 的一般網卡，沒有 NVIDIA GPU，也沒有 Mellanox 這類 RDMA 網卡。</p>
-<h3 id="6-2-在兩台都建立-rxe0-和-rxe1"><a href="#6-2-%e5%9c%a8%e5%85%a9%e5%8f%b0%e9%83%bd%e5%bb%ba%e7%ab%8b-rxe0-%e5%92%8c-rxe1" class="header-mark" aria-labelledby="loveit-heading-be456d862611c4dcddb4f9787d4bbb8e44430fb7bd224954e6dbe3748eb3ce2e"></a><span id="loveit-heading-be456d862611c4dcddb4f9787d4bbb8e44430fb7bd224954e6dbe3748eb3ce2e">6-2. 在兩台都建立 rxe0 和 rxe1</span></h3>
+<h4 id="6-2-在兩台都建立-rxe0-和-rxe1"><a href="#6-2-%e5%9c%a8%e5%85%a9%e5%8f%b0%e9%83%bd%e5%bb%ba%e7%ab%8b-rxe0-%e5%92%8c-rxe1" class="header-mark" aria-labelledby="loveit-heading-be456d862611c4dcddb4f9787d4bbb8e44430fb7bd224954e6dbe3748eb3ce2e"></a><span id="loveit-heading-be456d862611c4dcddb4f9787d4bbb8e44430fb7bd224954e6dbe3748eb3ce2e">6-2. 在兩台都建立 rxe0 和 rxe1</span></h4>
 <p>Ubuntu 22.04 預設就有 <code>rdma_rxe</code> 模組和 <code>rdma-core</code> 工具。兩台都執行：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -550,7 +518,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">link rxe1/1 state ACTIVE physical_state LINK_UP netdev ens11f1
 </span></span></span></code></pre></div></div>
 <p>系統多了兩張「RDMA 網卡」，底層用的是原本的 Intel 網卡。這個設定<strong>重開機後會消失</strong>。</p>
-<h3 id="6-3-看一下-gid"><a href="#6-3-%e7%9c%8b%e4%b8%80%e4%b8%8b-gid" class="header-mark" aria-labelledby="loveit-heading-c31afd33e132ecfa50789f29e247904d2b211e6ba6b28b8cc969fff5e7fd6c08"></a><span id="loveit-heading-c31afd33e132ecfa50789f29e247904d2b211e6ba6b28b8cc969fff5e7fd6c08">6-3. 看一下 GID</span></h3>
+<h4 id="6-3-看一下-gid"><a href="#6-3-%e7%9c%8b%e4%b8%80%e4%b8%8b-gid" class="header-mark" aria-labelledby="loveit-heading-c31afd33e132ecfa50789f29e247904d2b211e6ba6b28b8cc969fff5e7fd6c08"></a><span id="loveit-heading-c31afd33e132ecfa50789f29e247904d2b211e6ba6b28b8cc969fff5e7fd6c08">6-3. 看一下 GID</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -563,7 +531,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">			GID[  1]:		::ffff:172.16.1.1, RoCE v2
 </span></span></span></code></pre></div></div>
 <p><code>GID[1]</code> 是由 IPv4 位址 <code>172.16.1.1</code> 產生的 RoCEv2 位址，等一下會用到。</p>
-<h3 id="6-4-用標準工具確認-rdma-能通"><a href="#6-4-%e7%94%a8%e6%a8%99%e6%ba%96%e5%b7%a5%e5%85%b7%e7%a2%ba%e8%aa%8d-rdma-%e8%83%bd%e9%80%9a" class="header-mark" aria-labelledby="loveit-heading-801bcfefa139f1b576bd38b1120ff51a56396d49c791f54f3e9fbdc6ff5dd3d6"></a><span id="loveit-heading-801bcfefa139f1b576bd38b1120ff51a56396d49c791f54f3e9fbdc6ff5dd3d6">6-4. 用標準工具確認 RDMA 能通</span></h3>
+<h4 id="6-4-用標準工具確認-rdma-能通"><a href="#6-4-%e7%94%a8%e6%a8%99%e6%ba%96%e5%b7%a5%e5%85%b7%e7%a2%ba%e8%aa%8d-rdma-%e8%83%bd%e9%80%9a" class="header-mark" aria-labelledby="loveit-heading-801bcfefa139f1b576bd38b1120ff51a56396d49c791f54f3e9fbdc6ff5dd3d6"></a><span id="loveit-heading-801bcfefa139f1b576bd38b1120ff51a56396d49c791f54f3e9fbdc6ff5dd3d6">6-4. 用標準工具確認 RDMA 能通</span></h4>
 <p>先不碰 NCCL，用 RDMA 標準測速工具 <code>ib_write_bw</code>（perftest 套件）確認 SoftRoCE 能動。</p>
 <p>接收端（node-b）先執行，畫面會停住等待連線：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -599,8 +567,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">---------------------------------------------------------------------------------------
 </span></span></span></code></pre></div></div>
 <p>10G 的線跑到 6.79 Gb/s。SoftRoCE 靠 CPU 處理，這個速度是正常的。plane 2（<code>rxe1</code>、<code>172.16.2.x</code>）用同樣的方法測，結果是 7.90 Gb/s。</p>
-<h2 id="7-步驟二編譯-nccl-和測試程式"><a href="#7-%e6%ad%a5%e9%a9%9f%e4%ba%8c%e7%b7%a8%e8%ad%af-nccl-%e5%92%8c%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" class="header-mark" aria-labelledby="loveit-heading-503946558f37fd687b613ae247984ba09f6910caa6a6b5597eab0dcd79bd61f7"></a><span id="loveit-heading-503946558f37fd687b613ae247984ba09f6910caa6a6b5597eab0dcd79bd61f7">7. 步驟二：編譯 NCCL 和測試程式</span></h2>
-<h3 id="7-1-安裝-cuda-編譯器但不裝驅動"><a href="#7-1-%e5%ae%89%e8%a3%9d-cuda-%e7%b7%a8%e8%ad%af%e5%99%a8%e4%bd%86%e4%b8%8d%e8%a3%9d%e9%a9%85%e5%8b%95" class="header-mark" aria-labelledby="loveit-heading-aeff47d10fee1e71b3ffa2e8751e272370258ea1f2764e25a00bb2046a113b69"></a><span id="loveit-heading-aeff47d10fee1e71b3ffa2e8751e272370258ea1f2764e25a00bb2046a113b69">7-1. 安裝 CUDA 編譯器，但不裝驅動</span></h3>
+<h3 id="7-步驟二編譯-nccl-和測試程式"><a href="#7-%e6%ad%a5%e9%a9%9f%e4%ba%8c%e7%b7%a8%e8%ad%af-nccl-%e5%92%8c%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" class="header-mark" aria-labelledby="loveit-heading-503946558f37fd687b613ae247984ba09f6910caa6a6b5597eab0dcd79bd61f7"></a><span id="loveit-heading-503946558f37fd687b613ae247984ba09f6910caa6a6b5597eab0dcd79bd61f7">7. 步驟二：編譯 NCCL 和測試程式</span></h3>
+<h4 id="7-1-安裝-cuda-編譯器但不裝驅動"><a href="#7-1-%e5%ae%89%e8%a3%9d-cuda-%e7%b7%a8%e8%ad%af%e5%99%a8%e4%bd%86%e4%b8%8d%e8%a3%9d%e9%a9%85%e5%8b%95" class="header-mark" aria-labelledby="loveit-heading-aeff47d10fee1e71b3ffa2e8751e272370258ea1f2764e25a00bb2046a113b69"></a><span id="loveit-heading-aeff47d10fee1e71b3ffa2e8751e272370258ea1f2764e25a00bb2046a113b69">7-1. 安裝 CUDA 編譯器，但不裝驅動</span></h4>
 <p>NCCL 的原始碼裡有引用 CUDA 的標頭檔，所以<strong>編譯時</strong>需要 CUDA toolkit。CUDA toolkit 不需要 GPU 也能安裝。我只裝最小的幾個套件，<strong>沒有裝 NVIDIA 驅動</strong>：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -615,7 +583,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">user@node-a:~$ sudo apt-get install -y build-essential libibverbs-dev \
 </span></span></span><span class="line"><span class="cl"><span class="go">      cuda-nvcc-12-9 cuda-cudart-dev-12-9 cuda-driver-dev-12-9 cuda-nvml-dev-12-9 cuda-crt-12-9
 </span></span></span></code></pre></div></div>
-<h3 id="7-2-編譯-nccl"><a href="#7-2-%e7%b7%a8%e8%ad%af-nccl" class="header-mark" aria-labelledby="loveit-heading-d0a770353216810908bb9c6635f581f9ba0da72a613ff800a11ae1a95154de27"></a><span id="loveit-heading-d0a770353216810908bb9c6635f581f9ba0da72a613ff800a11ae1a95154de27">7-2. 編譯 NCCL</span></h3>
+<h4 id="7-2-編譯-nccl"><a href="#7-2-%e7%b7%a8%e8%ad%af-nccl" class="header-mark" aria-labelledby="loveit-heading-d0a770353216810908bb9c6635f581f9ba0da72a613ff800a11ae1a95154de27"></a><span id="loveit-heading-d0a770353216810908bb9c6635f581f9ba0da72a613ff800a11ae1a95154de27">7-2. 編譯 NCCL</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -644,7 +612,7 @@
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="go">user@node-a:~$ nm -C build/lib/libnccl_static.a 2&gt;/dev/null | grep -E &#34; D ncclNetIb$&#34;
 </span></span></span><span class="line"><span class="cl"><span class="go">0000000000000000 D ncclNetIb
 </span></span></span></code></pre></div></div>
-<h3 id="7-3-測試程式-nccl_net_poc"><a href="#7-3-%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f-nccl_net_poc" class="header-mark" aria-labelledby="loveit-heading-eb682547326c6d3102bcd0d506c0b9c3166893bb0a3563b7f449bf30542f5c68"></a><span id="loveit-heading-eb682547326c6d3102bcd0d506c0b9c3166893bb0a3563b7f449bf30542f5c68">7-3. 測試程式 <code>nccl_net_poc</code></span></h3>
+<h4 id="7-3-測試程式-nccl_net_poc"><a href="#7-3-%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f-nccl_net_poc" class="header-mark" aria-labelledby="loveit-heading-eb682547326c6d3102bcd0d506c0b9c3166893bb0a3563b7f449bf30542f5c68"></a><span id="loveit-heading-eb682547326c6d3102bcd0d506c0b9c3166893bb0a3563b7f449bf30542f5c68">7-3. 測試程式 <code>nccl_net_poc</code></span></h4>
 <p>我寫了一個約 300 行的 C++ 程式（完整原始碼在<a href="#%e9%99%84%e9%8c%84-a%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f%e5%8e%9f%e5%a7%8b%e7%a2%bc" rel="">附錄 A</a>）。它依照 NCCL 平常的使用順序，呼叫 <code>ncclNetIb</code> 裡的函式：</p>
 <div class="table-wrapper" tabindex="0">
   <table>
@@ -704,7 +672,7 @@
 </span></span><span class="line"><span class="cl"><span class="c1">// 註冊記憶體：傳入一般記憶體，並標示為 NCCL_PTR_HOST
 </span></span></span><span class="line"><span class="cl"><span class="n">posix_memalign</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bufs</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="mi">4096</span><span class="p">,</span> <span class="n">o</span><span class="p">.</span><span class="n">size</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="n">ncclNetIb</span><span class="p">.</span><span class="n">regMr</span><span class="p">(</span><span class="n">comm</span><span class="p">,</span> <span class="n">bufs</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">o</span><span class="p">.</span><span class="n">size</span><span class="p">,</span> <span class="n">NCCL_PTR_HOST</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">mh</span><span class="p">[</span><span class="n">s</span><span class="p">]);</span></span></span></code></pre></div></div>
-<h3 id="7-4-編譯並確認沒有依賴-cuda-的動態函式庫"><a href="#7-4-%e7%b7%a8%e8%ad%af%e4%b8%a6%e7%a2%ba%e8%aa%8d%e6%b2%92%e6%9c%89%e4%be%9d%e8%b3%b4-cuda-%e7%9a%84%e5%8b%95%e6%85%8b%e5%87%bd%e5%bc%8f%e5%ba%ab" class="header-mark" aria-labelledby="loveit-heading-f3c1ad758a0d457f17a39b4357d401fd90aa8ba09128f3d9e7028a8d2ad3b2e1"></a><span id="loveit-heading-f3c1ad758a0d457f17a39b4357d401fd90aa8ba09128f3d9e7028a8d2ad3b2e1">7-4. 編譯並確認沒有依賴 CUDA 的動態函式庫</span></h3>
+<h4 id="7-4-編譯並確認沒有依賴-cuda-的動態函式庫"><a href="#7-4-%e7%b7%a8%e8%ad%af%e4%b8%a6%e7%a2%ba%e8%aa%8d%e6%b2%92%e6%9c%89%e4%be%9d%e8%b3%b4-cuda-%e7%9a%84%e5%8b%95%e6%85%8b%e5%87%bd%e5%bc%8f%e5%ba%ab" class="header-mark" aria-labelledby="loveit-heading-f3c1ad758a0d457f17a39b4357d401fd90aa8ba09128f3d9e7028a8d2ad3b2e1"></a><span id="loveit-heading-f3c1ad758a0d457f17a39b4357d401fd90aa8ba09128f3d9e7028a8d2ad3b2e1">7-4. 編譯並確認沒有依賴 CUDA 的動態函式庫</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -728,8 +696,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">	/lib64/ld-linux-x86-64.so.2 (0x00007f3e03751000)
 </span></span></span></code></pre></div></div>
 <p>只有系統函式庫，沒有任何 CUDA 相關的動態函式庫。把這個執行檔直接複製到另一台（node-b），不必安裝 CUDA 就能執行。</p>
-<h2 id="8-步驟三第一次傳輸"><a href="#8-%e6%ad%a5%e9%a9%9f%e4%b8%89%e7%ac%ac%e4%b8%80%e6%ac%a1%e5%82%b3%e8%bc%b8" class="header-mark" aria-labelledby="loveit-heading-c6c17a37211953d87c64a8356e7b4b58ee72fe177d91352ce43585a38d2f72e3"></a><span id="loveit-heading-c6c17a37211953d87c64a8356e7b4b58ee72fe177d91352ce43585a38d2f72e3">8. 步驟三：第一次傳輸</span></h2>
-<h3 id="8-1-設定環境變數"><a href="#8-1-%e8%a8%ad%e5%ae%9a%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-4dd5334ee52bacc232e258fe91ffe615dbcb281fe71e8ed24ab8d211de152db5"></a><span id="loveit-heading-4dd5334ee52bacc232e258fe91ffe615dbcb281fe71e8ed24ab8d211de152db5">8-1. 設定環境變數</span></h3>
+<h3 id="8-步驟三第一次傳輸"><a href="#8-%e6%ad%a5%e9%a9%9f%e4%b8%89%e7%ac%ac%e4%b8%80%e6%ac%a1%e5%82%b3%e8%bc%b8" class="header-mark" aria-labelledby="loveit-heading-c6c17a37211953d87c64a8356e7b4b58ee72fe177d91352ce43585a38d2f72e3"></a><span id="loveit-heading-c6c17a37211953d87c64a8356e7b4b58ee72fe177d91352ce43585a38d2f72e3">8. 步驟三：第一次傳輸</span></h3>
+<h4 id="8-1-設定環境變數"><a href="#8-1-%e8%a8%ad%e5%ae%9a%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-4dd5334ee52bacc232e258fe91ffe615dbcb281fe71e8ed24ab8d211de152db5"></a><span id="loveit-heading-4dd5334ee52bacc232e258fe91ffe615dbcb281fe71e8ed24ab8d211de152db5">8-1. 設定環境變數</span></h4>
 <p>兩台都設定：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -748,7 +716,7 @@
 <blockquote>
 <p>後面做故障實驗時，會把 <code>NCCL_IB_GID_INDEX=1</code> 換掉，原因見<a href="#12-%e8%b8%a9%e9%81%8e%e7%9a%84%e5%9d%91" rel="">第 12 節</a>。</p>
 </blockquote>
-<h3 id="8-2-nccl-認得這張網卡嗎"><a href="#8-2-nccl-%e8%aa%8d%e5%be%97%e9%80%99%e5%bc%b5%e7%b6%b2%e5%8d%a1%e5%97%8e" class="header-mark" aria-labelledby="loveit-heading-e594d15a82b8b52ba8aa6cfbd2c40b5e49d5a25f33f9969e95a004a2ccc42fda"></a><span id="loveit-heading-e594d15a82b8b52ba8aa6cfbd2c40b5e49d5a25f33f9969e95a004a2ccc42fda">8-2. NCCL 認得這張網卡嗎？</span></h3>
+<h4 id="8-2-nccl-認得這張網卡嗎"><a href="#8-2-nccl-%e8%aa%8d%e5%be%97%e9%80%99%e5%bc%b5%e7%b6%b2%e5%8d%a1%e5%97%8e" class="header-mark" aria-labelledby="loveit-heading-e594d15a82b8b52ba8aa6cfbd2c40b5e49d5a25f33f9969e95a004a2ccc42fda"></a><span id="loveit-heading-e594d15a82b8b52ba8aa6cfbd2c40b5e49d5a25f33f9969e95a004a2ccc42fda">8-2. NCCL 認得這張網卡嗎？</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -768,7 +736,7 @@
 <li><code>[poc]</code> 開頭的是測試程式印的。<code>CUDA=0</code> 表示沒有 GPU 記憶體可用，<code>HOST=1</code> 表示可以用一般記憶體。</li>
 </ul>
 <p>前面還會看到 <code>dlvsym failed on mlx5dv...</code> 和 <code>Could not find real path of rxe0</code>，可以忽略。這是因為主機沒有 Mellanox 網卡，<code>rxe0</code> 也不是實體 PCI 裝置。</p>
-<h3 id="8-3-傳-300-筆-4-mb-資料並比對內容"><a href="#8-3-%e5%82%b3-300-%e7%ad%86-4-mb-%e8%b3%87%e6%96%99%e4%b8%a6%e6%af%94%e5%b0%8d%e5%85%a7%e5%ae%b9" class="header-mark" aria-labelledby="loveit-heading-128cc6af8312429d5e1c7e3820bf7130698a80fe7d3ebda9bc1fb0f072069987"></a><span id="loveit-heading-128cc6af8312429d5e1c7e3820bf7130698a80fe7d3ebda9bc1fb0f072069987">8-3. 傳 300 筆 4 MB 資料，並比對內容</span></h3>
+<h4 id="8-3-傳-300-筆-4-mb-資料並比對內容"><a href="#8-3-%e5%82%b3-300-%e7%ad%86-4-mb-%e8%b3%87%e6%96%99%e4%b8%a6%e6%af%94%e5%b0%8d%e5%85%a7%e5%ae%b9" class="header-mark" aria-labelledby="loveit-heading-128cc6af8312429d5e1c7e3820bf7130698a80fe7d3ebda9bc1fb0f072069987"></a><span id="loveit-heading-128cc6af8312429d5e1c7e3820bf7130698a80fe7d3ebda9bc1fb0f072069987">8-3. 傳 300 筆 4 MB 資料，並比對內容</span></h4>
 <p>接收端先執行：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -821,7 +789,7 @@
 <li>速度跟 <code>ib_write_bw</code> 差不多。兩者底層走同一條路，瓶頸都是 SoftRoCE 的 CPU 處理能力。</li>
 </ul>
 <p><strong>到這裡已經證明：沒有 GPU，也能跑 NVIDIA 原版的 NCCL 網路層程式碼。</strong></p>
-<h3 id="nccl_net_poc-和-ib_write_bw-差在哪"><a href="#nccl_net_poc-%e5%92%8c-ib_write_bw-%e5%b7%ae%e5%9c%a8%e5%93%aa" class="header-mark" aria-labelledby="loveit-heading-0ced22a464964bc2ea33a2300b19b7a0c03ab6eea26bc82160c5eae14da39c56"></a><span id="loveit-heading-0ced22a464964bc2ea33a2300b19b7a0c03ab6eea26bc82160c5eae14da39c56"><code>nccl_net_poc</code> 和 <code>ib_write_bw</code> 差在哪？</span></h3>
+<h4 id="nccl_net_poc-和-ib_write_bw-差在哪"><a href="#nccl_net_poc-%e5%92%8c-ib_write_bw-%e5%b7%ae%e5%9c%a8%e5%93%aa" class="header-mark" aria-labelledby="loveit-heading-0ced22a464964bc2ea33a2300b19b7a0c03ab6eea26bc82160c5eae14da39c56"></a><span id="loveit-heading-0ced22a464964bc2ea33a2300b19b7a0c03ab6eea26bc82160c5eae14da39c56"><code>nccl_net_poc</code> 和 <code>ib_write_bw</code> 差在哪？</span></h4>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -847,8 +815,8 @@
     </tbody>
   </table>
 </div><p>後面要測的 timeout 和 failover，都是 NCCL 自己的行為，所以要用 <code>nccl_net_poc</code>。</p>
-<h2 id="9-步驟四看看線上的封包"><a href="#9-%e6%ad%a5%e9%a9%9f%e5%9b%9b%e7%9c%8b%e7%9c%8b%e7%b7%9a%e4%b8%8a%e7%9a%84%e5%b0%81%e5%8c%85" class="header-mark" aria-labelledby="loveit-heading-0bb9a98dda3657f66ce8135c43b9565b8d6017d68b1bade18e9a766223395a6b"></a><span id="loveit-heading-0bb9a98dda3657f66ce8135c43b9565b8d6017d68b1bade18e9a766223395a6b">9. 步驟四：看看線上的封包</span></h2>
-<h3 id="9-1-一條連線開-4-條-qp"><a href="#9-1-%e4%b8%80%e6%a2%9d%e9%80%a3%e7%b7%9a%e9%96%8b-4-%e6%a2%9d-qp" class="header-mark" aria-labelledby="loveit-heading-9d86364573df8fccdb1f170e53075844a509ef2d82218f1d8cc4768bec2030bc"></a><span id="loveit-heading-9d86364573df8fccdb1f170e53075844a509ef2d82218f1d8cc4768bec2030bc">9-1. 一條連線開 4 條 QP</span></h3>
+<h3 id="9-步驟四看看線上的封包"><a href="#9-%e6%ad%a5%e9%a9%9f%e5%9b%9b%e7%9c%8b%e7%9c%8b%e7%b7%9a%e4%b8%8a%e7%9a%84%e5%b0%81%e5%8c%85" class="header-mark" aria-labelledby="loveit-heading-0bb9a98dda3657f66ce8135c43b9565b8d6017d68b1bade18e9a766223395a6b"></a><span id="loveit-heading-0bb9a98dda3657f66ce8135c43b9565b8d6017d68b1bade18e9a766223395a6b">9. 步驟四：看看線上的封包</span></h3>
+<h4 id="9-1-一條連線開-4-條-qp"><a href="#9-1-%e4%b8%80%e6%a2%9d%e9%80%a3%e7%b7%9a%e9%96%8b-4-%e6%a2%9d-qp" class="header-mark" aria-labelledby="loveit-heading-9d86364573df8fccdb1f170e53075844a509ef2d82218f1d8cc4768bec2030bc"></a><span id="loveit-heading-9d86364573df8fccdb1f170e53075844a509ef2d82218f1d8cc4768bec2030bc">9-1. 一條連線開 4 條 QP</span></h4>
 <p>NCCL 可以用 <code>NCCL_IB_QPS_PER_CONNECTION</code> 讓一條連線使用多條 QP。兩台都加上：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -894,7 +862,7 @@
 <li><strong>4 條 QP 對應 4 個不同的 UDP 來源埠</strong>，封包數分佈平均。</li>
 </ul>
 <p><strong>對網路的意義：</strong> 交換器做 ECMP 時，依照 5-tuple 雜湊決定走哪條路徑。NCCL 開的 QP 越多，ECMP 就有越多不同的流可以分散。</p>
-<h3 id="9-2-dscp-標記"><a href="#9-2-dscp-%e6%a8%99%e8%a8%98" class="header-mark" aria-labelledby="loveit-heading-b1df4c72889a45667d2b53c7ce1154721358b97393392c14b5c72f49159b4fde"></a><span id="loveit-heading-b1df4c72889a45667d2b53c7ce1154721358b97393392c14b5c72f49159b4fde">9-2. DSCP 標記</span></h3>
+<h4 id="9-2-dscp-標記"><a href="#9-2-dscp-%e6%a8%99%e8%a8%98" class="header-mark" aria-labelledby="loveit-heading-b1df4c72889a45667d2b53c7ce1154721358b97393392c14b5c72f49159b4fde"></a><span id="loveit-heading-b1df4c72889a45667d2b53c7ce1154721358b97393392c14b5c72f49159b4fde">9-2. DSCP 標記</span></h4>
 <p><code>NCCL_IB_TC</code> 會寫進 IP header 的 TOS 欄位。值 = DSCP × 4 + ECN 位元：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -919,9 +887,9 @@
 </span></span></span></code></pre></div></div>
 <p><code>tos 0x6a</code> 就是 DSCP 26，<code>ECT(0)</code> 表示這個封包可以被交換器標記 ECN。交換器的 QoS、PFC、ECN 設定，都是依照這個欄位分類。</p>
 <hr>
-<h1 id="第三部分故障實驗"><a href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86%e6%95%85%e9%9a%9c%e5%af%a6%e9%a9%97" class="header-mark" aria-labelledby="loveit-heading-c9c7cc93b2c1db8b99513c009a981b7f689feaefc19d9302b198dab72249de12"></a><span id="loveit-heading-c9c7cc93b2c1db8b99513c009a981b7f689feaefc19d9302b198dab72249de12">第三部分：故障實驗</span></h1>
-<h2 id="10-實驗一roce-timeout"><a href="#10-%e5%af%a6%e9%a9%97%e4%b8%80roce-timeout" class="header-mark" aria-labelledby="loveit-heading-99b6929b6a1671822bd875b4a3dffdaeecabf2aefbc404efbf150c0a655944ac"></a><span id="loveit-heading-99b6929b6a1671822bd875b4a3dffdaeecabf2aefbc404efbf150c0a655944ac">10. 實驗一：RoCE Timeout</span></h2>
-<h3 id="10-1-原理"><a href="#10-1-%e5%8e%9f%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-7af27727da51457ad377d7c3c1580eab0abdca218d9ef3475798fd469fd8442f"></a><span id="loveit-heading-7af27727da51457ad377d7c3c1580eab0abdca218d9ef3475798fd469fd8442f">10-1. 原理</span></h3>
+<h2 id="第三部分故障實驗"><a href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86%e6%95%85%e9%9a%9c%e5%af%a6%e9%a9%97" class="header-mark" aria-labelledby="loveit-heading-c9c7cc93b2c1db8b99513c009a981b7f689feaefc19d9302b198dab72249de12"></a><span id="loveit-heading-c9c7cc93b2c1db8b99513c009a981b7f689feaefc19d9302b198dab72249de12">第三部分：故障實驗</span></h2>
+<h3 id="10-實驗一roce-timeout"><a href="#10-%e5%af%a6%e9%a9%97%e4%b8%80roce-timeout" class="header-mark" aria-labelledby="loveit-heading-99b6929b6a1671822bd875b4a3dffdaeecabf2aefbc404efbf150c0a655944ac"></a><span id="loveit-heading-99b6929b6a1671822bd875b4a3dffdaeecabf2aefbc404efbf150c0a655944ac">10. 實驗一：RoCE Timeout</span></h3>
+<h4 id="10-1-原理"><a href="#10-1-%e5%8e%9f%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-7af27727da51457ad377d7c3c1580eab0abdca218d9ef3475798fd469fd8442f"></a><span id="loveit-heading-7af27727da51457ad377d7c3c1580eab0abdca218d9ef3475798fd469fd8442f">10-1. 原理</span></h4>
 <p>RoCE 的重傳是<strong>網卡自己做的</strong>。NCCL 只是在建立 QP 時，告訴網卡兩個參數：</p>
 <div class="table-wrapper" tabindex="0">
   <table>
@@ -951,7 +919,7 @@
         <button type="button" class="wrap-toggle link-like" title="自動換行" aria-label="自動換行" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
         <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">斷線後多久報錯 ≈ 4.096 µs × 2^TIMEOUT × (RETRY_CNT + 1)</span></span></code></pre></div></div>
-<h3 id="10-2-做法"><a href="#10-2-%e5%81%9a%e6%b3%95" class="header-mark" aria-labelledby="loveit-heading-c31546b1de0500d997469a916725069eaa717ed0dd939526017f02466ef5c9da"></a><span id="loveit-heading-c31546b1de0500d997469a916725069eaa717ed0dd939526017f02466ef5c9da">10-2. 做法</span></h3>
+<h4 id="10-2-做法"><a href="#10-2-%e5%81%9a%e6%b3%95" class="header-mark" aria-labelledby="loveit-heading-c31546b1de0500d997469a916725069eaa717ed0dd939526017f02466ef5c9da"></a><span id="loveit-heading-c31546b1de0500d997469a916725069eaa717ed0dd939526017f02466ef5c9da">10-2. 做法</span></h4>
 <ol>
 <li>兩台用 <code>rxe0</code>（plane 1）開始傳資料，傳很多次，讓它一直跑。</li>
 <li>在交換器上 shutdown 接收端的 port（Ethernet3）。</li>
@@ -974,7 +942,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">-----------  -------  -------  -----  -----  -------  ------  ------  -------  ------  ----------
 </span></span></span><span class="line"><span class="cl"><span class="go">  Ethernet3        8      10G   9100    N/A   Eth1/4   trunk    down     down    SFP+         N/A
 </span></span></span></code></pre></div></div>
-<h3 id="10-3-傳送端看到的錯誤timeout20retry_cnt6"><a href="#10-3-%e5%82%b3%e9%80%81%e7%ab%af%e7%9c%8b%e5%88%b0%e7%9a%84%e9%8c%af%e8%aa%a4timeout20retry_cnt6" class="header-mark" aria-labelledby="loveit-heading-8854a899974f350c3ed63222d49fe766c168bfd436333f9e283d113e0c2a9c0f"></a><span id="loveit-heading-8854a899974f350c3ed63222d49fe766c168bfd436333f9e283d113e0c2a9c0f">10-3. 傳送端看到的錯誤（TIMEOUT=20、RETRY_CNT=6）</span></h3>
+<h4 id="10-3-傳送端看到的錯誤timeout20retry_cnt6"><a href="#10-3-%e5%82%b3%e9%80%81%e7%ab%af%e7%9c%8b%e5%88%b0%e7%9a%84%e9%8c%af%e8%aa%a4timeout20retry_cnt6" class="header-mark" aria-labelledby="loveit-heading-8854a899974f350c3ed63222d49fe766c168bfd436333f9e283d113e0c2a9c0f"></a><span id="loveit-heading-8854a899974f350c3ed63222d49fe766c168bfd436333f9e283d113e0c2a9c0f">10-3. 傳送端看到的錯誤（TIMEOUT=20、RETRY_CNT=6）</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -993,7 +961,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">[poc] 08:24:44.888 ERROR: test() returned 6 after 1021/1000000 iters; 30634.1 ms since last completed transfer
 </span></span></span></code></pre></div></div>
 <p>NCCL 收到 <code>IBV_WC_RETRY_EXC_ERR</code>，連 NCCL 自己的提示都說「預設約 30 秒才會逾時」。</p>
-<h3 id="10-4-結果跟公式幾乎一樣"><a href="#10-4-%e7%b5%90%e6%9e%9c%e8%b7%9f%e5%85%ac%e5%bc%8f%e5%b9%be%e4%b9%8e%e4%b8%80%e6%a8%a3" class="header-mark" aria-labelledby="loveit-heading-1ff7edd24080c952a64dc8d6e1cd5001d1c1b464336c28f2ba7f1a23625cf692"></a><span id="loveit-heading-1ff7edd24080c952a64dc8d6e1cd5001d1c1b464336c28f2ba7f1a23625cf692">10-4. 結果：跟公式幾乎一樣</span></h3>
+<h4 id="10-4-結果跟公式幾乎一樣"><a href="#10-4-%e7%b5%90%e6%9e%9c%e8%b7%9f%e5%85%ac%e5%bc%8f%e5%b9%be%e4%b9%8e%e4%b8%80%e6%a8%a3" class="header-mark" aria-labelledby="loveit-heading-1ff7edd24080c952a64dc8d6e1cd5001d1c1b464336c28f2ba7f1a23625cf692"></a><span id="loveit-heading-1ff7edd24080c952a64dc8d6e1cd5001d1c1b464336c28f2ba7f1a23625cf692">10-4. 結果：跟公式幾乎一樣</span></h4>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -1023,7 +991,7 @@
       </tr>
     </tbody>
   </table>
-</div><h3 id="10-5-為什麼預設值永遠不報錯"><a href="#10-5-%e7%82%ba%e4%bb%80%e9%ba%bc%e9%a0%90%e8%a8%ad%e5%80%bc%e6%b0%b8%e9%81%a0%e4%b8%8d%e5%a0%b1%e9%8c%af" class="header-mark" aria-labelledby="loveit-heading-ba5bde67f31e311f3ae10b7b3c9951af07fe08ce5744b3948f6941e911d7dd0c"></a><span id="loveit-heading-ba5bde67f31e311f3ae10b7b3c9951af07fe08ce5744b3948f6941e911d7dd0c">10-5. 為什麼預設值永遠不報錯？</span></h3>
+</div><h4 id="10-5-為什麼預設值永遠不報錯"><a href="#10-5-%e7%82%ba%e4%bb%80%e9%ba%bc%e9%a0%90%e8%a8%ad%e5%80%bc%e6%b0%b8%e9%81%a0%e4%b8%8d%e5%a0%b1%e9%8c%af" class="header-mark" aria-labelledby="loveit-heading-ba5bde67f31e311f3ae10b7b3c9951af07fe08ce5744b3948f6941e911d7dd0c"></a><span id="loveit-heading-ba5bde67f31e311f3ae10b7b3c9951af07fe08ce5744b3948f6941e911d7dd0c">10-5. 為什麼預設值永遠不報錯？</span></h4>
 <p>這是 <strong>SoftRoCE 特有的行為</strong>。Linux 5.15 的 <code>drivers/infiniband/sw/rxe/rxe_comp.c</code> 裡，重傳次數是這樣扣的：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-c">
@@ -1037,8 +1005,8 @@
 </span></span><span class="line"><span class="cl">                <span class="n">qp</span><span class="o">-&gt;</span><span class="n">comp</span><span class="p">.</span><span class="n">retry_cnt</span><span class="o">--</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">...</span></span></span></code></pre></div></div>
 <p>也就是說，<strong>SoftRoCE 把 <code>retry_cnt = 7</code> 當成「無限重試」</strong>。實體網卡的 7 就是重試 7 次。所以用 SoftRoCE 做實驗時，<strong><code>NCCL_IB_RETRY_CNT</code> 一定要設成 6 以下</strong>。</p>
-<h2 id="11-實驗二port-failover"><a href="#11-%e5%af%a6%e9%a9%97%e4%ba%8cport-failover" class="header-mark" aria-labelledby="loveit-heading-c862bd98a7829c7ef32b26f5c5d82e09a2b61272aae33c32abc2b6195d65a2fd"></a><span id="loveit-heading-c862bd98a7829c7ef32b26f5c5d82e09a2b61272aae33c32abc2b6195d65a2fd">11. 實驗二：Port Failover</span></h2>
-<h3 id="11-1-原理"><a href="#11-1-%e5%8e%9f%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-4b3d9dbc97c3a3b442f98e5c771c8324989e2fc46a1ddf14cf48014d4e3dc2d6"></a><span id="loveit-heading-4b3d9dbc97c3a3b442f98e5c771c8324989e2fc46a1ddf14cf48014d4e3dc2d6">11-1. 原理</span></h3>
+<h3 id="11-實驗二port-failover"><a href="#11-%e5%af%a6%e9%a9%97%e4%ba%8cport-failover" class="header-mark" aria-labelledby="loveit-heading-c862bd98a7829c7ef32b26f5c5d82e09a2b61272aae33c32abc2b6195d65a2fd"></a><span id="loveit-heading-c862bd98a7829c7ef32b26f5c5d82e09a2b61272aae33c32abc2b6195d65a2fd">11. 實驗二：Port Failover</span></h3>
+<h4 id="11-1-原理"><a href="#11-1-%e5%8e%9f%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-4b3d9dbc97c3a3b442f98e5c771c8324989e2fc46a1ddf14cf48014d4e3dc2d6"></a><span id="loveit-heading-4b3d9dbc97c3a3b442f98e5c771c8324989e2fc46a1ddf14cf48014d4e3dc2d6">11-1. 原理</span></h4>
 <p>NCCL 可以把兩張網卡合成一張邏輯網卡，同時走兩個 plane。開啟 <code>NCCL_IB_RESILIENCY_PORT_FAILOVER=1</code> 後，其中一個 plane 斷掉時，NCCL 會自動改走另一個。以下流程是我對照 NCCL 原始碼（<code>src/transport/net_ib/p2p_resiliency.cc</code>、<code>p2p_resiliency_recovery.cc</code>）整理出來的。</p>
 <p><strong>平常：兩條路一起送，接收端記帳</strong></p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -1090,7 +1058,7 @@
 </div><p><strong>Plane 2 恢復後：Port recovery</strong></p>
 <p>開啟 <code>NCCL_IB_RESILIENCY_PORT_RECOVERY=1</code> 時，NCCL 會在背景透過 plane 2 送出一批批「我還活著」的測試訊息（預設每 500 ms 一批）。連續成功一定數量（預設 5 個）之後，就判定 plane 2 恢復，重新把資料分給兩個 plane。</p>
 <p><strong>限制：</strong> NCCL 只把 <code>IBV_WC_RETRY_EXC_ERR</code> 和 <code>IBV_WC_WR_FLUSH_ERR</code> 當作「可以救的錯誤」（<code>p2p_resiliency.cc:41</code>）。其他錯誤一律視為致命。另外，同一條連線只能容忍<strong>一張</strong>網卡故障。</p>
-<h3 id="11-2-第一次嘗試失敗了"><a href="#11-2-%e7%ac%ac%e4%b8%80%e6%ac%a1%e5%98%97%e8%a9%a6%e5%a4%b1%e6%95%97%e4%ba%86" class="header-mark" aria-labelledby="loveit-heading-2610ebcb25b15d09d3d0a09f8c776271330da942096db34fb1f1d0cc71251576"></a><span id="loveit-heading-2610ebcb25b15d09d3d0a09f8c776271330da942096db34fb1f1d0cc71251576">11-2. 第一次嘗試：失敗了</span></h3>
+<h4 id="11-2-第一次嘗試失敗了"><a href="#11-2-%e7%ac%ac%e4%b8%80%e6%ac%a1%e5%98%97%e8%a9%a6%e5%a4%b1%e6%95%97%e4%ba%86" class="header-mark" aria-labelledby="loveit-heading-2610ebcb25b15d09d3d0a09f8c776271330da942096db34fb1f1d0cc71251576"></a><span id="loveit-heading-2610ebcb25b15d09d3d0a09f8c776271330da942096db34fb1f1d0cc71251576">11-2. 第一次嘗試：失敗了</span></h4>
 <p>直接用 <code>rxe0</code> + <code>rxe1</code> 合併，shutdown 接收端 plane 2 的 port（Ethernet5）：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -1135,7 +1103,7 @@
 <li>node-b 結束後，它註冊的記憶體也跟著消失。node-a 在<strong>還正常的 plane 1</strong> 上繼續寫入，就收到 <code>REM_ACCESS_ERR</code>。這個錯誤是連帶造成的。</li>
 </ol>
 <p>NCCL 的程式只處理 <code>RETRY_EXC_ERR</code> 和 <code>FLUSH_ERR</code>，可以推測 NVIDIA 預期實體網卡在這種情況下會回報這兩種錯誤。SoftRoCE 的反應不一樣，所以失敗。</p>
-<h3 id="11-3-繞過方法用-bridge-讓-softroce-察覺不到本地斷線"><a href="#11-3-%e7%b9%9e%e9%81%8e%e6%96%b9%e6%b3%95%e7%94%a8-bridge-%e8%ae%93-softroce-%e5%af%9f%e8%a6%ba%e4%b8%8d%e5%88%b0%e6%9c%ac%e5%9c%b0%e6%96%b7%e7%b7%9a" class="header-mark" aria-labelledby="loveit-heading-f222c47bc7be509f2c2b6d745429a0844a64f3bb770f0b695f2290802afcfa7d"></a><span id="loveit-heading-f222c47bc7be509f2c2b6d745429a0844a64f3bb770f0b695f2290802afcfa7d">11-3. 繞過方法：用 bridge 讓 SoftRoCE 察覺不到本地斷線</span></h3>
+<h4 id="11-3-繞過方法用-bridge-讓-softroce-察覺不到本地斷線"><a href="#11-3-%e7%b9%9e%e9%81%8e%e6%96%b9%e6%b3%95%e7%94%a8-bridge-%e8%ae%93-softroce-%e5%af%9f%e8%a6%ba%e4%b8%8d%e5%88%b0%e6%9c%ac%e5%9c%b0%e6%96%b7%e7%b7%9a" class="header-mark" aria-labelledby="loveit-heading-f222c47bc7be509f2c2b6d745429a0844a64f3bb770f0b695f2290802afcfa7d"></a><span id="loveit-heading-f222c47bc7be509f2c2b6d745429a0844a64f3bb770f0b695f2290802afcfa7d">11-3. 繞過方法：用 bridge 讓 SoftRoCE 察覺不到本地斷線</span></h4>
 <p>思路：<strong>讓 SoftRoCE 底下的網卡不會因為交換器 shutdown 而斷線</strong>。這樣 SoftRoCE 會一直重傳，直到逾時才回報 <code>RETRY_EXC_ERR</code>，跟實體網卡的行為一致。</p>
 <p>做法：在 node-b 建立一個 bridge <code>br1</code>，成員是 <code>ens11f1</code> 和一個 dummy 介面 <code>br1keep</code>。IP 和 <code>rxe1</code> 都改掛到 <code>br1</code> 上。</p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -1150,7 +1118,7 @@
 </span></span><span class="line"><span class="cl">修改後：  rxe1 → br1 (172.16.2.2) ─┬─ ens11f1     ← 交換器 shutdown 時這個斷線
 </span></span><span class="line"><span class="cl">                                  └─ br1keep    ← dummy，永遠 up，讓 br1 保持 up</span></span></code></pre></div></div>
 <p><strong>為什麼要改 netplan：</strong> node-b 的 <code>ens11f1</code> 是由 netplan / systemd-networkd 管理的。如果只用 <code>ip</code> 指令搬 IP，port 恢復時 networkd 會把 IP 加回 <code>ens11f1</code>，造成兩個介面有同一個 IP。所以要暫時換掉 netplan 設定，實驗後再還原。</p>
-<h4 id="備份原本的設定"><a href="#%e5%82%99%e4%bb%bd%e5%8e%9f%e6%9c%ac%e7%9a%84%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-5598f710406f44d856c0ac6837df4ddcba46d2d043316a33c92c1533eb2ba783"></a><span id="loveit-heading-5598f710406f44d856c0ac6837df4ddcba46d2d043316a33c92c1533eb2ba783">備份原本的設定</span></h4>
+<h5 id="備份原本的設定"><a href="#%e5%82%99%e4%bb%bd%e5%8e%9f%e6%9c%ac%e7%9a%84%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-5598f710406f44d856c0ac6837df4ddcba46d2d043316a33c92c1533eb2ba783"></a><span id="loveit-heading-5598f710406f44d856c0ac6837df4ddcba46d2d043316a33c92c1533eb2ba783">備份原本的設定</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1183,7 +1151,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">2f826f906524450305eb662fea9f23060a6b7e311a0ae53a267ba17be2000ea9  /home/user/netplan-backup/01-netcfg.yaml
 </span></span></span></code></pre></div></div>
 <p>記下 SHA256，還原時用來比對。</p>
-<h4 id="套用新設定"><a href="#%e5%a5%97%e7%94%a8%e6%96%b0%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-57aff4a40db20785b9f3d03cab851178cbeb0596d04256e297194bcebd87b1c5"></a><span id="loveit-heading-57aff4a40db20785b9f3d03cab851178cbeb0596d04256e297194bcebd87b1c5">套用新設定</span></h4>
+<h5 id="套用新設定"><a href="#%e5%a5%97%e7%94%a8%e6%96%b0%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-57aff4a40db20785b9f3d03cab851178cbeb0596d04256e297194bcebd87b1c5"></a><span id="loveit-heading-57aff4a40db20785b9f3d03cab851178cbeb0596d04256e297194bcebd87b1c5">套用新設定</span></h5>
 <p>新的 netplan 設定（完整內容在<a href="#%e9%99%84%e9%8c%84-bnetplan-%e8%a8%ad%e5%ae%9a" rel="">附錄 B</a>）把 IP 從 <code>ens11f1</code> 移到 <code>br1</code>，並關閉 STP，讓 bridge 一啟動就能轉發：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-yaml">
@@ -1227,7 +1195,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">ens11f1          UP                                     ← IP 已經不在 ens11f1
 </span></span></span><span class="line"><span class="cl"><span class="go">br1              UP             172.16.2.2/24 fe80::...  ← IP 移到 br1
 </span></span></span></code></pre></div></div>
-<h4 id="加入-dummy-成員並把-rxe1-建在-br1-上"><a href="#%e5%8a%a0%e5%85%a5-dummy-%e6%88%90%e5%93%a1%e4%b8%a6%e6%8a%8a-rxe1-%e5%bb%ba%e5%9c%a8-br1-%e4%b8%8a" class="header-mark" aria-labelledby="loveit-heading-377cc1957d006e13c45498a371eb7d97e88ce5726e061f81ca092ebafeec628d"></a><span id="loveit-heading-377cc1957d006e13c45498a371eb7d97e88ce5726e061f81ca092ebafeec628d">加入 dummy 成員，並把 rxe1 建在 br1 上</span></h4>
+<h5 id="加入-dummy-成員並把-rxe1-建在-br1-上"><a href="#%e5%8a%a0%e5%85%a5-dummy-%e6%88%90%e5%93%a1%e4%b8%a6%e6%8a%8a-rxe1-%e5%bb%ba%e5%9c%a8-br1-%e4%b8%8a" class="header-mark" aria-labelledby="loveit-heading-377cc1957d006e13c45498a371eb7d97e88ce5726e061f81ca092ebafeec628d"></a><span id="loveit-heading-377cc1957d006e13c45498a371eb7d97e88ce5726e061f81ca092ebafeec628d">加入 dummy 成員，並把 rxe1 建在 br1 上</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1256,7 +1224,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">link rxe1/1 state ACTIVE physical_state LINK_UP netdev br1
 </span></span></span></code></pre></div></div>
 <p><code>br1keep</code> 顯示為 <code>unmanaged</code>，代表 networkd 不會去管它，也就不會把它移除。</p>
-<h4 id="先單獨確認效果"><a href="#%e5%85%88%e5%96%ae%e7%8d%a8%e7%a2%ba%e8%aa%8d%e6%95%88%e6%9e%9c" class="header-mark" aria-labelledby="loveit-heading-70ec373bbafce4fa8fcb6fc5e1672d1f7d9f8c1d5fdee08226db44dac33e7220"></a><span id="loveit-heading-70ec373bbafce4fa8fcb6fc5e1672d1f7d9f8c1d5fdee08226db44dac33e7220">先單獨確認效果</span></h4>
+<h5 id="先單獨確認效果"><a href="#%e5%85%88%e5%96%ae%e7%8d%a8%e7%a2%ba%e8%aa%8d%e6%95%88%e6%9e%9c" class="header-mark" aria-labelledby="loveit-heading-70ec373bbafce4fa8fcb6fc5e1672d1f7d9f8c1d5fdee08226db44dac33e7220"></a><span id="loveit-heading-70ec373bbafce4fa8fcb6fc5e1672d1f7d9f8c1d5fdee08226db44dac33e7220">先單獨確認效果</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1292,8 +1260,8 @@
         <button type="button" class="copy link-like" title="複製到剪貼板" aria-label="複製到剪貼板" data-copied="成功" data-copy-failed="失敗"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-console" data-lang="console"><span class="line"><span class="cl"><span class="go">admin@leaf1:~$ sudo config int startup Ethernet5
 </span></span></span></code></pre></div></div>
-<h3 id="11-4-正式測試"><a href="#11-4-%e6%ad%a3%e5%bc%8f%e6%b8%ac%e8%a9%a6" class="header-mark" aria-labelledby="loveit-heading-718da91f31446c39bd37f9c2905434e17f3f6934c079c12be0a578a706d5f30a"></a><span id="loveit-heading-718da91f31446c39bd37f9c2905434e17f3f6934c079c12be0a578a706d5f30a">11-4. 正式測試</span></h3>
-<h4 id="環境變數"><a href="#%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-39e7b6a393ff21575216714a2d3832c2a2f7a6f0130d9c106f2e31a5238a91f9"></a><span id="loveit-heading-39e7b6a393ff21575216714a2d3832c2a2f7a6f0130d9c106f2e31a5238a91f9">環境變數</span></h4>
+<h4 id="11-4-正式測試"><a href="#11-4-%e6%ad%a3%e5%bc%8f%e6%b8%ac%e8%a9%a6" class="header-mark" aria-labelledby="loveit-heading-718da91f31446c39bd37f9c2905434e17f3f6934c079c12be0a578a706d5f30a"></a><span id="loveit-heading-718da91f31446c39bd37f9c2905434e17f3f6934c079c12be0a578a706d5f30a">11-4. 正式測試</span></h4>
+<h5 id="環境變數"><a href="#%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-39e7b6a393ff21575216714a2d3832c2a2f7a6f0130d9c106f2e31a5238a91f9"></a><span id="loveit-heading-39e7b6a393ff21575216714a2d3832c2a2f7a6f0130d9c106f2e31a5238a91f9">環境變數</span></h5>
 <p>兩台都設定：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -1342,7 +1310,7 @@
       </tr>
     </tbody>
   </table>
-</div><h4 id="啟動傳輸"><a href="#%e5%95%9f%e5%8b%95%e5%82%b3%e8%bc%b8" class="header-mark" aria-labelledby="loveit-heading-14a829a1065f55aaf09d5eefe6c2c88e83f5e44da8013d322c9f8af491079c63"></a><span id="loveit-heading-14a829a1065f55aaf09d5eefe6c2c88e83f5e44da8013d322c9f8af491079c63">啟動傳輸</span></h4>
+</div><h5 id="啟動傳輸"><a href="#%e5%95%9f%e5%8b%95%e5%82%b3%e8%bc%b8" class="header-mark" aria-labelledby="loveit-heading-14a829a1065f55aaf09d5eefe6c2c88e83f5e44da8013d322c9f8af491079c63"></a><span id="loveit-heading-14a829a1065f55aaf09d5eefe6c2c88e83f5e44da8013d322c9f8af491079c63">啟動傳輸</span></h5>
 <p><code>NCCL_DEBUG=INFO</code> 會印出上千行 log，下面用 <code>grep</code> 只留速度和重要事件。</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
@@ -1378,7 +1346,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">[poc] send comm established in 3.9 ms
 </span></span></span><span class="line"><span class="cl"><span class="go">[poc] registered 4 x 4194304 bytes host buffers (NCCL_PTR_HOST)
 </span></span></span></code></pre></div></div>
-<h4 id="傳輸中在交換器上製造斷線"><a href="#%e5%82%b3%e8%bc%b8%e4%b8%ad%e5%9c%a8%e4%ba%a4%e6%8f%9b%e5%99%a8%e4%b8%8a%e8%a3%bd%e9%80%a0%e6%96%b7%e7%b7%9a" class="header-mark" aria-labelledby="loveit-heading-bb00f892912cdb92a1561269c38fb5badfd62c6de679a41ef669e2214144dd0f"></a><span id="loveit-heading-bb00f892912cdb92a1561269c38fb5badfd62c6de679a41ef669e2214144dd0f">傳輸中，在交換器上製造斷線</span></h4>
+<h5 id="傳輸中在交換器上製造斷線"><a href="#%e5%82%b3%e8%bc%b8%e4%b8%ad%e5%9c%a8%e4%ba%a4%e6%8f%9b%e5%99%a8%e4%b8%8a%e8%a3%bd%e9%80%a0%e6%96%b7%e7%b7%9a" class="header-mark" aria-labelledby="loveit-heading-bb00f892912cdb92a1561269c38fb5badfd62c6de679a41ef669e2214144dd0f"></a><span id="loveit-heading-bb00f892912cdb92a1561269c38fb5badfd62c6de679a41ef669e2214144dd0f">傳輸中，在交換器上製造斷線</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1395,7 +1363,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">admin@leaf1:~$ show int st Ethernet5
 </span></span></span><span class="line"><span class="cl"><span class="go">  Ethernet5        1      10G   9100    N/A   Eth1/6   trunk      up       up    SFP+         N/A
 </span></span></span></code></pre></div></div>
-<h4 id="傳送端看到的完整過程"><a href="#%e5%82%b3%e9%80%81%e7%ab%af%e7%9c%8b%e5%88%b0%e7%9a%84%e5%ae%8c%e6%95%b4%e9%81%8e%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-b8285e370f598eb562d55148dc94c5da00b6946b77d9a566bdaa4c08cb25e65b"></a><span id="loveit-heading-b8285e370f598eb562d55148dc94c5da00b6946b77d9a566bdaa4c08cb25e65b">傳送端看到的完整過程</span></h4>
+<h5 id="傳送端看到的完整過程"><a href="#%e5%82%b3%e9%80%81%e7%ab%af%e7%9c%8b%e5%88%b0%e7%9a%84%e5%ae%8c%e6%95%b4%e9%81%8e%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-b8285e370f598eb562d55148dc94c5da00b6946b77d9a566bdaa4c08cb25e65b"></a><span id="loveit-heading-b8285e370f598eb562d55148dc94c5da00b6946b77d9a566bdaa4c08cb25e65b">傳送端看到的完整過程</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1452,7 +1420,7 @@
 <li><strong>查帳</strong>：等了 10 ms（<code>Probe delay elapsed (10 ms)</code>），透過 <code>devIndex=0</code>（plane 1）送出 probe。<code>opcode=2</code> 是 RDMA READ。</li>
 <li><strong>補送</strong>：<code>Missing data from QP index 1</code>，所以 <code>Reposting send request</code>。這次測試有 4 筆資料需要補送。</li>
 </ol>
-<h4 id="接收端的結果"><a href="#%e6%8e%a5%e6%94%b6%e7%ab%af%e7%9a%84%e7%b5%90%e6%9e%9c" class="header-mark" aria-labelledby="loveit-heading-d0a09dd9d25802a4404b9169916ef4b4ecea8d504211e28250d602d39e5f0ec1"></a><span id="loveit-heading-d0a09dd9d25802a4404b9169916ef4b4ecea8d504211e28250d602d39e5f0ec1">接收端的結果</span></h4>
+<h5 id="接收端的結果"><a href="#%e6%8e%a5%e6%94%b6%e7%ab%af%e7%9a%84%e7%b5%90%e6%9e%9c" class="header-mark" aria-labelledby="loveit-heading-d0a09dd9d25802a4404b9169916ef4b4ecea8d504211e28250d602d39e5f0ec1"></a><span id="loveit-heading-d0a09dd9d25802a4404b9169916ef4b4ecea8d504211e28250d602d39e5f0ec1">接收端的結果</span></h5>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1469,7 +1437,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">[poc] verification    : PASS
 </span></span></span></code></pre></div></div>
 <p>接收端的完整 log 裡，<code>Device 1 was already marked as failed</code> 出現了 512 次。原因是 QP1 斷線時，佇列裡還排著很多等著處理的工作，QP 一壞就全部被清掉（<code>IBV_WC_WR_FLUSH_ERR</code>），每一筆都回報一次錯誤。NCCL 只處理第一次，其餘都略過。</p>
-<h3 id="11-5-結果整理"><a href="#11-5-%e7%b5%90%e6%9e%9c%e6%95%b4%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-53e32bae590a86b4803aae6d5a128b63e1a818af342d7ca4218ade6fc7a60b2a"></a><span id="loveit-heading-53e32bae590a86b4803aae6d5a128b63e1a818af342d7ca4218ade6fc7a60b2a">11-5. 結果整理</span></h3>
+<h4 id="11-5-結果整理"><a href="#11-5-%e7%b5%90%e6%9e%9c%e6%95%b4%e7%90%86" class="header-mark" aria-labelledby="loveit-heading-53e32bae590a86b4803aae6d5a128b63e1a818af342d7ca4218ade6fc7a60b2a"></a><span id="loveit-heading-53e32bae590a86b4803aae6d5a128b63e1a818af342d7ca4218ade6fc7a60b2a">11-5. 結果整理</span></h4>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -1508,7 +1476,7 @@
 <li>這次開了 <code>--verify</code>，傳送端每次都要填入比對資料，CPU 負擔較重，所以速度比不比對時低。不比對時，兩個 plane 合併可以跑到 12 到 15 Gbps。</li>
 <li>我跑了好幾次，恢復時間在 4 到 10 秒之間。它包含交換器 port 起來的時間、SoftRoCE 準備好的時間，以及 NCCL 送測試訊息的時間。</li>
 </ul>
-<h3 id="11-6-還原設定"><a href="#11-6-%e9%82%84%e5%8e%9f%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-a035cf4e77039b3e14ea3aa121be4891b961622b2775f9c324f045c14c9c4632"></a><span id="loveit-heading-a035cf4e77039b3e14ea3aa121be4891b961622b2775f9c324f045c14c9c4632">11-6. 還原設定</span></h3>
+<h4 id="11-6-還原設定"><a href="#11-6-%e9%82%84%e5%8e%9f%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-a035cf4e77039b3e14ea3aa121be4891b961622b2775f9c324f045c14c9c4632"></a><span id="loveit-heading-a035cf4e77039b3e14ea3aa121be4891b961622b2775f9c324f045c14c9c4632">11-6. 還原設定</span></h4>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-console">
         <button type="button" class="code-title link-like" aria-expanded="true" aria-label="console"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
@@ -1529,8 +1497,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="go">ens11f1          UP             172.16.2.2/24                     ← IP 回到 ens11f1，br1 已經不存在
 </span></span></span></code></pre></div></div>
 <hr>
-<h1 id="第四部分心得"><a href="#%e7%ac%ac%e5%9b%9b%e9%83%a8%e5%88%86%e5%bf%83%e5%be%97" class="header-mark" aria-labelledby="loveit-heading-727a029790c221ce72f10fc43a7999af6f8cc20b0e69c14e3d3a89777aefb4c8"></a><span id="loveit-heading-727a029790c221ce72f10fc43a7999af6f8cc20b0e69c14e3d3a89777aefb4c8">第四部分：心得</span></h1>
-<h2 id="12-踩過的坑"><a href="#12-%e8%b8%a9%e9%81%8e%e7%9a%84%e5%9d%91" class="header-mark" aria-labelledby="loveit-heading-22cbfbdb119059c560af95a7bf4e34b4e8413ec65bc8fb2a77f093990827c052"></a><span id="loveit-heading-22cbfbdb119059c560af95a7bf4e34b4e8413ec65bc8fb2a77f093990827c052">12. 踩過的坑</span></h2>
+<h2 id="第四部分心得"><a href="#%e7%ac%ac%e5%9b%9b%e9%83%a8%e5%88%86%e5%bf%83%e5%be%97" class="header-mark" aria-labelledby="loveit-heading-727a029790c221ce72f10fc43a7999af6f8cc20b0e69c14e3d3a89777aefb4c8"></a><span id="loveit-heading-727a029790c221ce72f10fc43a7999af6f8cc20b0e69c14e3d3a89777aefb4c8">第四部分：心得</span></h2>
+<h3 id="12-踩過的坑"><a href="#12-%e8%b8%a9%e9%81%8e%e7%9a%84%e5%9d%91" class="header-mark" aria-labelledby="loveit-heading-22cbfbdb119059c560af95a7bf4e34b4e8413ec65bc8fb2a77f093990827c052"></a><span id="loveit-heading-22cbfbdb119059c560af95a7bf4e34b4e8413ec65bc8fb2a77f093990827c052">12. 踩過的坑</span></h3>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -1576,7 +1544,7 @@
     </tbody>
   </table>
 </div><p>我推測 GID index 改變和「剛恢復時連線失敗」，都是因為 networkd 在網卡斷線時移除了 IP，恢復時再加回去，SoftRoCE 就把 GID 重新放到另一個位置。這一點我沒有進一步驗證。</p>
-<h2 id="13-這個實驗證明了什麼沒證明什麼"><a href="#13-%e9%80%99%e5%80%8b%e5%af%a6%e9%a9%97%e8%ad%89%e6%98%8e%e4%ba%86%e4%bb%80%e9%ba%bc%e6%b2%92%e8%ad%89%e6%98%8e%e4%bb%80%e9%ba%bc" class="header-mark" aria-labelledby="loveit-heading-b4037a834db85b26e77e41fb46b2e3c6e0c704af0d2cf860c97b6e698883f7f1"></a><span id="loveit-heading-b4037a834db85b26e77e41fb46b2e3c6e0c704af0d2cf860c97b6e698883f7f1">13. 這個實驗證明了什麼、沒證明什麼</span></h2>
+<h3 id="13-這個實驗證明了什麼沒證明什麼"><a href="#13-%e9%80%99%e5%80%8b%e5%af%a6%e9%a9%97%e8%ad%89%e6%98%8e%e4%ba%86%e4%bb%80%e9%ba%bc%e6%b2%92%e8%ad%89%e6%98%8e%e4%bb%80%e9%ba%bc" class="header-mark" aria-labelledby="loveit-heading-b4037a834db85b26e77e41fb46b2e3c6e0c704af0d2cf860c97b6e698883f7f1"></a><span id="loveit-heading-b4037a834db85b26e77e41fb46b2e3c6e0c704af0d2cf860c97b6e698883f7f1">13. 這個實驗證明了什麼、沒證明什麼</span></h3>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -1627,7 +1595,7 @@
     </tbody>
   </table>
 </div><p><strong>結論：</strong> 這個實驗證明了「NCCL 的 timeout 和 failover 邏輯怎麼運作、參數有什麼效果」。它<strong>沒有</strong>證明「在實體網卡和真實規模下，切換要多久、速度掉多少」。後者要等有實體 RoCE 網卡時再驗證。</p>
-<h2 id="14-對網路設計的啟示"><a href="#14-%e5%b0%8d%e7%b6%b2%e8%b7%af%e8%a8%ad%e8%a8%88%e7%9a%84%e5%95%9f%e7%a4%ba" class="header-mark" aria-labelledby="loveit-heading-8777a1a0a1c3cd88b4f2672bc35b8a0b1676e1f1600193d2f0ed75b4c184bf30"></a><span id="loveit-heading-8777a1a0a1c3cd88b4f2672bc35b8a0b1676e1f1600193d2f0ed75b4c184bf30">14. 對網路設計的啟示</span></h2>
+<h3 id="14-對網路設計的啟示"><a href="#14-%e5%b0%8d%e7%b6%b2%e8%b7%af%e8%a8%ad%e8%a8%88%e7%9a%84%e5%95%9f%e7%a4%ba" class="header-mark" aria-labelledby="loveit-heading-8777a1a0a1c3cd88b4f2672bc35b8a0b1676e1f1600193d2f0ed75b4c184bf30"></a><span id="loveit-heading-8777a1a0a1c3cd88b4f2672bc35b8a0b1676e1f1600193d2f0ed75b4c184bf30">14. 對網路設計的啟示</span></h3>
 <p>一條路斷掉時，訓練受到的影響可以拆成這樣：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-">
@@ -1649,14 +1617,14 @@
 <li><strong>QP 數量直接影響 ECMP 的效果。</strong> NCCL 的流量是少數幾條很大的流，流太少時，ECMP 很容易把好幾條流雜湊到同一條路徑上。</li>
 <li><strong>DSCP 由 NCCL 決定。</strong> 交換器的 QoS、PFC、ECN 設定，要跟 <code>NCCL_IB_TC</code> 對得上。</li>
 </ul>
-<h2 id="下一步"><a href="#%e4%b8%8b%e4%b8%80%e6%ad%a5" class="header-mark" aria-labelledby="loveit-heading-dbce85f21a6aa0d8316724ead9f2907f99f424ed59970ef23ab69d41fd0e7390"></a><span id="loveit-heading-dbce85f21a6aa0d8316724ead9f2907f99f424ed59970ef23ab69d41fd0e7390">下一步</span></h2>
+<h3 id="下一步"><a href="#%e4%b8%8b%e4%b8%80%e6%ad%a5" class="header-mark" aria-labelledby="loveit-heading-dbce85f21a6aa0d8316724ead9f2907f99f424ed59970ef23ab69d41fd0e7390"></a><span id="loveit-heading-dbce85f21a6aa0d8316724ead9f2907f99f424ed59970ef23ab69d41fd0e7390">下一步</span></h3>
 <ul>
 <li>用 2 對 1 的 incast 流量，觀察交換器的 ECN 標記和 PFC。不過 SoftRoCE 沒有實作 DCQCN，網卡收到 ECN 不會降速，這部分要靠實體網卡，或用模擬器（例如阿里雲開源的 SimAI）來研究。</li>
 <li>架設 leaf-spine 拓樸，觀察多條 QP 在 ECMP 下怎麼分流。</li>
 <li>有實體 RoCE 網卡時，重做 failover 實驗，量測真實的切換時間。</li>
 </ul>
 <hr>
-<h2 id="參考資料"><a href="#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99" class="header-mark" aria-labelledby="loveit-heading-591025705203412f215ad58eca27d77f0efd52a3db155eb7d62776ffdf4951e7"></a><span id="loveit-heading-591025705203412f215ad58eca27d77f0efd52a3db155eb7d62776ffdf4951e7">參考資料</span></h2>
+<h3 id="參考資料"><a href="#%e5%8f%83%e8%80%83%e8%b3%87%e6%96%99" class="header-mark" aria-labelledby="loveit-heading-591025705203412f215ad58eca27d77f0efd52a3db155eb7d62776ffdf4951e7"></a><span id="loveit-heading-591025705203412f215ad58eca27d77f0efd52a3db155eb7d62776ffdf4951e7">參考資料</span></h3>
 <ul>
 <li>NCCL 原始碼：<a href="https://github.com/NVIDIA/nccl" target="_blank" rel="noopener noreferrer ">https://github.com/NVIDIA/nccl</a>
 <ul>
@@ -1670,8 +1638,8 @@
 <li>perftest：<a href="https://github.com/linux-rdma/perftest" target="_blank" rel="noopener noreferrer ">https://github.com/linux-rdma/perftest</a></li>
 </ul>
 <hr>
-<h2 id="附錄"><a href="#%e9%99%84%e9%8c%84" class="header-mark" aria-labelledby="loveit-heading-ada1d1ec08770bfe68e69fdc4bfed951664f5aa4f6cb8181aff8445f56f675f2"></a><span id="loveit-heading-ada1d1ec08770bfe68e69fdc4bfed951664f5aa4f6cb8181aff8445f56f675f2">附錄</span></h2>
-<h3 id="附錄-a測試程式原始碼"><a href="#%e9%99%84%e9%8c%84-a%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f%e5%8e%9f%e5%a7%8b%e7%a2%bc" class="header-mark" aria-labelledby="loveit-heading-36838f20f06498c715ea30fa767dcfb63f7d4e1b4acad8eb80398f85414673f4"></a><span id="loveit-heading-36838f20f06498c715ea30fa767dcfb63f7d4e1b4acad8eb80398f85414673f4">附錄 A：測試程式原始碼</span></h3>
+<h3 id="附錄"><a href="#%e9%99%84%e9%8c%84" class="header-mark" aria-labelledby="loveit-heading-ada1d1ec08770bfe68e69fdc4bfed951664f5aa4f6cb8181aff8445f56f675f2"></a><span id="loveit-heading-ada1d1ec08770bfe68e69fdc4bfed951664f5aa4f6cb8181aff8445f56f675f2">附錄</span></h3>
+<h4 id="附錄-a測試程式原始碼"><a href="#%e9%99%84%e9%8c%84-a%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f%e5%8e%9f%e5%a7%8b%e7%a2%bc" class="header-mark" aria-labelledby="loveit-heading-36838f20f06498c715ea30fa767dcfb63f7d4e1b4acad8eb80398f85414673f4"></a><span id="loveit-heading-36838f20f06498c715ea30fa767dcfb63f7d4e1b4acad8eb80398f85414673f4">附錄 A：測試程式原始碼</span></h4>
 <p><code>nccl_net_poc.cc</code>：</p>
 <div class="code-block" style="counter-reset: code-block 0">
     <div class="code-header language-cpp">
@@ -2029,7 +1997,7 @@
 </span></span><span class="line"><span class="cl">	rm -f nccl_net_poc
 </span></span></code></pre></div></div>
 <p>使用方式：<code>make CUDA_HOME=/usr/local/cuda-12.9</code>。</p>
-<h3 id="附錄-bnetplan-設定"><a href="#%e9%99%84%e9%8c%84-bnetplan-%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-c33493a2ddb6871d801ca6a8e5c3930a1b7d2ff919230dd0fed47abe65f10ab7"></a><span id="loveit-heading-c33493a2ddb6871d801ca6a8e5c3930a1b7d2ff919230dd0fed47abe65f10ab7">附錄 B：netplan 設定</span></h3>
+<h4 id="附錄-bnetplan-設定"><a href="#%e9%99%84%e9%8c%84-bnetplan-%e8%a8%ad%e5%ae%9a" class="header-mark" aria-labelledby="loveit-heading-c33493a2ddb6871d801ca6a8e5c3930a1b7d2ff919230dd0fed47abe65f10ab7"></a><span id="loveit-heading-c33493a2ddb6871d801ca6a8e5c3930a1b7d2ff919230dd0fed47abe65f10ab7">附錄 B：netplan 設定</span></h4>
 <p>實驗期間套用在 node-b 的 <code>/etc/netplan/01-netcfg.yaml</code>。<code>macaddress</code> 請換成你的 <code>ens11f1</code> 實際的 MAC：</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-yaml">
@@ -2067,7 +2035,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">parameters</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">stp</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">forward-delay</span><span class="p">:</span><span class="w"> </span><span class="m">0</span></span></span></code></pre></div></div>
-<h3 id="附錄-c本文用到的-nccl-環境變數"><a href="#%e9%99%84%e9%8c%84-c%e6%9c%ac%e6%96%87%e7%94%a8%e5%88%b0%e7%9a%84-nccl-%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-38f1ccf8414ac98f90c38bed1908e494417c2793d35c051a5d0a7d54dd676b60"></a><span id="loveit-heading-38f1ccf8414ac98f90c38bed1908e494417c2793d35c051a5d0a7d54dd676b60">附錄 C：本文用到的 NCCL 環境變數</span></h3>
+<h4 id="附錄-c本文用到的-nccl-環境變數"><a href="#%e9%99%84%e9%8c%84-c%e6%9c%ac%e6%96%87%e7%94%a8%e5%88%b0%e7%9a%84-nccl-%e7%92%b0%e5%a2%83%e8%ae%8a%e6%95%b8" class="header-mark" aria-labelledby="loveit-heading-38f1ccf8414ac98f90c38bed1908e494417c2793d35c051a5d0a7d54dd676b60"></a><span id="loveit-heading-38f1ccf8414ac98f90c38bed1908e494417c2793d35c051a5d0a7d54dd676b60">附錄 C：本文用到的 NCCL 環境變數</span></h4>
 <div class="table-wrapper" tabindex="0">
   <table>
     <thead>
@@ -2141,7 +2109,7 @@
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
-                <span>更新於 2026-11-12</span>
+                <span>更新於 2026-12-22</span>
             </div></div>
         <div class="post-info-line">
             <div class="post-info-md"></div>
@@ -2166,7 +2134,7 @@
             </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
     </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+        <div class="footer-container"><div class="footer-line">本站使用 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 架設 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
                 </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
@@ -2179,5 +2147,5 @@
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
                 <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/zh-tw/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>

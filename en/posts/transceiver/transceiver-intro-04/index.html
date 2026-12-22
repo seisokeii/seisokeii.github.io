@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Introduction to CFP2 and ZR Transceivers - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/">
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="Introduction to CFP2 and ZR Transceivers">
+    <meta property="og:description" content="First time in my life touching carrier-grade equipment I’m only a little over a year out of my master’s anyway The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~
+Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache. Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can’t just plug the fiber straight into your routers and switches. Now that’s even more frustrating.">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-07-03T15:20:21+08:00">
+        <meta property="article:modified_time" content="2026-07-03T15:20:21+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="SONiC">
+        <meta property="article:tag" content="Edgecore">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg">
+    <meta name="twitter:title" content="Introduction to CFP2 and ZR Transceivers">
+    <meta name="twitter:description" content="First time in my life touching carrier-grade equipment I’m only a little over a year out of my master’s anyway The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~
+Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache. Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can’t just plug the fiber straight into your routers and switches. Now that’s even more frustrating.">
+<meta name="application-name" content="seisokeii の blog">
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" /><link rel="next" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-07-03T15:20:21+08:00","datePublished":"2026-07-03T15:20:21+08:00","genre":"posts","headline":"Introduction to CFP2 and ZR Transceivers","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg"],"inLanguage":"en","keywords":"Transceiver, SONiC, Edgecore","mainEntityOfPage":{"@id":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/","wordCount":4812}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
+
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
+        </script>
+
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/en/posts/"> Posts </a><a class="menu-item" href="/en/tags/"> Tags </a><a class="menu-item" href="/en/categories/"> Categories </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="Search" aria-label="Search" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-04/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-04/">繁體中文</option></select>
+                </span></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="Menu" aria-label="Menu" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">Search titles or contents...</span>
+                    </button>
+                </div><a class="menu-item" href="/en/posts/" title="">Posts</a><a class="menu-item" href="/en/tags/" title="">Tags</a><a class="menu-item" href="/en/categories/" title="">Categories</a><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-04/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-04/">繁體中文</option></select>
+                </span></div>
+    </div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="Search">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search titles or contents..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="Clear" aria-label="Clear" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">Cancel</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> Press / to open search
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
+    </div>
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Introduction to CFP2 and ZR Transceivers">Introduction to CFP2 and ZR Transceivers</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">included in <a href="/en/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-07-03">2026-07-03</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;4812 words&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;23 minutes&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" alt="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" title="/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#modulation">Modulation</a>
+      <ul>
+        <li><a href="#ask--fsk--psk">ASK / FSK / PSK</a></li>
+        <li><a href="#bpsk--qpsk">BPSK / QPSK</a></li>
+        <li><a href="#qam">QAM</a></li>
+      </ul>
+    </li>
+    <li><a href="#fec">FEC</a>
+      <ul>
+        <li><a href="#cd-chromatic-dispersion">CD (Chromatic Dispersion)</a></li>
+        <li><a href="#pmd-polarization-mode-dispersion">PMD (Polarization Mode Dispersion)</a></li>
+        <li><a href="#cpe-carrier-phase-estimation">CPE (Carrier Phase Estimation)</a></li>
+        <li><a href="#hd-fec--sd-fec">HD-FEC / SD-FEC</a></li>
+        <li><a href="#c-fec--o-fec">C-FEC / O-FEC</a></li>
+      </ul>
+    </li>
+    <li><a href="#grid--dwdm">Grid &amp; DWDM</a>
+      <ul>
+        <li><a href="#fixed-grid">Fixed Grid</a></li>
+        <li><a href="#flex-grid">Flex Grid</a></li>
+        <li><a href="#a-fun-discovery">A Fun Discovery</a></li>
+      </ul>
+    </li>
+    <li><a href="#actual-configuration-and-operation">Actual Configuration and Operation</a>
+      <ul>
+        <li><a href="#amx3200-with-csr440">AMX3200 With CSR440</a></li>
+        <li><a href="#zr-transceiver">ZR transceiver</a></li>
+      </ul>
+    </li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>First time in my life touching carrier-grade equipment <del>I&rsquo;m only a little over a year out of my master&rsquo;s anyway</del>
+The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~</p>
+<hr>
+<p>Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache.
+Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can&rsquo;t just plug the fiber straight into your routers and switches. Now that&rsquo;s even more frustrating.</p>
+<p>That&rsquo;s when you need a Transponder / Muxponder!</p>
+<p>OK, all of the above is just a joke ^^</p>
+<p>Lately the optics space has been hyped up by NV&rsquo;s leather-jacket man, and I also got to work with this kind of carrier-grade equipment through some projects. So I figured I&rsquo;d write down and share what I actually got my hands on, since very few network engineers get to touch this stuff.</p>
+<p>Since Edgecore mainly does white-box hardware, I won&rsquo;t say much about the NOS. There may be several NOS vendors, and I&rsquo;ll try not to play favorites~</p>
+<p>This post is mostly about sharing some thoughts. The technical details and theory are deep and complicated, and this isn&rsquo;t my specialty, so I can&rsquo;t go too deep on the professional stuff. I can only look at it from a network engineer&rsquo;s point of view.</p>
+<p>When it comes to carrier-grade equipment, the most common thing is probably the ZR transceiver, and the other one is the CFP2.</p>
+<blockquote>
+<p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
+</blockquote>
+<h2 id="modulation"><a href="#modulation" class="header-mark" aria-labelledby="loveit-heading-9f7e30a9be220cdfbe7c619302a27210020402c7e470b4dae73a6e51908eddd4"></a><span id="loveit-heading-9f7e30a9be220cdfbe7c619302a27210020402c7e470b4dae73a6e51908eddd4">Modulation</span></h2>
+<p>This heading&hellip; yep! When it comes to xcvers, the most important thing is modulation.</p>
+<p>As usual, a bit of history first. A long time ago, AM (Amplitude Modulation) came first. This is the same AM as in AM radio. Simply put, it&rsquo;s a wave made of high and low voltages, which in optics maps to dark and bright (0/1).
+That&rsquo;s actually pretty easy to interfere with. Of course, in reality it&rsquo;s not as simple as I&rsquo;m making it sound, and there are derived techniques that improve on AM.</p>
+<p>Later, FM (Frequency Modulation) was invented. It uses different frequencies, so there&rsquo;s something called a limiter that filters out a specific frequency (wavelength) while keeping the variations on that frequency (the information).
+That&rsquo;s why FM radio can offer clearer, cleaner audio than AM radio, which suits music programs that need high fidelity.</p>
+<blockquote>
+<p>Do kids these days even know what FM radio stations are?</p>
+</blockquote>
+<p>Besides AM/FM, there&rsquo;s also PM (Phase Modulation), which adds the concept of phase. This is where it gets abstract for me XD</p>
+<p>Simply put, AM / FM / PM are the three musketeers of the &ldquo;analog world&rdquo;, commonly used in traditional broadcasting. When we enter the computer world of 0s and 1s, these three musketeers evolve into their &ldquo;digital world&rdquo; versions,
+namely ASK / FSK / PSK. In switch or router configs, what we deal with are of course these digital descendants.</p>
+<p>Roughly: AM is simple and cheap but has poor noise immunity, FM has better noise immunity than AM but needs more bandwidth, and PM is even more bandwidth-efficient than FM but more complex to implement.</p>
+<p>When talking about digital modulation, there are some terms you should know. You&rsquo;ll probably run into these words in switch/router/transponder config commands.</p>
+<h3 id="ask--fsk--psk"><a href="#ask--fsk--psk" class="header-mark" aria-labelledby="loveit-heading-44f7512a9d9bdd9758780da4e5cb32e3e26b134ea731eb22ea38189d940a14bc"></a><span id="loveit-heading-44f7512a9d9bdd9758780da4e5cb32e3e26b134ea731eb22ea38189d940a14bc">ASK / FSK / PSK</span></h3>
+<p>These three correspond to the three traditional modulations: Amplitude Shift Keying (ASK), Frequency Shift Keying (FSK), and Phase Shift Keying (PSK).</p>
+<ul>
+<li>ASK: Amplitude Shift Keying: changes the amplitude of the carrier (a high-frequency sine wave) to represent different bits. In plain words, it&rsquo;s like Morse code, OOK (On-Off Keying), where on and off mean 0/1. But just like AM, its noise immunity is poor.</li>
+<li>FSK: Frequency Shift Keying: represents different bits by switching between frequencies, e.g. f1 is 1 and f2 is 0. Better noise immunity than ASK.</li>
+<li>PSK: Phase Shift Keying: represents different bits by changing the carrier&rsquo;s phase, e.g. 0° means 1 and 180° means 0. High power efficiency and good noise immunity.</li>
+</ul>
+<p>Once you know these three, you&rsquo;ll notice that compared to FSK, PSK can usually deliver a lower bit error rate at the same signal power, i.e. it&rsquo;s more power efficient.
+That&rsquo;s why you see words like BPSK and QPSK on optical module datasheets.</p>
+<h3 id="bpsk--qpsk"><a href="#bpsk--qpsk" class="header-mark" aria-labelledby="loveit-heading-899858be8c513107cb4cddd9a3ee0a897e5a7d821e7b2f385c3e80c9f6389d8d"></a><span id="loveit-heading-899858be8c513107cb4cddd9a3ee0a897e5a7d821e7b2f385c3e80c9f6389d8d">BPSK / QPSK</span></h3>
+<p>Binary phase-shift keying, BPSK (Binary PSK), and quadrature phase-shift keying, QPSK (Quadrature PSK). You can tell from the names: binary and quaternary <del>well, duh XD</del></p>
+<p>BPSK uses two phases 180 degrees apart (like 0° or 180°) to represent 0/1, carrying 1 bit per symbol. It&rsquo;s just very robust, with very low SNR requirements, so it suits harsh environments, which is why satellite communication considers it.</p>
+<p>QPSK uses four discrete phases (like 45°, 135°, 225°, 315°) to represent 00/01/10/11. The cool part is that it doubles BPSK&rsquo;s transmission rate without increasing bandwidth. In a stable environment like fiber, you&rsquo;d naturally go for this to make it cost-effective.</p>
+<h3 id="qam"><a href="#qam" class="header-mark" aria-labelledby="loveit-heading-a1d7ea07d6346fbf49174e921743e8cd787144e5ed9c19177389cd34f794d531"></a><span id="loveit-heading-a1d7ea07d6346fbf49174e921743e8cd787144e5ed9c19177389cd34f794d531">QAM</span></h3>
+<p>This term is really common in wireless communication~</p>
+<p>Quadrature Amplitude Modulation, QAM. The age of information explosion has arrived, so how do you squeeze higher transmission efficiency out of limited spectrum? That&rsquo;s how QAM was born.</p>
+<p>QAM combines the principles of ASK and PSK, so it no longer changes just one property of the carrier. It modulates both the carrier&rsquo;s &ldquo;amplitude&rdquo; and &ldquo;phase&rdquo; at the same time. So throughput doubles and doubles again~</p>
+<p>To make QAM easier to understand, we have the constellation diagram. Each point represents one combination of amplitude and phase. The number of points in the constellation is the QAM order, i.e. the 16-QAM, 64-QAM you often see.</p>
+<blockquote>
+<p>Take log2(N) of the number in front of QAM and you get the number of bits each symbol carries</p>
+</blockquote>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" title="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" data-sub-html="<h2>QAM constellation diagram</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" alt="/images/transceiver/xcver-intro-04/xcver-rectangular_constellation_for_QAM.svg" loading="lazy" decoding="async" /></a><figcaption class="image-caption">QAM constellation diagram</figcaption>
+            </figure>
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" title="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" data-sub-html="<h2>Screenshot from a Quantifi Photonics product white paper</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" alt="/images/transceiver/xcver-intro-04/xcver-quantifi-photonics-constellation.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Screenshot from a Quantifi Photonics product white paper</figcaption>
+            </figure>
+    </div>
+</div>
+<p>QAM is based on two mutually orthogonal carriers (90 degrees apart in phase), called the in-phase I component and the quadrature Q component.
+By modulating the amplitudes of I and Q independently, you can synthesize the signal state of any point on the constellation diagram. That&rsquo;s where the name &ldquo;quadrature amplitude modulation&rdquo; comes from.</p>
+<p>As transmission rates keep doubling, higher-order QAM appeared, which can carry more bits. But the challenge comes too: with more and more points in a constellation of the same size, the points get closer together, so in an unstable environment they interfere with each other more easily.</p>
+<p>You&rsquo;ll often see it written as DP-16QAM. The DP (Dual Polarization) at the front is sometimes written as PM (Polarization Multiplexed). Simply put, there are two mutually perpendicular polarization states (the X axis and Y axis). PM/DP treats these two polarizations as &ldquo;two independent highways&rdquo;, which doubles the bandwidth.</p>
+<p>Here&rsquo;s a super important concept to know: Bit Rate and Baud Rate.</p>
+<ul>
+<li>Bit Rate (Gbps): the sales target the boss wants, i.e. how many 0s and 1s you actually send per second.</li>
+<li>Baud Rate (GBaud): the physical limit of the workers at the bottom, i.e. how many times per second the laser &ldquo;blinks/changes&rdquo;.</li>
+</ul>
+<p>For example, why do we need 16-QAM? Say the boss demands a 200G target:</p>
+<p>With traditional QPSK (2 bits per symbol, 00/01/10/11), the laser would have to blink like crazy 100G times per second (100 GBaud), and the hardware would burn out.
+But switch to 16-QAM (4 bits per symbol, 0000/0001/&hellip;/1111), and the laser only has to blink 50G times (50 GBaud) to hit the target!</p>
+<p>Remember this baud rate, because the fiber lane width (Grid) we&rsquo;ll talk about later depends on exactly this physical blinking rate!</p>
+<p>After reading all this, think back to the NRZ and PAM4 modulation I covered before. There&rsquo;s a sense of déjà vu, right~ In actual transmission, both ends need to use the same modulation, or they can&rsquo;t talk to each other.</p>
+<p>At this point I was wondering if there&rsquo;s a Z polarization axis that could double it once more, but physics seems to have shut that door XD
+What I&rsquo;ve found so far is Space-Division Multiplexing (SDM), which seems to include Multi-Core Fiber (MCF) and Few-Mode Fiber (FMF).
+That is, scientists now carve 4, 8, or even 19 tiny glass channels into a fiber of the same width. No need to make the fiber thicker, and throughput just multiplies.
+Or, in a slightly thicker tube, they let light travel in &ldquo;different shapes (spatial modes)&rdquo;. For example, some light goes straight and some spirals forward. As long as their shapes are different, the receiver can separate them with DSP.</p>
+<blockquote>
+<p>Do scientists need to get whacked on the head a bit to get inspired and invent new stuff???</p>
+</blockquote>
+<h2 id="fec"><a href="#fec" class="header-mark" aria-labelledby="loveit-heading-c129fcea4fcda30773bdb01e5581287eafd261aed5e03f8829b859f8be8ff887"></a><span id="loveit-heading-c129fcea4fcda30773bdb01e5581287eafd261aed5e03f8829b859f8be8ff887">FEC</span></h2>
+<p>No matter how good the signal is, outside factors will wear it down <del>just like people&rsquo;s patience</del>
+That&rsquo;s when you need a way to clean up the mess, i.e. the familiar error correction methods~</p>
+<p>Before error correction, the DSP mainly uses three methods, CD, PMD, and CPE, to fix the messy signal picked up by the photodetector.</p>
+<p>The rough flow: after the photodetector receives the analog signal, an ADC (analog-to-digital converter) first slices it into a digital signal. Then the DSP works its magic (CD/PMD/CPE) to clean it up, and finally hands it to the FEC algorithm for the final error correction.</p>
+<h3 id="cd-chromatic-dispersion"><a href="#cd-chromatic-dispersion" class="header-mark" aria-labelledby="loveit-heading-5c7b7c4a6768a65eafda46ca47998f7735c2adf41c018715aeec82237d741c8d"></a><span id="loveit-heading-5c7b7c4a6768a65eafda46ca47998f7735c2adf41c018715aeec82237d741c8d">CD (Chromatic Dispersion)</span></h3>
+<p>You&rsquo;ve surely heard that a prism can split white light into a rainbow. That&rsquo;s because light of different frequencies travels at different speeds.
+A light pulse you send out (representing one bit) is actually made up of a tiny band of frequencies. After this pulse travels hundreds of kilometers through fiber, the faster frequencies run ahead and the slower ones fall behind.
+A nice square signal ends up &ldquo;stretched and blurred&rdquo; at the receiver, and can even overlap with the next signal (this is called inter-symbol interference, ISI).</p>
+<p>In the past there was something called dispersion compensating fiber (DCF), used to speed up the slow light, though I&rsquo;ve never actually used it QQ</p>
+<p>Today, the FIR filter inside the DSP takes care of this. Since a fiber&rsquo;s dispersion coefficient is fixed (e.g. so many picoseconds per kilometer), as long as the DSP knows how long the fiber is, it can write a reverse math formula,
+deliberately delaying the fast signals and advancing the slow ones. After the matrix math, the signal that looked like a runny mess instantly snaps back into a perfect beam of light (?</p>
+<h3 id="pmd-polarization-mode-dispersion"><a href="#pmd-polarization-mode-dispersion" class="header-mark" aria-labelledby="loveit-heading-5532841ed90260decda3d52b512cbfd8d11108aa1095a03f686f9e48c14e9060"></a><span id="loveit-heading-5532841ed90260decda3d52b512cbfd8d11108aa1095a03f686f9e48c14e9060">PMD (Polarization Mode Dispersion)</span></h3>
+<p>The DP/PM I mentioned earlier is like two independent highways, the X axis and the Y axis.
+Ideally, fiber is a perfect cylinder. But in reality, fiber can become slightly elliptical due to manufacturing defects, bending, or even wind, sun, and thermal expansion and contraction outdoors.
+This leads to two serious consequences:</p>
+<ul>
+<li>Light on the X axis and Y axis now travels at different speeds.</li>
+<li>The two lanes crash into each other (cross-talk): X&rsquo;s energy leaks into Y, and Y&rsquo;s energy leaks into X. And this deformation is dynamic&hellip;</li>
+</ul>
+<p>Inside the DSP there&rsquo;s a dynamic filter called the butterfly structure.
+Unlike CD, which applies a fixed formula, PMD compensation is dynamic. It constantly monitors the error in the received signal and uses algorithms common in machine learning (like the CMA blind equalization algorithm)
+to adjust the filter parameters dynamically at millisecond speed, cleanly separating the mixed-up X and Y signals.</p>
+<h3 id="cpe-carrier-phase-estimation"><a href="#cpe-carrier-phase-estimation" class="header-mark" aria-labelledby="loveit-heading-6e66107ff0edfff7c8d308eedf4a7b0294ba086d82fcd183fef42e4d6d567404"></a><span id="loveit-heading-6e66107ff0edfff7c8d308eedf4a7b0294ba086d82fcd183fef42e4d6d567404">CPE (Carrier Phase Estimation)</span></h3>
+<p>Since we&rsquo;re using QAM / PSK (phase modulation), the receiver needs to know whether it&rsquo;s currently at 45 degrees or 135 degrees. Inside a coherent receiver there&rsquo;s a laser called the Local Oscillator (LO), and it&rsquo;s the protractor.
+But here&rsquo;s the problem: the transmitter&rsquo;s laser and the receiver&rsquo;s laser are two independent physical components. Their frequencies can never be exactly identical, and lasers inherently have phase noise.
+If the frequencies are off even a little, the QAM constellation you receive won&rsquo;t be 16 points sitting nicely in place. It&rsquo;ll be spinning like crazy, like the OIIAI cat~</p>
+<p>CPE analyzes this spinning constellation, calculates how fast and by what angle it&rsquo;s rotating (frequency offset and phase noise), and then rotates it back in the digital domain!</p>
+<p>With these three, the DSP is like a magician: first CD compensation pulls together the smearing on the time axis, then PMD compensation untangles the X and Y axes, and finally CPE locks the rotating phase firmly in place.
+Only after all that is it handed to the next stop, FEC, for the final proofreading.</p>
+<h3 id="hd-fec--sd-fec"><a href="#hd-fec--sd-fec" class="header-mark" aria-labelledby="loveit-heading-265f0f4721e784df1826892acf1fc38b3ef61bb70f8b9541c6232e8a5865c830"></a><span id="loveit-heading-265f0f4721e784df1826892acf1fc38b3ef61bb70f8b9541c6232e8a5865c830">HD-FEC / SD-FEC</span></h3>
+<ul>
+<li>HD: Hard Decision FEC</li>
+<li>SD: Soft Decision FEC</li>
+</ul>
+<p>HD in plain words: this is the old-school approach. The receiver chip looks at a voltage and makes a simple either-or decision: above 0.5 is 1, below 0.5 is 0.</p>
+<p>With SD, the chip no longer just gives 0 or 1; it adds a confidence score. For example: I think this signal is a 1, but I&rsquo;m only 60% sure; that other signal is also a 1, and I&rsquo;m 99% sure.</p>
+<p>It makes sense when you think about it. The earliest approach is always the simplest idea, but as speeds keep climbing, that approach definitely isn&rsquo;t enough. Quantity drives a change in quality~</p>
+<h3 id="c-fec--o-fec"><a href="#c-fec--o-fec" class="header-mark" aria-labelledby="loveit-heading-a57921e65bd1da6c09e4129657c22df671f7e0f630abc313a3e044c49fcb5f89"></a><span id="loveit-heading-a57921e65bd1da6c09e4129657c22df671f7e0f630abc313a3e044c49fcb5f89">C-FEC / O-FEC</span></h3>
+<p>C / O stand for Concatenated FEC and OpenROADM FEC.</p>
+<p>When the 400G generation arrived, vendors realized everyone was doing their own SD-FEC, so brand A modules and brand B modules couldn&rsquo;t interoperate at all. To fix this, the industry came up with two mainstream FEC standards.</p>
+<p>C-FEC is a standard defined by the OIF 400ZR group. Its goal is to make data center interconnect (DCI) cheap, power efficient, and interoperable across vendors.
+It uses Staircase FEC. Low power and low latency, but slightly weaker error correction.
+It&rsquo;s usually used in QSFP-DD 400ZR modules, specifically for 80~120 km point-to-point data center links.</p>
+<p>O-FEC is defined by the OpenROADM MSA, designed for the harsh environments of carrier-grade networks.
+It uses the more complex Block Turbo Code. This is an extremely powerful SD-FEC with very strong error correction (NCG as high as 11.6 dB), but the cost is higher power consumption for the computation.
+It&rsquo;s usually used in large modules like 400G ZR+ or CFP2-DCO, for long-haul backbones spanning several cities or even 500~1000 km.</p>
+<p>For short-haul 400ZR, use lightweight C-FEC: power efficient and safe enough.
+For long-haul ZR+ or CFP2, switch to heavyweight O-FEC (SD-FEC): it uses more power, but guarantees the signal arrives unharmed after hundreds of kilometers of wear and tear.</p>
+<h2 id="grid--dwdm"><a href="#grid--dwdm" class="header-mark" aria-labelledby="loveit-heading-bca82ffbbe4a58e18599f14b3046118bf0615b0887bf96bd61f54499b51f44b2"></a><span id="loveit-heading-bca82ffbbe4a58e18599f14b3046118bf0615b0887bf96bd61f54499b51f44b2">Grid &amp; DWDM</span></h2>
+<p>Everything so far has been about turning data into light (QAM). But transmission needs a channel, and here comes a harsh physics problem: with all these bells and whistles added, the spectrum gets super wide <del>just like my waist</del>
+Speaking of width, we have to bring up the famous Fourier from the engineering math course in college CS XD</p>
+<p>Fourier once said: &ldquo;The faster you change in time, the wider the range you occupy in frequency space.&rdquo;</p>
+<p><del>Fourier: I never said that (rolling in his grave)</del></p>
+<p>So now, to push up to 400G/800G, plus FEC&rsquo;s extra 25% error-correction overhead and OTN framing, the rate at which the laser blinks per second (baud rate) has to keep getting faster. By Fourier&rsquo;s magic, the faster it blinks, the wider the physical bandwidth it takes up in the fiber.</p>
+<p>When the International Telecommunication Union (ITU-T) defined the grid, they probably considered slicing it by wavelength, but then the slots would vary in size, because frequency and wavelength are inversely related, not linearly proportional.
+To make every slot (grid) the same width, ITU-T standardized on frequency (THz/GHz) as the divider. That&rsquo;s why when you configure the grid today, you set the frequency, not the wavelength.</p>
+<p>I&rsquo;m bringing up DWDM out of nowhere here because at first I didn&rsquo;t get what DWDM has to do with the grid either&hellip;
+The WDM mentioned in my earlier xcver posts is about &ldquo;how to carry multiple different optical signals on a single fiber at the same time (using different wavelengths)&rdquo;. DWDM is &ldquo;dense&rdquo; wavelength division multiplexing, which slices the fiber&rsquo;s bandwidth into a huge number of extremely narrow lanes (in the low-dispersion range).
+To carve many channels out of that range, how you space the frequencies/wavelengths matters a lot, and that spacing is the grid.</p>
+<p>The grid defines absolute center coordinates (e.g. 193.10 THz) and the width of each lane. MUX vendors cut their gates according to the grid, and network engineers set the laser frequency (channel) on the switch according to the grid, so both sides line up perfectly.</p>
+<h3 id="fixed-grid"><a href="#fixed-grid" class="header-mark" aria-labelledby="loveit-heading-4e7c127961cc2da2c56103d199d355d666d29f1792383e8766da33674ae8b0ac"></a><span id="loveit-heading-4e7c127961cc2da2c56103d199d355d666d29f1792383e8766da33674ae8b0ac">Fixed Grid</span></h3>
+<p>Back in the 100G days, signals were skinny (low baud), so ITU-T drew the spectrum into fixed-size slots like a parking lot. The most common sizes are 50 GHz or 100 GHz per slot.
+A 100G signal is only about 30-something GHz wide, so it fits into a 50 GHz MUX gate with plenty of room to spare.</p>
+<h3 id="flex-grid"><a href="#flex-grid" class="header-mark" aria-labelledby="loveit-heading-1dc00f69d1f81a8901972a5725f2e5cc2dd9d647593c909868bfe1ebd403741c"></a><span id="loveit-heading-1dc00f69d1f81a8901972a5725f2e5cc2dd9d647593c909868bfe1ebd403741c">Flex Grid</span></h3>
+<p>But times have changed. A 400G ZR (16QAM) signal is a whopping 69 GHz wide!
+If you insist on driving this 69 GHz truck into a traditional 50 GHz fixed-grid gate&hellip; not even grandma could make it fit.</p>
+<p>And if I give 400G a 100 GHz slot, I waste about 30 GHz of bandwidth. That&rsquo;s why Flex Grid came along.</p>
+<p>Now it works like LEGO: the base unit shrinks to 6.25 GHz, so the 69 GHz that 400G needs becomes 12 × 6.25 GHz (75 GHz total)</p>
+<p>Let&rsquo;s look at a CFP2 datasheet. I happen to have a 200G CFP2 on hand~</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" title="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" data-sub-html="<h2>200G CFP2 datasheet</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" alt="/images/transceiver/xcver-intro-04/xcver-200g-cfp2-datasheet.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">200G CFP2 datasheet</figcaption>
+            </figure>
+    </div>
+</div>
+<p>In the Transmitter section at the top, <code>Default channel grid spacing</code> means the module&rsquo;s factory-default standard DWDM lane width is 50 GHz.</p>
+<p>It&rsquo;s not shown in the figure, but the intro on the first page of the datasheet mentions <code>Flex-grid DWDM support with gridless tuning (100 MHz resolution)</code>, meaning you can fine-tune in 0.1 GHz steps.
+In fact, the <code>Fine tune frequency resolution</code> field in the table refers to exactly this.</p>
+<p>The <code>On-grid tuning range</code> of +/-6 GHz in the figure is like drifting left and right within your lane. For example:
+When your car (optical signal) drives into the MUX (multiplexer gate), the MUX&rsquo;s center should ideally line up perfectly with 193.150 THz.
+But in reality, after this metal box has sat in the datacenter AC for five years, thermal expansion and aging may have shifted its center by 2 GHz, to 193.148 THz.
+If you still aim dead center at 193.150, the signal keeps scraping against the MUX&rsquo;s walls (filter penalty).
+This parameter tells you: &ldquo;this module&rsquo;s laser can correct at most 6 GHz of physical error for you. Any further off, and it can&rsquo;t be saved.&rdquo;</p>
+<p>The datasheet has a <code>Frequency range</code> from 191.35 THz to 196.10 THz (note that&rsquo;s T!). This range is actually the C-band, the band with the least dispersion.
+That made me curious: how much light can you fit in there?</p>
+<p>This range is 4.8 THz (i.e. 4800 GHz)</p>
+<ul>
+<li>If you run 100G (50 GHz grid), 4800/50 = 96 channels, for a total capacity of 96 × 100G = 9.6 Tbps</li>
+<li>If you run 400G (75 GHz flex grid), 4800/75 = 64 channels, for a total capacity of a whopping 64 × 400G = 25.6 Tbps</li>
+</ul>
+<p>One interesting point is actually</p>
+<p>By now you should more or less understand the principles behind long-distance xcvers like ZR/CFP2. For anything deeper, you&rsquo;ll have to ask the real experts QQ</p>
+<h3 id="a-fun-discovery"><a href="#a-fun-discovery" class="header-mark" aria-labelledby="loveit-heading-1a7dd8f7ece3651926225ed7288da8c6e50a136fffd870e1c21b2e64309993a2"></a><span id="loveit-heading-1a7dd8f7ece3651926225ed7288da8c6e50a136fffd870e1c21b2e64309993a2">A Fun Discovery</span></h3>
+<p>While digging through this material, I found something cool: a CFP2/ZR can only emit a single beam of light (just one color)&hellip;
+Wait, that&rsquo;s not right! Then why do I need DWDM to slice light into so many frequencies (colors)? 0.0</p>
+<p>One way to fit many frequencies of light into one fiber at the same time is to buy a bunch of CFP2s, have each CFP2 emit light at its own wavelength, and then use a MUX to squeeze all the different colors into one fiber.</p>
+<p>I was still scratching my head at this point. That doesn&rsquo;t answer the question XD</p>
+<p>The explanation that makes the most sense to me right now is the physical limits of today&rsquo;s laser components: one laser can&rsquo;t emit multiple frequencies at once. Kind of like vocal cords: nobody&rsquo;s vocal cords can make two or more sounds at the same time, right~
+Heat is also a problem&hellip; 400G is already close to 20W, so 64 × 400G running at once would just catch fire.</p>
+<p>If this hurdle could be overcome, then maybe one CFP2 could do, say, 64 channels, for a total of 64 × 400G = 25.6 Tbps. Wow! Congrats, you&rsquo;ve invented a 25.6 Tbps xcver XD</p>
+<p>BTW, maybe CPO can solve this problem~</p>
+<p>So back to why DWDM is still needed: these days it&rsquo;s probably used at submarine cable stations. After all, it&rsquo;s the lifeline of the global internet, so no price is too high~</p>
+<p>My guess is that inside a submarine cable landing station there&rsquo;s a dedicated <a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreferrer ">machine that MUXes light</a>, squeezing a bunch of different frequencies into the same submarine fiber. That&rsquo;s how you really make the most of that fiber.
+Then along the cable, EDFAs (erbium-doped fiber amplifiers) are used. The erbium ions amplify the light, good signal or bad, giving it the energy to keep going.</p>
+<p>Hehe~ But then another question comes up: an EDFA isn&rsquo;t a passive component; it <a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreferrer ">needs power</a>. With a cable that long, wouldn&rsquo;t the resistance eat up all the voltage? Not to mention electricity needs a complete circuit&hellip;</p>
+<p>What I found on Wikipedia says <code>&quot;Typically both ends share the current generation with one end providing a positive voltage and the other a negative voltage. A virtual earth point exists roughly halfway along the cable under normal operation.&quot;</code></p>
+<p>In other words: both ends supply power together, one with positive voltage and the other with negative. Under normal operation, there&rsquo;s a &ldquo;virtual earth point&rdquo; roughly halfway along the cable.</p>
+<p>In plain words: you push 7500V out from Taiwan, the voltage drops along the way, hits exactly 0V in the middle of the Pacific, then becomes negative all the way to the US, and finally the circuit completes by flowing back to Taiwan through the seawater!</p>
+<p>Then looking at <a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreferrer ">this paper</a>, it says right at the beginning <code>sea/seabed-return</code>, i.e. using the seawater as the ground return path&hellip; It&rsquo;s pretty amazing. I can&rsquo;t even tell if they&rsquo;re making it up&hellip;</p>
+<p>That&rsquo;s the fun trivia I found while researching. If I get to know someone in the industry in the future, I&rsquo;ll ask for details and see if I can write a post about it~</p>
+<h2 id="actual-configuration-and-operation"><a href="#actual-configuration-and-operation" class="header-mark" aria-labelledby="loveit-heading-0db9159bc5779acfbd5af62c84de7b4dc4f3c2a1bdaaaff6c149d7c358eaae80"></a><span id="loveit-heading-0db9159bc5779acfbd5af62c84de7b4dc4f3c2a1bdaaaff6c149d7c358eaae80">Actual Configuration and Operation</span></h2>
+<p>I&rsquo;m the kind of person who doesn&rsquo;t believe anything until I&rsquo;ve tried it, so I did a simple little experiment.</p>
+<h3 id="amx3200-with-csr440"><a href="#amx3200-with-csr440" class="header-mark" aria-labelledby="loveit-heading-92a75cf0fb821e0b36f182f4f7b9c731b183437f7db9873976c54435a7d1f03e"></a><span id="loveit-heading-92a75cf0fb821e0b36f182f4f7b9c731b183437f7db9873976c54435a7d1f03e">AMX3200 With CSR440</span></h3>
+<p>I hooked it up simply, using the most basic setup to see what a transponder like the AMX3200 actually does.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" title="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" data-sub-html="<h2>AMX3200 with CSR440 Topology</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" alt="/images/transceiver/xcver-intro-04/xcver-transponder-simple-topology.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">AMX3200 with CSR440 Topology</figcaption>
+            </figure>
+    </div>
+</div>
+<p>I&rsquo;ll just use CLI text captures here XD</p>
+<p>A rough explanation of what&rsquo;s going on:
+The physical topology connects the 100G QSFP28s of two CSR440s to the first QSFP28 on the AMX3200, and the CFP2-1 ports on the left and right SLED cards of the AMX3200 are looped back to each other.</p>
+<p>For the config, the QSFPs on the CSR440s are set as L3 interfaces, and on the AMX3200, the first QSFP28 on each of the two SLEDs is mapped to CFP2-1.</p>
+<div class="code-block" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="false" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">RU32-CSR440&gt;show ip int b
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;*&#39;</span> - address is assigned by dhcp client
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Interface            IP-Address      Admin-Status          Link-Status
+</span></span><span class="line"><span class="cl">cd1                  10.44.1.32      up                    down
+</span></span><span class="line"><span class="cl">cd3                  10.44.3.32      up                    down
+</span></span><span class="line"><span class="cl">ce0                  10.44.0.32      up                    up
+</span></span><span class="line"><span class="cl">ce2                  10.44.2.32      up                    down
+</span></span><span class="line"><span class="cl">eth0                *10.101.108.224  up                    up
+</span></span><span class="line"><span class="cl">lo                   127.0.0.1       up                    up
+</span></span><span class="line"><span class="cl">lo.management        127.0.0.1       up                    up
+</span></span><span class="line"><span class="cl">vlan1.1              unassigned      up                    down
+</span></span><span class="line"><span class="cl">vlan1.10             10.44.10.32     up                    down
+</span></span><span class="line"><span class="cl">vlan1.20             10.44.20.32     up                    down
+</span></span><span class="line"><span class="cl">vlan1.30             10.44.30.32     up                    down
+</span></span><span class="line"><span class="cl">xe5                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe6                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe7                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe8                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe9                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe10                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe11                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe12                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">RU32-CSR440&gt;ping 10.44.0.33
+</span></span><span class="line"><span class="cl">Press CTRL+C to <span class="nb">exit</span>
+</span></span><span class="line"><span class="cl">PING 10.44.0.33 <span class="o">(</span>10.44.0.33<span class="o">)</span> 100<span class="o">(</span>128<span class="o">)</span> bytes of data.
+</span></span><span class="line"><span class="cl"><span class="m">108</span> bytes from 10.44.0.33: <span class="nv">icmp_seq</span><span class="o">=</span><span class="m">1</span> <span class="nv">ttl</span><span class="o">=</span><span class="m">64</span> <span class="nv">time</span><span class="o">=</span>0.985 ms
+</span></span><span class="line"><span class="cl"><span class="m">108</span> bytes from 10.44.0.33: <span class="nv">icmp_seq</span><span class="o">=</span><span class="m">2</span> <span class="nv">ttl</span><span class="o">=</span><span class="m">64</span> <span class="nv">time</span><span class="o">=</span>0.870 ms
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">--- 10.44.0.33 ping statistics ---
+</span></span><span class="line"><span class="cl"><span class="m">2</span> packets transmitted, <span class="m">2</span> received, 0% packet loss, <span class="nb">time</span> 999ms
+</span></span><span class="line"><span class="cl">rtt min/avg/max/mdev <span class="o">=</span> 0.870/0.927/0.985/0.057 ms
+</span></span><span class="line"><span class="cl">RU32-CSR440&gt;</span></span></code></pre></div></div>
+<div class="code-block" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="false" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">RU33-CSR440&gt;show ip int b
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;*&#39;</span> - address is assigned by dhcp client
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Interface            IP-Address      Admin-Status          Link-Status
+</span></span><span class="line"><span class="cl">cd1                  10.44.1.33      up                    down
+</span></span><span class="line"><span class="cl">cd3                  10.44.3.33      up                    down
+</span></span><span class="line"><span class="cl">ce0                  10.44.0.33      up                    up
+</span></span><span class="line"><span class="cl">ce2                  10.44.2.33      up                    down
+</span></span><span class="line"><span class="cl">eth0                *10.101.108.225  up                    up
+</span></span><span class="line"><span class="cl">lo                   127.0.0.1       up                    up
+</span></span><span class="line"><span class="cl">lo.management        127.0.0.1       up                    up
+</span></span><span class="line"><span class="cl">vlan1.1              unassigned      up                    down
+</span></span><span class="line"><span class="cl">vlan1.10             10.44.10.33     up                    down
+</span></span><span class="line"><span class="cl">vlan1.20             10.44.20.33     up                    down
+</span></span><span class="line"><span class="cl">vlan1.30             10.44.30.33     up                    down
+</span></span><span class="line"><span class="cl">xe4                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe6                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe7                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe8                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe9                  unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe10                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe11                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">xe12                 unassigned      up                    down
+</span></span><span class="line"><span class="cl">RU33-CSR440&gt;ping 10.44.0.32
+</span></span><span class="line"><span class="cl">Press CTRL+C to <span class="nb">exit</span>
+</span></span><span class="line"><span class="cl">PING 10.44.0.32 <span class="o">(</span>10.44.0.32<span class="o">)</span> 100<span class="o">(</span>128<span class="o">)</span> bytes of data.
+</span></span><span class="line"><span class="cl"><span class="m">108</span> bytes from 10.44.0.32: <span class="nv">icmp_seq</span><span class="o">=</span><span class="m">1</span> <span class="nv">ttl</span><span class="o">=</span><span class="m">64</span> <span class="nv">time</span><span class="o">=</span>0.874 ms
+</span></span><span class="line"><span class="cl"><span class="m">108</span> bytes from 10.44.0.32: <span class="nv">icmp_seq</span><span class="o">=</span><span class="m">2</span> <span class="nv">ttl</span><span class="o">=</span><span class="m">64</span> <span class="nv">time</span><span class="o">=</span>0.838 ms
+</span></span><span class="line"><span class="cl"><span class="m">108</span> bytes from 10.44.0.32: <span class="nv">icmp_seq</span><span class="o">=</span><span class="m">3</span> <span class="nv">ttl</span><span class="o">=</span><span class="m">64</span> <span class="nv">time</span><span class="o">=</span>0.902 ms
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">--- 10.44.0.32 ping statistics ---
+</span></span><span class="line"><span class="cl"><span class="m">3</span> packets transmitted, <span class="m">3</span> received, 0% packet loss, <span class="nb">time</span> 2002ms
+</span></span><span class="line"><span class="cl">rtt min/avg/max/mdev <span class="o">=</span> 0.838/0.871/0.902/0.026 ms
+</span></span><span class="line"><span class="cl">RU33-CSR440&gt;</span></span></code></pre></div></div>
+<p>After seeing this ping screenshot, you&rsquo;ll realize the AMX3200 can basically be seen as a really long fiber cable. It doesn&rsquo;t do any packet switching or anything like that; it&rsquo;s just in one hand and out the other. (Of course it has some other features, but I won&rsquo;t go into them here.)</p>
+<p>One limitation of the AMX3200: if you look at a single SLED (card), it has two CFP2s and eight QSFP28s. The QSFP28s are split into the left four and the right four. The left four map to CFP2-1 and the right four map to CFP2-2, which exactly fills the CFP2&rsquo;s 400G (100G × 4 QSFP28).</p>
+<p>The company also has a product called the OWS (Optical Wavelength Switch). I&rsquo;ll write a post introducing it when I get the chance, since it needs to be paired with ZR transceivers~</p>
+<h3 id="zr-transceiver"><a href="#zr-transceiver" class="header-mark" aria-labelledby="loveit-heading-b209d20bfe7b71a7f2e452b8660fd22b1ebce9dbb1be78f56b096407fce04347"></a><span id="loveit-heading-b209d20bfe7b71a7f2e452b8660fd22b1ebce9dbb1be78f56b096407fce04347">ZR transceiver</span></h3>
+<p>Finally, let&rsquo;s look at ZR, which network engineers run into more often~</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" data-sub-html="<h2>Two ports connected back to back, Eth48&lt;-&gt;Eth52</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" alt="/images/transceiver/xcver-intro-04/xcver-toolkit-800G-OSFP-ZR-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Two ports connected back to back, Eth48&lt;-&gt;Eth52</figcaption>
+            </figure>
+    </div>
+</div>
+<p>A word of warning: no matter what speed of ZR you get, don&rsquo;t connect it back to back and turn on the light right away. This prevents the TX power from exceeding the maximum the RX can accept. If it does, it&rsquo;ll burn out the RX side outright (please don&rsquo;t rely too much on hardware protection, OK?).</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" title="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" data-sub-html="<h2>ZR EEPROM threshold</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" alt="/images/transceiver/xcver-intro-04/xcver-800GZR-EEPROM-threshold-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ZR EEPROM threshold</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Once you&rsquo;ve confirmed it won&rsquo;t exceed the limit and you don&rsquo;t need attenuators, you can connect it.</p>
+<p>And really, for ZR the main things you tune are just its frequency (wavelength) and TX power.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" title="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" data-sub-html="<h2>Commands to set frequency and grid in SONiC</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" alt="/images/transceiver/xcver-intro-04/xcver-ZR-configure-fre-grid-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Commands to set frequency and grid in SONiC</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Here, setting the frequency grid already handles the conversion for you. Some NOSes ask you to enter an offset value, and that offset actually requires the conversion formula from the CMIS document.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" title="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" data-sub-html="<h2>Frequency formula from the CMIS 5.4 document</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" alt="/images/transceiver/xcver-intro-04/xcver-cmis5.4-grid-function.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Frequency formula from the CMIS 5.4 document</figcaption>
+            </figure>
+    </div>
+</div>
+<p>I&rsquo;ll use an 800G OSFP ZR/ZR+ as the example, since 800G can use the 150 GHz grid. Let&rsquo;s take the 191.4 THz from my screenshot above and find n.
+<code>191.4 = 193.1 + (n+3) x 0.025</code>. Solving gives n = -71, and you&rsquo;ll notice n isn&rsquo;t a multiple of 6. That means with an 800G 150 GHz grid, you can&rsquo;t set the frequency to 191.4 THz.
+The reason 100G can set it is that the 100 GHz grid formula is <code>193.1 + n x 0.1</code>, so n in the screenshot above is actually -17.</p>
+<p>Doing it by hand is a bit of a pain, though~</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" title="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-thumbnail="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" data-sub-html="<h2>800G IHS OSFP ZR temperature</h2>"><img src="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" alt="/images/transceiver/xcver-intro-04/xcver-toolkit-ZR-screenshot-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">800G IHS OSFP ZR temperature</figcaption>
+            </figure>
+    </div>
+</div>
+<p>While I&rsquo;m at it, let me show off the transceiver toolkit software the company just built. IXIA is really expensive, and we only need to test link up/down and some NOS operations and behavior, so we made this.</p>
+<p>I had just finished a 24-hour traffic test, so I pulled the temperature history afterward (before 15:00 it was still running traffic). You can see that even an IHS OSFP ZR with heatsink fins still runs super hot. You could literally fry an egg on it.</p>
+<p>OK, I think the transceiver part can wrap up here. It covers pretty much all the knowledge a network engineer should have. Next I&rsquo;ll write about AI datacenters, since I&rsquo;m actually doing AI DC architecture planning XD</p>
+<hr>
+<h2 id="references"><a href="#references" class="header-mark" aria-labelledby="loveit-heading-70c5438b139370b7b0f3aa358b684519c0b95f8f5a9bbeeef9210de3ca89e16d"></a><span id="loveit-heading-70c5438b139370b7b0f3aa358b684519c0b95f8f5a9bbeeef9210de3ca89e16d">References</span></h2>
+<p>Huge thanks to the following bloggers, whose work I used as references~</p>
+<ul>
+<li><a href="https://info.support.huawei.com/info-finder/encyclopedia/zh/QAM.html" target="_blank" rel="noopener noreferrer ">What is QAM? (Huawei, in Chinese)</a></li>
+<li><a href="https://www.ultrontek.com/news_detail/evolution-of-rf-modulation-techniques" target="_blank" rel="noopener noreferrer ">From AM to 6G: the evolution, applications, and future of wireless modulation, with QAM/OFDM explained (in Chinese)</a></li>
+<li><a href="https://www.youtube.com/watch?v=1asY7-NZ93g" target="_blank" rel="noopener noreferrer ">Quadrature Amplitude Modlation (QAM): Explained</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m-configuring-400g-digital-coherent-optics.html" target="_blank" rel="noopener noreferrer ">Chapter: Configuring 400G Digital Coherent Optics</a></li>
+<li><a href="https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E4%BA%A4%E5%B9%85%E5%BA%A6%E8%B0%83%E5%88%B6" target="_blank" rel="noopener noreferrer ">Quadrature amplitude modulation, Wikipedia (in Chinese)</a></li>
+<li><a href="https://exdbm.com/article-detail/BOAd14wW" target="_blank" rel="noopener noreferrer ">Tunable Laser/Sweeping Laser technologies (in Chinese)</a></li>
+<li><a href="https://cdn.quantifiphotonics.com/20240501154320/QP_AppNote_Selecting_OMA_v1.3.pdf" target="_blank" rel="noopener noreferrer ">Quantifi Photonics oscilloscope white paper</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
+<li><a href="https://ieeexplore.ieee.org/document/10057128" target="_blank" rel="noopener noreferrer ">Ground-Return Parameters of Submarine Cables Buried in the Seabed</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Submarine_communications_cable" target="_blank" rel="noopener noreferrer ">Submarine communications cable</a></li>
+<li><a href="https://www.spellmanhv.com/en/high-voltage-power-supplies/Industries/Applications/Power-Feed-Equipment" target="_blank" rel="noopener noreferrer ">Power Feed Equipment (PFE) - Spellman</a></li>
+<li><a href="https://www.ciena.com/products/6500" target="_blank" rel="noopener noreferrer ">6500 Series - Ciena</a></li>
+</ul>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2026-07-03</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><button type="button" class="link-like" title="Share on X" aria-label="Share on X" data-sharer="x" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" data-title="Introduction to CFP2 and ZR Transceivers" data-hashtags="Transceiver,SONiC,Edgecore"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="Share on Threads" aria-label="Share on Threads" data-sharer="threads" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" data-title="Introduction to CFP2 and ZR Transceivers"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="Share on Diaspora" aria-label="Share on Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" data-title="Introduction to CFP2 and ZR Transceivers" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fen%2fposts%2ftransceiver%2ftransceiver-intro-04%2f&amp;text=Introduction%20to%20CFP2%20and%20ZR%20Transceivers" target="_blank" title="Share on Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/en/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/en/tags/sonic/">SONiC</a>,&nbsp;<a href="/en/tags/edgecore/">Edgecore</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">Back</button></span>&nbsp;|&nbsp;<span><a href="/en/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/en/posts/transceiver/transceiver-intro-03/" class="prev" rel="prev" title="How Transceivers Interact with SONiC"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>How Transceivers Interact with SONiC</a>
+            <a href="/en/posts/transceiver/transceiver-intro-05/" class="next" rel="next" title="Edgecore Switch Transceiver Interoperability">Edgecore Switch Transceiver Interoperability<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
+</div>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/en/" target="_blank">seisokeii</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
+            </a>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/en/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+</html>

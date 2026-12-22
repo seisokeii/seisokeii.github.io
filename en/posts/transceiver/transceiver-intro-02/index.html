@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Introduction to Fiber Optic Transceiver Module EEPROM - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/">
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="Introduction to Fiber Optic Transceiver Module EEPROM">
+    <meta property="og:description" content="The image above was made by Gemini’s Nano Banana. It looks a bit like a transceiver RD engineer’s desk (? Honestly, there are still quite a few flaws~ I wonder when AI image generation will get to the point of having no flaws at all
+Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.
+I’ve covered how to pick transceivers before, but those are products that have already been through a lot of validation and are confirmed to work before they’re sold. Recently, for work, I’ve had to help test cable assemblies (DPO, LPO, LRO, AEC, DAC, …), but I’d never touched hardware before and had zero background… You plug in a cable expecting the link to come up, and it doesn’t… Moments like that are so depressing, because you have no idea where to even start debugging.">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-01-06T23:39:27+08:00">
+        <meta property="article:modified_time" content="2026-01-06T23:39:27+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="Edgecore">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png">
+    <meta name="twitter:title" content="Introduction to Fiber Optic Transceiver Module EEPROM">
+    <meta name="twitter:description" content="The image above was made by Gemini’s Nano Banana. It looks a bit like a transceiver RD engineer’s desk (? Honestly, there are still quite a few flaws~ I wonder when AI image generation will get to the point of having no flaws at all
+Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.
+I’ve covered how to pick transceivers before, but those are products that have already been through a lot of validation and are confirmed to work before they’re sold. Recently, for work, I’ve had to help test cable assemblies (DPO, LPO, LRO, AEC, DAC, …), but I’d never touched hardware before and had zero background… You plug in a cable expecting the link to come up, and it doesn’t… Moments like that are so depressing, because you have no idea where to even start debugging.">
+<meta name="application-name" content="seisokeii の blog">
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/" /><link rel="next" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-01-06T23:39:27+08:00","datePublished":"2026-01-06T23:39:27+08:00","genre":"posts","headline":"Introduction to Fiber Optic Transceiver Module EEPROM","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png"],"inLanguage":"en","keywords":"Transceiver, Edgecore","mainEntityOfPage":{"@id":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/","wordCount":3518}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
+
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
+        </script>
+
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/en/posts/"> Posts </a><a class="menu-item" href="/en/tags/"> Tags </a><a class="menu-item" href="/en/categories/"> Categories </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="Search" aria-label="Search" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-02/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-02/">繁體中文</option></select>
+                </span></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="Menu" aria-label="Menu" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">Search titles or contents...</span>
+                    </button>
+                </div><a class="menu-item" href="/en/posts/" title="">Posts</a><a class="menu-item" href="/en/tags/" title="">Tags</a><a class="menu-item" href="/en/categories/" title="">Categories</a><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-02/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-02/">繁體中文</option></select>
+                </span></div>
+    </div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="Search">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search titles or contents..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="Clear" aria-label="Clear" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">Cancel</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> Press / to open search
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
+    </div>
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Introduction to Fiber Optic Transceiver Module EEPROM">Introduction to Fiber Optic Transceiver Module EEPROM</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">included in <a href="/en/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-01-06">2026-01-06</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;3518 words&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;17 minutes&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" alt="/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" title="/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#standards">Standards</a></li>
+    <li><a href="#sff-8472-sfpsfp">SFF-8472 (SFP/SFP+)</a>
+      <ul>
+        <li><a href="#a0h-memory-map">A0h Memory Map</a></li>
+        <li><a href="#a2h-memory-map">A2h Memory Map</a></li>
+        <li><a href="#a-real-example">A Real Example</a></li>
+      </ul>
+    </li>
+    <li><a href="#sff-8636-qsfpqsfp28">SFF-8636 (QSFP+/QSFP28)</a></li>
+    <li><a href="#cmis-qsfp56-ddosfp">CMIS (QSFP56-DD/OSFP)</a>
+      <ul>
+        <li><a href="#why-cmis">Why CMIS?</a></li>
+        <li><a href="#module-state-machine">Module State Machine</a></li>
+        <li><a href="#application-advertising">Application Advertising</a></li>
+        <li><a href="#cdb-protocol-command-data-block">CDB Protocol (Command Data Block)</a></li>
+        <li><a href="#new-in-the-memory-map-banks">New in the Memory Map: Banks</a></li>
+        <li><a href="#vdm-versatile-diagnostics-monitor">VDM (Versatile Diagnostics Monitor)</a></li>
+      </ul>
+    </li>
+    <li><a href="#useful-command">Useful command</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>The image above was made by Gemini&rsquo;s Nano Banana. It looks a bit like a transceiver RD engineer&rsquo;s desk (?
+Honestly, there are still quite a few flaws~ I wonder when AI image generation will get to the point of having no flaws at all</p>
+<hr>
+<blockquote>
+<p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
+</blockquote>
+<p>I&rsquo;ve covered how to pick transceivers before, but those are products that have already been through a lot of validation and are confirmed to work before they&rsquo;re sold.
+Recently, for work, I&rsquo;ve had to help test cable assemblies (DPO, LPO, LRO, AEC, DAC, &hellip;), but I&rsquo;d never touched hardware before and had zero background&hellip;
+You plug in a cable expecting the link to come up, and it doesn&rsquo;t&hellip; Moments like that are so depressing, because you have no idea where to even start debugging.</p>
+<p>Facing this kind of problem, I figured I&rsquo;d organize what I know in this area. Sadly, I couldn&rsquo;t find many articles about this online (people these days probably just ask AI XD</p>
+<h2 id="standards"><a href="#standards" class="header-mark" aria-labelledby="loveit-heading-6d75a5e107702ca25ba2bdaaa491edc8e28c7204c3db823cf936b0004802f48a"></a><span id="loveit-heading-6d75a5e107702ca25ba2bdaaa491edc8e28c7204c3db823cf936b0004802f48a">Standards</span></h2>
+<p>Before learning how to debug, you need to understand the standards:</p>
+<ul>
+<li>MSA
+<ul>
+<li>Defines size, thermals, and pin definitions, i.e. the hardware side. For example: QSFP-DD MSA, OSFP MSA</li>
+</ul>
+</li>
+<li>SFF-8024 (SFF Module Management Reference Code Tables)
+<ul>
+<li>This one is special: it&rsquo;s <strong>not a memory format (memory map)</strong>. It&rsquo;s a <strong>shared &ldquo;code dictionary&rdquo;</strong> maintained by SNIA and used by the specs below.</li>
+<li>SFF-8472 / SFF-8636 / CMIS often store just a &ldquo;code&rdquo; in many fields. What that code means (e.g. Identifier <code>0x18</code> = QSFP-DD and <code>0x19</code> = OSFP in Byte 0, or Host/Media Interface codes, connector types…) has to be looked up in SFF-8024&rsquo;s tables. That&rsquo;s why you keep seeing &ldquo;see SFF-8024 Table X&rdquo; in those documents.</li>
+<li>It keeps <strong>getting revised</strong> (new codes are added for new modules/interfaces). If the lookup table bundled with the NOS is older than the standard the module uses, new codes it can&rsquo;t find show up as <code>Unknown</code> (more on SONiC&rsquo;s <code>sff8024.py</code> later).</li>
+</ul>
+</li>
+<li>SFF-8472 (SFP/SFP+)
+<ul>
+<li>Splits the information across two I2C addresses: 0xA0 (basic info) and 0xA2 (diagnostics, DDM)</li>
+</ul>
+</li>
+<li>SFF-8636 (QSFP+/QSFP28)
+<ul>
+<li>Only Lower Page 00 (bytes 0-127) is fixed</li>
+<li>The Upper Page (bytes 128-255) is switched by writing the Page Select Byte (Byte 127)</li>
+</ul>
+</li>
+<li>CMIS (Common Management Interface Specification) (QSFP56-DD/OSFP)
+<ul>
+<li>SFF-8636 used to be tied to the QSFP form factor, but then OSFP came out, and nobody wanted to rewrite the spec for every shape, so CMIS was created</li>
+</ul>
+</li>
+<li>C-CMIS (Coherent CMIS)
+<ul>
+<li>In plain words, a bunch of threshold definitions and some status records, like definitions for OSNR, FEC, laser power, &hellip;and so on</li>
+</ul>
+</li>
+</ul>
+<p>Here I&rsquo;ll mainly focus on CMIS, since the module testing I&rsquo;m doing right now is all 400G/800G/1.6T.</p>
+<p>But as is tradition, let&rsquo;s start with SFF-8472. Understanding the history always helps explain why today&rsquo;s specs look the way they do~</p>
+<h2 id="sff-8472-sfpsfp"><a href="#sff-8472-sfpsfp" class="header-mark" aria-labelledby="loveit-heading-b668108767506cf80d38e1fc0b6f122ad9b0293f2625e9cd9ef8064ed025075e"></a><span id="loveit-heading-b668108767506cf80d38e1fc0b6f122ad9b0293f2625e9cd9ef8064ed025075e">SFF-8472 (SFP/SFP+)</span></h2>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sff-8472-rev12.5-spec-memory-map.png" title="/images/transceiver/xcver-intro-02/xcver-sff-8472-rev12.5-spec-memory-map.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sff-8472-rev12.5-spec-memory-map.png" data-sub-html="<h2>SFF-8472 Memory Map</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sff-8472-rev12.5-spec-memory-map.png" alt="/images/transceiver/xcver-intro-02/xcver-sff-8472-rev12.5-spec-memory-map.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFF-8472 Memory Map</figcaption>
+            </figure>
+    </div>
+</div>
+<p>(Hardware people all seem to have the ability to flip things upside down automatically&hellip; Patema? It counts up from 0, but the diagram goes top to bottom)</p>
+<p>In the diagram above, A0h defines the transceiver&rsquo;s basic information, and A2h holds the DDM (Digital Diagnostic Monitoring) features.</p>
+<p>A2h has many 128-255 blocks, meaning many pages (paging is an optional feature here). You can see the dashed Page 00h/01h parts, and
+page switching is defined at byte 127. Each page also has its own purpose.</p>
+<blockquote>
+<p>According to Table 8-3 in Section 8.3 of the spec, A0h Byte 64 Bit 4 must be 1 for the module to support paging. (A2h Byte 127 is then used to select the page.)
+(Note: Bit 3 of the same Byte 64 is the Retimer/CDR indicator, not paging)</p>
+</blockquote>
+<h3 id="a0h-memory-map"><a href="#a0h-memory-map" class="header-mark" aria-labelledby="loveit-heading-03e2796377e61ea7ff25b1ff052762e55b0f67e2fa8df4ac043cdbba3a3fd81c"></a><span id="loveit-heading-03e2796377e61ea7ff25b1ff052762e55b0f67e2fa8df4ac043cdbba3a3fd81c">A0h Memory Map</span></h3>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 60%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sff8472-A0h-table.png" title="/images/transceiver/xcver-intro-02/xcver-sff8472-A0h-table.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sff8472-A0h-table.png" data-sub-html="<h2>SFF-8472 A0h Table</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sff8472-A0h-table.png" alt="/images/transceiver/xcver-intro-02/xcver-sff8472-A0h-table.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFF-8472 A0h Table</figcaption>
+            </figure>
+    </div>
+</div>
+<p>You can see the table defines each byte. You&rsquo;ll notice some descriptions end with &ldquo;(see XXX)&rdquo; in parentheses. It&rsquo;s like a relational database: you have to refer to another table,
+or to another spec document. One special case is ASCII (Vendor Name).
+Say the Vendor Name is &ldquo;Edgecore&rdquo;. It&rsquo;s stored in the EEPROM like this (note the field is only 16 bytes, so it fits only 16 characters)</p>
+<div class="table-wrapper" tabindex="0">
+  <table>
+    <thead>
+      <tr><th class="table-head-keep">Char</th><th class="table-head-keep">E</th><th class="table-head-keep">d</th><th class="table-head-keep">g</th><th class="table-head-keep">e</th><th class="table-head-keep">c</th><th class="table-head-keep">o</th><th class="table-head-keep">r</th><th class="table-head-keep">e</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hex</td>
+        <td>0x45</td>
+        <td>0x64</td>
+        <td>0x67</td>
+        <td>0x65</td>
+        <td>0x63</td>
+        <td>0x6f</td>
+        <td>0x72</td>
+        <td>0x65</td>
+      </tr>
+    </tbody>
+  </table>
+</div><p>The raw data looks like this. ASCII uses 0x20 for spaces here</p>
+<div class="code-block open" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">Address   <span class="m">00</span> <span class="m">01</span> <span class="m">02</span> <span class="m">03</span> <span class="m">04</span> <span class="m">05</span> <span class="m">06</span> <span class="m">07</span>  <span class="m">08</span> <span class="m">09</span> 0A 0B 0C 0D 0E 0F  <span class="p">|</span> ASCII View
+</span></span><span class="line"><span class="cl">-------------------------------------------------------------------------
+</span></span><span class="line"><span class="cl"><span class="m">00000010</span>  xx xx xx xx <span class="m">45</span> <span class="m">64</span> <span class="m">67</span> <span class="m">65</span>  <span class="m">63</span> 6F <span class="m">72</span> <span class="m">65</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span>  <span class="p">|</span> ....Edgecore    <span class="p">|</span>
+</span></span><span class="line"><span class="cl"><span class="m">00000020</span>  <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> xx xx xx xx  xx xx xx xx xx xx xx xx  <span class="p">|</span>     ............<span class="p">|</span></span></span></code></pre></div></div>
+<blockquote>
+<p>Section 7.1 in Chapter 7 of the document says this
+<code>The vendor name is a 16-byte field that contains ASCII characters, left-aligned and padded on the right with ASCII spaces (20h).</code></p>
+</blockquote>
+<p>The other fields work roughly the same way, except the value has to be looked up in the corresponding table.</p>
+<h3 id="a2h-memory-map"><a href="#a2h-memory-map" class="header-mark" aria-labelledby="loveit-heading-286f520b67aa8be3f25291d45f1c60a0136a63632eab006e1e306e7c407a61ab"></a><span id="loveit-heading-286f520b67aa8be3f25291d45f1c60a0136a63632eab006e1e306e7c407a61ab">A2h Memory Map</span></h3>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-table.png" title="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-table.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-table.png" data-sub-html="<h2>SFF-8472 A2h Table</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-table.png" alt="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-table.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFF-8472 A2h Table</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Once you understand A0h, A2h is pretty much the same~</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-page00-temperature.png" title="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-page00-temperature.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-page00-temperature.png" data-sub-html="<h2>SFF-8472 A2h Page0 Temperature</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-page00-temperature.png" alt="/images/transceiver/xcver-intro-02/xcver-sff8472-A2h-page00-temperature.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFF-8472 A2h Page0 Temperature</figcaption>
+            </figure>
+    </div>
+</div>
+<p>A transceiver has an MCU or DSP, and this chip (with its firmware) is responsible for monitoring. For example, it reads the temperature and writes it to A2h Page 00
+Bytes 96-97.</p>
+<p>Big end first (big endian): 96 is the MSB (Most Significant Byte) and 97 is the LSB (Least Significant Byte).
+For the temperature field, it&rsquo;s easier to think of it as the integer part and the fractional part~ (Other fields aren&rsquo;t necessarily like this; usually two bytes form a 16-bit unsigned
+integer)</p>
+<blockquote>
+<p>SFF-8472 Ch 3.3 says: &ldquo;Big Endian, that is the lowest byte address contains the most significant byte of the
+multi-byte value.&rdquo;</p>
+</blockquote>
+<h3 id="a-real-example"><a href="#a-real-example" class="header-mark" aria-labelledby="loveit-heading-ebdfc2a66fabd0eaf4862fc321cda402df5e96a3a10bba4a785441d0afc15d92"></a><span id="loveit-heading-ebdfc2a66fabd0eaf4862fc321cda402df5e96a3a10bba4a785441d0afc15d92">A Real Example</span></h3>
+<p>Let&rsquo;s grab a switch and read an EEPROM~
+First we need to find which I2C bus it is. Here I only have one ET5402-AOC-10M plugged into port 1.</p>
+<ol>
+<li>With <code>show int trans eeprom Ethernet0</code>, you can see SONiC has parsed the Vendor Name as <code>EDGE-CORE</code> for me</li>
+<li>Brute-force search with <code>grep -l -a &quot;EDGE-CORE&quot; /sys/bus/i2c/devices/*/eeprom</code>, which finds <code>/sys/bus/i2c/devices/23-0050/eeprom</code></li>
+<li>From this we know port 1&rsquo;s I2C bus is <code>23</code>, so we can use <code>sudo i2cdump -y -f 23 0x50</code> to show the raw format.</li>
+</ol>
+<p>Let&rsquo;s look at the actual commands:</p>
+<div class="code-block" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="false" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">admin@Spine-3:~$ show int trans eeprom Ethernet0
+</span></span><span class="line"><span class="cl">Ethernet0: SFP EEPROM detected
+</span></span><span class="line"><span class="cl">        Connector: LC
+</span></span><span class="line"><span class="cl">        Encoding: 64B/66B
+</span></span><span class="line"><span class="cl">        Extended Identifier: GBIC/SFP defined by twowire interface ID
+</span></span><span class="line"><span class="cl">        Identifier: SFP+
+</span></span><span class="line"><span class="cl">        LengthCable<span class="o">(</span>UnitsOfm<span class="o">)</span>: 10.0
+</span></span><span class="line"><span class="cl">        Nominal Bit Rate<span class="o">(</span>100Mbs<span class="o">)</span>: <span class="m">103</span>
+</span></span><span class="line"><span class="cl">        Specification compliance:
+</span></span><span class="line"><span class="cl">                OptionValues: Power Level 1, RX_LOS, TX_FAULT, TX_DISABLE
+</span></span><span class="line"><span class="cl">                SFP+CableTechnology: Active Cable
+</span></span><span class="line"><span class="cl">        Vendor Date Code<span class="o">(</span>YYYY-MM-DD Lot<span class="o">)</span>: 2016-08-26
+</span></span><span class="line"><span class="cl">        Vendor Name: EDGE-CORE <span class="c1"># &lt;--- here</span>
+</span></span><span class="line"><span class="cl">        Vendor OUI: <span class="m">7</span>
+</span></span><span class="line"><span class="cl">        Vendor PN: ET5402-AOC-10M
+</span></span><span class="line"><span class="cl">        Vendor Rev: A
+</span></span><span class="line"><span class="cl">        Vendor SN: J1
+</span></span><span class="line"><span class="cl">        Wavelength: 0nm
+</span></span><span class="line"><span class="cl">admin@Spine-3:~$ grep -l -a <span class="s2">&#34;EDGE-CORE&#34;</span> /sys/bus/i2c/devices/*/eeprom
+</span></span><span class="line"><span class="cl">grep: /sys/bus/i2c/devices/0-0056/eeprom: Permission denied
+</span></span><span class="line"><span class="cl">/sys/bus/i2c/devices/23-0050/eeprom
+</span></span><span class="line"><span class="cl">^C^C
+</span></span><span class="line"><span class="cl">admin@Spine-3:~$ sudo i2cdump -y -f <span class="m">23</span> 0x50
+</span></span><span class="line"><span class="cl">No size specified <span class="o">(</span>using byte-data access<span class="o">)</span>
+</span></span><span class="line"><span class="cl">     <span class="m">0</span>  <span class="m">1</span>  <span class="m">2</span>  <span class="m">3</span>  <span class="m">4</span>  <span class="m">5</span>  <span class="m">6</span>  <span class="m">7</span>  <span class="m">8</span>  <span class="m">9</span>  a  b  c  d  e  f    0123456789abcdef
+</span></span><span class="line"><span class="cl">00: <span class="m">03</span> <span class="m">04</span> <span class="m">07</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">08</span> <span class="m">00</span> <span class="m">00</span> <span class="m">06</span> <span class="m">67</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ???.....?..?g...
+</span></span><span class="line"><span class="cl">10: <span class="m">00</span> <span class="m">00</span> <span class="m">07</span> <span class="m">00</span> <span class="m">45</span> <span class="m">44</span> <span class="m">47</span> <span class="m">45</span> 2d <span class="m">43</span> 4f <span class="m">52</span> <span class="m">45</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span>    ..?.EDGE-CORE
+</span></span><span class="line"><span class="cl">20: <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">00</span> <span class="m">70</span> <span class="m">72</span> cf <span class="m">45</span> <span class="m">54</span> <span class="m">35</span> <span class="m">34</span> <span class="m">30</span> <span class="m">32</span> 2d <span class="m">41</span>        .pr?ET5402-A
+</span></span><span class="line"><span class="cl">30: 4f <span class="m">43</span> 2d <span class="m">37</span> 4d <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">41</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> 9c    OC-7M   A   ...?
+</span></span><span class="line"><span class="cl">40: <span class="m">00</span> 1a <span class="m">00</span> <span class="m">00</span> 4a <span class="m">31</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    .?..J1..........
+</span></span><span class="line"><span class="cl">50: <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">20</span> <span class="m">31</span> <span class="m">36</span> <span class="m">30</span> <span class="m">38</span> <span class="m">32</span> <span class="m">36</span> <span class="m">20</span> <span class="m">20</span> <span class="m">60</span> <span class="m">00</span> <span class="m">03</span> e4        <span class="m">160826</span>  <span class="sb">`</span>.??
+</span></span><span class="line"><span class="cl">60: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">70: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">80: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">90: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">a0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">b0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">c0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">d0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">e0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................
+</span></span><span class="line"><span class="cl">f0: <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span> <span class="m">00</span>    ................</span></span></code></pre></div></div>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sfp-eeprom-example-01.png" title="/images/transceiver/xcver-intro-02/xcver-sfp-eeprom-example-01.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sfp-eeprom-example-01.png" data-sub-html="<h2>SFP&#43; EEPROM example</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sfp-eeprom-example-01.png" alt="/images/transceiver/xcver-intro-02/xcver-sfp-eeprom-example-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFP+ EEPROM example</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Reading the raw format isn&rsquo;t hard. The leftmost column is hexadecimal. Taking the yellow box as an example, it starts at 60 (0x60), and reading to the right the hex goes 60 (0x60), 61 (0x61), 62 (
+0x62), &hellip;, 6f (0x6f). Convert to decimal and you know which byte it is.</p>
+<p>Look at Bytes 96-97 (96 = 6*16^1 + 0*16^0), i.e. start at 60 in the left column, and the values shown are 20,47 (0x20,0x47).
+Then convert: <code>2*16^3 + 0 + 4*16^1 + 7*16^0 = 8263</code>. SFF-8472 specifies the temperature unit as 1/256°C, so <code>8263/256=32.277°C</code>.
+You&rsquo;ll notice this is different from what SONiC shows. That&rsquo;s mainly because SONiC doesn&rsquo;t read the EEPROM all the time; it reads it periodically and stores it in SONiC&rsquo;s own DB,
+so there&rsquo;s a delay.</p>
+<p>Let&rsquo;s look at a voltage (Vcc) example too. Bytes 98-99 come right after the temperature: 82,53 (0x82,0x53), which converts to <code>33363</code>.
+SFF-8472 specifies voltage in units of 100 µV (0.1 mV), so <code>33363*0.1 mV ~= 3.336V</code>. Pretty close to what SONiC&rsquo;s EEPROM output shows, right~</p>
+<p>As the examples show, you have to look up the units in the spec to convert to the actual values, so reading it by hand is pretty tedious.</p>
+<h2 id="sff-8636-qsfpqsfp28"><a href="#sff-8636-qsfpqsfp28" class="header-mark" aria-labelledby="loveit-heading-c9f615c750c7a5d47c55028578a84eda114df2a2d1b5c61bb8d0d2c5117b6f72"></a><span id="loveit-heading-c9f615c750c7a5d47c55028578a84eda114df2a2d1b5c61bb8d0d2c5117b6f72">SFF-8636 (QSFP+/QSFP28)</span></h2>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 60%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-sff8636-memory-map-table.png" title="/images/transceiver/xcver-intro-02/xcver-sff8636-memory-map-table.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-sff8636-memory-map-table.png" data-sub-html="<h2>SFF-8636 memory map table</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-sff8636-memory-map-table.png" alt="/images/transceiver/xcver-intro-02/xcver-sff8636-memory-map-table.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">SFF-8636 memory map table</figcaption>
+            </figure>
+    </div>
+</div>
+<p>As speeds climbed to 40G/100G, modules needed to record more information, but I2C addresses are limited. You can&rsquo;t just keep opening A0, A2, A4&hellip;
+So the QSFP family&rsquo;s spec (SFF-8636) introduced a very important concept: <strong>Paging</strong></p>
+<p>The document only has tables and no 3D diagram, but it&rsquo;s actually similar to SFF-8472&rsquo;s memory map, just with paging added.</p>
+<p>I won&rsquo;t write a long essay here, since the last post said I&rsquo;d keep it simple up to 100G. The main new concept is that the spec
+splits the EEPROM into two halves:</p>
+<ol>
+<li><strong>Lower Page (bytes 0-127)</strong>: this is fixed. No matter which page you switch to, the information here is always the same (e.g. interrupt status, monitoring summary)</li>
+<li><strong>Upper Page (bytes 128-255)</strong>: this is dynamic</li>
+</ol>
+<p>This is where <strong>Byte 127</strong> becomes the &ldquo;elevator button&rdquo; (Page Select Byte).</p>
+<p>Common functions include:</p>
+<ul>
+<li>Write <code>00</code> -&gt; the Upper Page shows the contents of Page 00h (ID, Vendor Info)</li>
+<li>Write <code>03</code> -&gt; the Upper Page shows the contents of Page 03h (Thresholds)</li>
+</ul>
+<p>This &ldquo;fixed lower half + switchable upper half&rdquo; concept is the foundation of CMIS&rsquo;s more complex architecture later on. Once you get this, CMIS won&rsquo;t make your head spin.</p>
+<blockquote>
+<p>BTW, the Vendor Name and some basic fixed info moved to Page 00h. In SFF-8472 you just read them from A0.</p>
+</blockquote>
+<h2 id="cmis-qsfp56-ddosfp"><a href="#cmis-qsfp56-ddosfp" class="header-mark" aria-labelledby="loveit-heading-c6b794cb5e779b1c2ea656066c6e81425174cf1501898ec51af7a4168d49adaa"></a><span id="loveit-heading-c6b794cb5e779b1c2ea656066c6e81425174cf1501898ec51af7a4168d49adaa">CMIS (QSFP56-DD/OSFP)</span></h2>
+<p>Let me ramble a bit here. While researching, I felt like the specs came from so many sources (SNIA, QSFP-DD MSA, OIF), and every time I clicked download I wondered if I&rsquo;d landed on the wrong site and was about to get a virus&hellip;</p>
+<ol>
+<li>Why is CMIS 5.0 on QSFP-DD.com, but 5.2 on OIF?</li>
+</ol>
+<ul>
+<li>Because &ldquo;custody&rdquo; of CMIS was transferred.</li>
+<li>CMIS 2.x ~ 5.0 was raised by the QSFP-DD MSA: back when 400G was being developed, the old SFF-8636 wasn&rsquo;t enough, so the QSFP-DD MSA (Multi-Source Agreement)
+stepped up and created CMIS itself. At the time, the spec existed to serve the QSFP-DD hardware interface. That&rsquo;s why CMIS 2.0~5.0 are downloaded from qsfp-dd.com</li>
+<li>From CMIS 5.1 on, OIF took over: later, everyone realized CMIS was so well written that even the OSFP MSA and COBO wanted to use it. Since everyone was using it, it would be weird to keep the &ldquo;QSFP-DD
+MSA&rdquo; in charge of the standard (it&rsquo;d feel like OSFP was living under someone else&rsquo;s roof). So the industry decided to donate CMIS to a more neutral, bigger organization, the OIF (
+Optical Internetworking Forum), to maintain it.</li>
+</ul>
+<ol start="2">
+<li>How SNIA, QSFP-DD MSA, and OIF relate</li>
+</ol>
+<ul>
+<li>These three organizations have a &ldquo;layered responsibility&rdquo; relationship for optical modules, and each one is essential. Think of a module as &ldquo;a building&rdquo;:
+<ul>
+<li>SNIA (SFF TWG) - &ldquo;the librarian&rdquo; (base definitions). SNIA inherited the old SFF Committee. They don&rsquo;t handle the latest 400G/800G logic, but they&rsquo;re in charge of &ldquo;the dictionary&rdquo;
+<ul>
+<li>Role: maintains the code tables shared by all modules</li>
+<li>Key document: SFF-8024</li>
+<li>Whether you&rsquo;re QSFP-DD or OSFP, what code do you put in the &ldquo;Identifier&rdquo; at Byte 0? You look it up in SNIA&rsquo;s book. CMIS documents say this a lot: &ldquo;see SNIA SFF-8024 Table X&rdquo;</li>
+</ul>
+</li>
+<li>QSFP-DD MSA - &ldquo;the hardware architect&rdquo; (hardware specs)
+<ul>
+<li>This is an alliance of vendors (Cisco, Juniper, Molex, etc.)</li>
+<li>Role: focuses on QSFP-DD&rsquo;s hardware dimensions, thermals, and electrical pinout</li>
+<li>Key document: QSFP-DD Hardware Specification</li>
+<li>Today: they only care about what the hardware shell looks like. For the software side, they say: &ldquo;please follow OIF-CMIS&rdquo;</li>
+</ul>
+</li>
+<li>OIF - &ldquo;property management&rdquo; (common software spec)
+<ul>
+<li>This is an international forum that defines optical transport protocols</li>
+<li>Role: maintains CMIS (the software interface)</li>
+<li>Key document: OIF-CMIS-05.x</li>
+<li>Goal: make sure that whether your shell is QSFP-DD or OSFP, once it&rsquo;s plugged into a switch, the software speaks the same language (I2C read/write rules, state machine)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Now that we&rsquo;ve sorted out these relationships&hellip; it doesn&rsquo;t help with understanding CMIS at all, hohoho~ Back to the topic.
+Let&rsquo;s look at the CMIS 5.0 memory map diagram:</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-CMIS5.0-memory-map.png" title="/images/transceiver/xcver-intro-02/xcver-CMIS5.0-memory-map.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-CMIS5.0-memory-map.png" data-sub-html="<h2>CMIS 5.0 Memory Map</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-CMIS5.0-memory-map.png" alt="/images/transceiver/xcver-intro-02/xcver-CMIS5.0-memory-map.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">CMIS 5.0 Memory Map</figcaption>
+            </figure>
+    </div>
+</div>
+<p>This diagram is so complicated <del>why are there banks now too</del>&hellip; but that&rsquo;s OK, let&rsquo;s keep going</p>
+<p>If SFF-8636 just extended the space with paging, CMIS was a complete teardown and rebuild.
+The main reason was to handle high-speed modules with <strong>8 lanes</strong>, like QSFP-DD and OSFP.</p>
+<p>In CMIS, we no longer treat the module as a simple &ldquo;optical-electrical converter&rdquo;. It can be seen as an &ldquo;embedded system&rdquo; with its own CPU that has to boot and load firmware.</p>
+<h3 id="why-cmis"><a href="#why-cmis" class="header-mark" aria-labelledby="loveit-heading-37a6eb01dbab2d8d8484ee92da3e2b012130145a3cb000d74741ffe0ab8b3e30"></a><span id="loveit-heading-37a6eb01dbab2d8d8484ee92da3e2b012130145a3cb000d74741ffe0ab8b3e30">Why CMIS?</span></h3>
+<p>In the 400G/800G era, module functionality became very flexible.
+A 400G DR4 module might be used by the switch as one full 400G, or as 4 independent 100G interfaces (breakout).
+The fixed register definitions of SFF-8636 can no longer describe these dynamic needs.</p>
+<h3 id="module-state-machine"><a href="#module-state-machine" class="header-mark" aria-labelledby="loveit-heading-e4aa97f65ebc0b0df5b2f8863a80b34726d79066dbd2fb4b14ed0d63c261ad5f"></a><span id="loveit-heading-e4aa97f65ebc0b0df5b2f8863a80b34726d79066dbd2fb4b14ed0d63c261ad5f">Module State Machine</span></h3>
+<p>If a module is plugged in and there&rsquo;s no link, you have to check LOS (Loss of Signal) and LOL (Loss of Lock), i.e. whether a signal is detected, and whether it locks on once the signal is confirmed good.</p>
+<p>CMIS defines a strict life cycle:</p>
+<ol>
+<li><strong>ModuleLowPwr</strong>: the low-power state right after power-on. Only I2C is available so you can read the basic EEPROM data</li>
+<li><strong>ModulePwrUp</strong>: moves to high power, runs firmware initialization and self-calibration</li>
+<li><strong>ModuleReady</strong>: the module is ready and waits for the host to configure the application
+After that comes the <strong>Data Path</strong> level startup: <code>DPInit → DPInitialized → DPActivated</code>. Only then do high-speed signals actually start flowing.</li>
+</ol>
+<blockquote>
+<p>There&rsquo;s also <strong>ModuleFault</strong>, which means a fault. For the full state machine, see CMIS 6.3.2 Module State Machine.</p>
+</blockquote>
+<p>If the module is stuck in <code>ModulePwrUp</code>, swapping as many fibers as you like won&rsquo;t help, because its DSP hasn&rsquo;t even reached the ready state.</p>
+<blockquote>
+<p>All of the above assumes the EEPROM and firmware have no errors&hellip;</p>
+</blockquote>
+<h3 id="application-advertising"><a href="#application-advertising" class="header-mark" aria-labelledby="loveit-heading-f35556bfe835c251dfcdcc62e2dc362118c0a9b3ac91e699a77f34acb849e0b3"></a><span id="loveit-heading-f35556bfe835c251dfcdcc62e2dc362118c0a9b3ac91e699a77f34acb849e0b3">Application Advertising</span></h3>
+<p>CMIS has a really cool <del>(annoying)</del> invention: it manages &ldquo;the electrical signal on the switch side (Host)&rdquo; and &ldquo;the optical signal on the fiber side (Media)&rdquo; separately.
+This is done through <strong>Application Advertising</strong>.</p>
+<ul>
+<li>The module says: &ldquo;I support mode A (800G) and mode B (2x400G)&rdquo;</li>
+<li>After reading that, the switch writes <strong>ApSel (Application Select)</strong> to tell the module: &ldquo;I want mode B or mode A&rdquo;</li>
+<li>The module loads the matching DSP settings, and only then does the link come up</li>
+</ul>
+<p>Let&rsquo;s look at an example:</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 90%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-ET8001-2DR4-eeprom-01.png" title="/images/transceiver/xcver-intro-02/xcver-ET8001-2DR4-eeprom-01.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-ET8001-2DR4-eeprom-01.png" data-sub-html="<h2>EEPROM Application Advertisement</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-ET8001-2DR4-eeprom-01.png" alt="/images/transceiver/xcver-intro-02/xcver-ET8001-2DR4-eeprom-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">EEPROM Application Advertisement</figcaption>
+            </figure>
+    </div>
+</div>
+<p>First, you can see that in this version of SONiC, <code>show int trans eeprom</code> shows which mode each lane is currently using (blue box).
+Right now it shows 1, which means it selected the first entry in <code>Application Advertisement</code>, i.e. 800GAUI.</p>
+<p>Now look at the raw format above. There are two places to check, 10h and 11h:</p>
+<ul>
+<li>0x91~0x98 (RW) in 10h is the Staged Control, i.e. the EEPROM tells SONiC &ldquo;which App I&rsquo;m requesting for each lane&rdquo;, and SONiC writes it in</li>
+<li>0xCE~0xD5 (RO) in 11h is the Active Control, i.e. which App each lane is currently using</li>
+</ul>
+<p>The interaction between SONiC and the transceiver goes like this:</p>
+<ol>
+<li>The host reads the Application Advertisement (Lower 0x56) → learns which Apps the module supports</li>
+<li>The host writes the desired ApSel into &ldquo;Staged&rdquo; Page 10h 0x91–0x98   ← not active yet, just a draft</li>
+<li>The host presses ApplyDPInit (Page 10h 0x8F)                  ← triggers &ldquo;apply&rdquo;</li>
+<li>The module validates → (on success) copies Staged to &ldquo;Active&rdquo; and updates:
+<ul>
+<li>ConfigStatus  Page 11h 0xCA–0xCD = 1(ConfigSuccess)</li>
+<li>Active settings    Page 11h 0xCE–0xD5  ← only now does it show up</li>
+</ul>
+</li>
+<li>Data Path initializes → activated, link comes up</li>
+</ol>
+<h3 id="cdb-protocol-command-data-block"><a href="#cdb-protocol-command-data-block" class="header-mark" aria-labelledby="loveit-heading-7468838da31683cc90ac0b403ca99f2dbf278744f6e05ba9cd7d74c2c08a9a79"></a><span id="loveit-heading-7468838da31683cc90ac0b403ca99f2dbf278744f6e05ba9cd7d74c2c08a9a79">CDB Protocol (Command Data Block)</span></h3>
+<p>If the transceiver has a problem or you want to add features, you can use CDB to upgrade the firmware, but the firmware has to come from the module vendor.
+The commands look roughly like this. It&rsquo;s a feature the SONiC community already supports, but unsurprisingly, a SONiC RD still has to patch it into something that actually works XD</p>
+<div class="code-block open" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">Usage: sfputil firmware upgrade <span class="o">{</span>PORT_NAME<span class="o">}</span> <span class="o">{</span>FILEPATH<span class="o">}</span></span></span></code></pre></div></div>
+<p>The steps a vendor gave me before were roughly:</p>
+<div class="code-block open" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo sfputil firmware download Ethernet8 XXX.bin <span class="c1">#(run it twice)</span>
+</span></span><span class="line"><span class="cl">sudo sfputil firmware download Ethernet8 XXX.bin
+</span></span><span class="line"><span class="cl">sudo sfputil firmware run Ethernet8
+</span></span><span class="line"><span class="cl"><span class="c1"># Verify the firmware version in Low Memory Bytes 39-40 is the right version number</span>
+</span></span><span class="line"><span class="cl">sudo sfputil firmware commit Ethernet8 <span class="c1"># Commit the new image</span></span></span></code></pre></div></div>
+<h3 id="new-in-the-memory-map-banks"><a href="#new-in-the-memory-map-banks" class="header-mark" aria-labelledby="loveit-heading-7ae8edb1690d542ad243e3055604b540d13f9fa039e4bb2859234428ceae25b1"></a><span id="loveit-heading-7ae8edb1690d542ad243e3055604b540d13f9fa039e4bb2859234428ceae25b1">New in the Memory Map: Banks</span></h3>
+<p>CMIS has a lot of registers that exist &ldquo;<strong>once per lane</strong>&rdquo; (per-lane control, status, monitoring…).
+The lane-specific section of one page fits at most <strong>8 lanes</strong>, but after QSFP-DD / OSFP there are modules with more lanes (up to 32), and 8 isn&rsquo;t enough.
+So CMIS adds a <strong>Bank</strong> layer above pages. You can think of it as &ldquo;buildings&rdquo;.</p>
+<ul>
+<li><strong>Byte 126 (Bank Select)</strong>: picks which building to go to (Bank 0 ~ Bank 3)</li>
+<li><strong>Byte 127 (Page Select)</strong>: picks which floor to go to</li>
+</ul>
+<p>Each <strong>bank maps to &ldquo;a group of 8 lanes&rdquo;</strong>: Bank 0 = lanes 1-8, Bank 1 = lanes 9-16, Bank 2 = 17-24, Bank 3 = 25-32,
+so banking is mainly for modules with <strong>more than 8 lanes</strong> (up to 4 banks = 32 lanes). 8-lane modules like QSFP-DD / OSFP <strong>only use Bank 0</strong> (so you rarely run into bank switching in a normal dump). (C-CMIS coherent modules also have a &ldquo;one bank per media lane&rdquo; usage, which is out of scope for this post.) This adds yet another dimension of complexity to writing programs that read the EEPROM.</p>
+<h3 id="vdm-versatile-diagnostics-monitor"><a href="#vdm-versatile-diagnostics-monitor" class="header-mark" aria-labelledby="loveit-heading-203cade837d1b8a0c9bf54361b94fc8024f87d7afb4855274af50e1840104b42"></a><span id="loveit-heading-203cade837d1b8a0c9bf54361b94fc8024f87d7afb4855274af50e1840104b42">VDM (Versatile Diagnostics Monitor)</span></h3>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 90%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-02/xcver-800G-OSFP-ZR-EEPROM-VDM.png" title="/images/transceiver/xcver-intro-02/xcver-800G-OSFP-ZR-EEPROM-VDM.png" data-thumbnail="/images/transceiver/xcver-intro-02/xcver-800G-OSFP-ZR-EEPROM-VDM.png" data-sub-html="<h2>800G OSFP ZR with Attenuator VDM</h2>"><img src="/images/transceiver/xcver-intro-02/xcver-800G-OSFP-ZR-EEPROM-VDM.png" alt="/images/transceiver/xcver-intro-02/xcver-800G-OSFP-ZR-EEPROM-VDM.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">800G OSFP ZR with Attenuator VDM</figcaption>
+            </figure>
+    </div>
+</div>
+<p>VDM (Versatile Diagnostics Monitor, Pages 20h–2Fh) is CMIS&rsquo;s &ldquo;customizable monitoring framework&rdquo;.
+Unlike fixed fields such as temperature/Vcc, it&rsquo;s descriptor-driven: a descriptor describes &ldquo;what this slot monitors (OSNR / pre-FEC BER / optical power / Q…)&rdquo;, while the values, thresholds, and alarm flags are spread across different pages (the flags are in Page 2Ch).
+The key metrics of coherent / ZR modules mostly come from it. Since you have to read the descriptors first to decode it, decoding the raw data by hand is painful. Go read the docs yourself XD</p>
+<p>Since we&rsquo;re on the topic of ZR, a friendly reminder: if you get a high-power transceiver like ZR/ZR+/CFP2, don&rsquo;t loop the fiber back right away. Plug it into the switch first and check the EEPROM.</p>
+<p>Taking this image as an example, first check the RxPowerHighAlarm in dBm, then check whether the Supported Max TX Power of the transceiver on the other end is higher than RxPowerHighAlarm. If it is, remember to add an attenuator, or a ZR that costs over 4000 USD will burn out~
+The one in the picture already has a -5 dBm attenuator on it. The other end is the same model with a TX power of about -7 dBm, plus the -5 dBm attenuator, which is why you see an RxPower of -12 dBm.</p>
+<hr>
+<h2 id="useful-command"><a href="#useful-command" class="header-mark" aria-labelledby="loveit-heading-dfb448bc922eace8edb451a5de581d887ba2a9a4199ccce8b8a89094e5aac6be"></a><span id="loveit-heading-dfb448bc922eace8edb451a5de581d887ba2a9a4199ccce8b8a89094e5aac6be">Useful command</span></h2>
+<div class="code-block open" style="counter-reset: code-block 0">
+    <div class="code-header language-shell">
+        <button type="button" class="code-title link-like" aria-expanded="true" aria-label="shell"><svg class="icon arrow" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></button>
+        <span class="ellipses"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"/></svg></span>
+        <button type="button" class="line-numbers-toggle link-like" title="Line numbers" aria-label="Line numbers" aria-pressed="false"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M0 72C0 58.8 10.7 48 24 48l48 0c13.3 0 24 10.7 24 24l0 104 24 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-96 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-80-24 0C10.7 96 0 85.3 0 72zM30.4 301.2C41.8 292.6 55.7 288 70 288l4.9 0c33.7 0 61.1 27.4 61.1 61.1 0 19.6-9.4 37.9-25.2 49.4l-24 17.5 33.2 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-90.7 0C13.1 464 0 450.9 0 434.7 0 425.3 4.5 416.5 12.1 411l70.5-51.3c3.4-2.5 5.4-6.4 5.4-10.6 0-7.2-5.9-13.1-13.1-13.1L70 336c-3.9 0-7.7 1.3-10.8 3.6L38.4 355.2c-10.6 8-25.6 5.8-33.6-4.8S-1 324.8 9.6 316.8l20.8-15.6zM224 64l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32zm0 160l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg></button>
+        <button type="button" class="wrap-toggle link-like" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="1.25em" height="1em" aria-hidden="true"><path d="M2 3.5h12M2 8h9.25a2.5 2.5 0 0 1 0 5H8M2 12.5h3.5M9.75 11.25 8 13l1.75 1.75"/></svg></button>
+        <button type="button" class="copy link-like" title="Copy to clipboard" aria-label="Copy to clipboard" data-copied="Success" data-copy-failed="Failure"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg></button><span class="copy-status" role="status"></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1"># Show xcver EEPROM in SONiC humans readable format</span>
+</span></span><span class="line"><span class="cl">show int trans eeprom
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Show xcver EEPROM in raw format</span>
+</span></span><span class="line"><span class="cl">sudo i2cdump -y -f <span class="o">{</span>I2CBUS<span class="o">}</span> 0x50
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Change EEPROM page</span>
+</span></span><span class="line"><span class="cl">sudo i2cset -y -f <span class="o">{</span>I2CBUS<span class="o">}</span> 0x50 0x7f <span class="o">{</span>Page 0x??<span class="o">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Brute find I2CBUS </span>
+</span></span><span class="line"><span class="cl">grep -l -a <span class="s2">&#34;XX vendor name XX&#34;</span> /sys/bus/i2c/devices/*/eeprom
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># List SFF and CMIS implement code</span>
+</span></span><span class="line"><span class="cl">ls /usr/local/lib/python3.*/dist-packages/sonic_platform_base/sonic_xcvr/codes/public/</span></span></code></pre></div></div>
+<h2 id="references"><a href="#references" class="header-mark" aria-labelledby="loveit-heading-2b8fa15db020877a21599dbaf5fc511b04bd6dfa6e01f1475e7c69998d57513e"></a><span id="loveit-heading-2b8fa15db020877a21599dbaf5fc511b04bd6dfa6e01f1475e7c69998d57513e">References</span></h2>
+<p>Huge thanks to the authors of the following articles, which I used as references~</p>
+<ul>
+<li><a href="https://www.dawnraytech.com.tw/blog/memory-map-in-transceiver-module/?srsltid=AfmBOoqvYxR0haerrNWxJh4eD0leWO9Wq-0Y580-neEqmIko0r_wv8X9" target="_blank" rel="noopener noreferrer ">What data is stored in a transceiver module&rsquo;s memory map? (in Chinese)</a></li>
+<li><a href="https://members.snia.org/document/dl/25916" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8472.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26418" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8636.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26423" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8024.pdf</a></li>
+<li><a href="http://www.qsfp-dd.com/wp-content/uploads/2021/05/CMIS5p0.pdf" target="_blank" rel="noopener noreferrer ">CMIS5p0-1.pdf CMIS 5.0</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.2.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.2.pdf CMIS 5.2</a></li>
+<li><a href="https://github.com/sonic-net/SONiC/blob/master/doc/sfp-cmis/cmis-init.md" target="_blank" rel="noopener noreferrer ">SONiC cmis-init document</a></li>
+</ul>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2026-01-06</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><button type="button" class="link-like" title="Share on X" aria-label="Share on X" data-sharer="x" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" data-title="Introduction to Fiber Optic Transceiver Module EEPROM" data-hashtags="Transceiver,Edgecore"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="Share on Threads" aria-label="Share on Threads" data-sharer="threads" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" data-title="Introduction to Fiber Optic Transceiver Module EEPROM"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="Share on Diaspora" aria-label="Share on Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" data-title="Introduction to Fiber Optic Transceiver Module EEPROM" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fen%2fposts%2ftransceiver%2ftransceiver-intro-02%2f&amp;text=Introduction%20to%20Fiber%20Optic%20Transceiver%20Module%20EEPROM" target="_blank" title="Share on Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/en/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/en/tags/edgecore/">Edgecore</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">Back</button></span>&nbsp;|&nbsp;<span><a href="/en/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/en/posts/sonic/sonic-installation-via-onie/" class="prev" rel="prev" title="SONiC Image Installation Guide"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>SONiC Image Installation Guide</a>
+            <a href="/en/posts/transceiver/transceiver-intro-03/" class="next" rel="next" title="How Transceivers Interact with SONiC">How Transceivers Interact with SONiC<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
+</div>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/en/" target="_blank">seisokeii</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
+            </a>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/en/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+</html>

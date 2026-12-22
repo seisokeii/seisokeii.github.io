@@ -8,20 +8,55 @@
     <language>en</language>
     <managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
     <webMaster>Noway@bimbimbambam (seisokeii)</webMaster>
-    <lastBuildDate>Mon, 13 Jul 2026 01:18:49 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 23:55:12 +0800</lastBuildDate>
     <atom:link href="https://seisokeii.github.io/en/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>ONIE</title>
-      <link>https://seisokeii.github.io/en/tags/onie/</link>
-      <pubDate>Fri, 02 Jan 2026 13:56:12 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
-      <guid>https://seisokeii.github.io/en/tags/onie/</guid>
+      <title>Hedgehog</title>
+      <link>https://seisokeii.github.io/en/tags/hedgehog/</link>
+      <pubDate>Thu, 17 Dec 2026 16:46:21 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/hedgehog/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Networking</title>
+      <link>https://seisokeii.github.io/en/tags/networking/</link>
+      <pubDate>Thu, 17 Dec 2026 16:46:21 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/networking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI-Networking</title>
+      <link>https://seisokeii.github.io/en/tags/ai-networking/</link>
+      <pubDate>Thu, 12 Nov 2026 15:44:32 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/ai-networking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Edgecore</title>
+      <link>https://seisokeii.github.io/en/tags/edgecore/</link>
+      <pubDate>Sat, 03 Oct 2026 13:55:32 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/edgecore/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Transceiver</title>
+      <link>https://seisokeii.github.io/en/tags/transceiver/</link>
+      <pubDate>Sat, 03 Oct 2026 13:55:32 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/transceiver/</guid>
       <description></description>
     </item>
     <item>
       <title>SONiC</title>
       <link>https://seisokeii.github.io/en/tags/sonic/</link>
-      <pubDate>Fri, 02 Jan 2026 13:56:12 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <pubDate>Fri, 03 Jul 2026 15:20:21 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
       <guid>https://seisokeii.github.io/en/tags/sonic/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>ONIE</title>
+      <link>https://seisokeii.github.io/en/tags/onie/</link>
+      <pubDate>Fri, 02 Jan 2026 13:56:12 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/tags/onie/</guid>
       <description></description>
     </item>
     <item>

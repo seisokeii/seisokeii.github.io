@@ -8,8 +8,29 @@
     <language>en</language>
     <managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
     <webMaster>Noway@bimbimbambam (seisokeii)</webMaster>
-    <lastBuildDate>Mon, 13 Jul 2026 01:18:49 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 23:55:12 +0800</lastBuildDate>
     <atom:link href="https://seisokeii.github.io/en/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Networking</title>
+      <link>https://seisokeii.github.io/en/categories/networking/</link>
+      <pubDate>Thu, 17 Dec 2026 16:46:21 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/categories/networking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI-Networking</title>
+      <link>https://seisokeii.github.io/en/categories/ai-networking/</link>
+      <pubDate>Thu, 12 Nov 2026 15:44:32 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/categories/ai-networking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Transceiver</title>
+      <link>https://seisokeii.github.io/en/categories/transceiver/</link>
+      <pubDate>Sat, 03 Oct 2026 13:55:32 +0800</pubDate><author>Noway@bimbimbambam (seisokeii)</author>
+      <guid>https://seisokeii.github.io/en/categories/transceiver/</guid>
+      <description></description>
+    </item>
     <item>
       <title>SONiC</title>
       <link>https://seisokeii.github.io/en/categories/sonic/</link>

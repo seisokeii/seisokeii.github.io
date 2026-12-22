@@ -4,7 +4,37 @@
         <link>https://seisokeii.github.io/en/tags/sonic/</link>
         <description>SONiC - Tag - seisokeii blog</description>
         <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 02 Jan 2026 13:56:12 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/tags/sonic/index.xml" rel="self" type="application/rss+xml" /><item>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/tags/sonic/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Introduction to CFP2 and ZR Transceivers</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</link>
+    <pubDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+            </div><p>First time in my life touching carrier-grade equipment <del>I&rsquo;m only a little over a year out of my master&rsquo;s anyway</del>
+The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~</p>
+<hr>
+<p>Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache.
+Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can&rsquo;t just plug the fiber straight into your routers and switches. Now that&rsquo;s even more frustrating.</p>]]></description>
+</item>
+<item>
+    <title>How Transceivers Interact with SONiC</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</link>
+    <pubDate>Sun, 14 Jun 2026 22:07:14 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+            </div><p>AI just couldn&rsquo;t generate the image I wanted, then one day I saw this mess in the lab and got inspired.
+It&rsquo;s basically a network engineer&rsquo;s nightmare&hellip;</p>
+<hr>
+<p>When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard,
+and complexity started growing exponentially&hellip;
+Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features,
+so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)</p>]]></description>
+</item>
+<item>
     <title>SONiC Image Installation Guide</title>
     <link>https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/</link>
     <pubDate>Fri, 02 Jan 2026 13:56:12 &#43;0800</pubDate>

@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>How Transceivers Interact with SONiC - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/">
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="How Transceivers Interact with SONiC">
+    <meta property="og:description" content="AI just couldn’t generate the image I wanted, then one day I saw this mess in the lab and got inspired. It’s basically a network engineer’s nightmare…
+When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard, and complexity started growing exponentially… Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features, so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-06-14T22:07:14+08:00">
+        <meta property="article:modified_time" content="2026-06-14T22:07:14+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="Edgecore">
+        <meta property="article:tag" content="SONiC">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg">
+    <meta name="twitter:title" content="How Transceivers Interact with SONiC">
+    <meta name="twitter:description" content="AI just couldn’t generate the image I wanted, then one day I saw this mess in the lab and got inspired. It’s basically a network engineer’s nightmare…
+When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard, and complexity started growing exponentially… Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features, so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)">
+<meta name="application-name" content="seisokeii の blog">
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/" /><link rel="next" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-06-14T22:07:14+08:00","datePublished":"2026-06-14T22:07:14+08:00","genre":"posts","headline":"How Transceivers Interact with SONiC","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg"],"inLanguage":"en","keywords":"Transceiver, Edgecore, SONiC","mainEntityOfPage":{"@id":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/","wordCount":5570}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
+
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
+        </script>
+
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/en/posts/"> Posts </a><a class="menu-item" href="/en/tags/"> Tags </a><a class="menu-item" href="/en/categories/"> Categories </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="Search" aria-label="Search" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-03/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-03/">繁體中文</option></select>
+                </span></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="Menu" aria-label="Menu" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">Search titles or contents...</span>
+                    </button>
+                </div><a class="menu-item" href="/en/posts/" title="">Posts</a><a class="menu-item" href="/en/tags/" title="">Tags</a><a class="menu-item" href="/en/categories/" title="">Categories</a><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-03/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-03/">繁體中文</option></select>
+                </span></div>
+    </div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="Search">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search titles or contents..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="Clear" aria-label="Clear" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">Cancel</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> Press / to open search
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
+    </div>
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="How Transceivers Interact with SONiC">How Transceivers Interact with SONiC</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">included in <a href="/en/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-06-14">2026-06-14</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;5570 words&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;27 minutes&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" alt="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" title="/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#stage-1-discovery--identification"><strong>Stage 1</strong>: Discovery &amp; Identification</a>
+      <ul>
+        <li><a href="#step0-host-applies-vcc-asserts-lowpwrrequesthw">Step0: Host applies Vcc, asserts <code>LowPwrRequestHW</code>…</a></li>
+        <li><a href="#step1-hot-plug">Step1: Hot Plug</a></li>
+      </ul>
+    </li>
+    <li><a href="#stage-2-management-initialization"><strong>Stage 2</strong>: <strong>Management Initialization</strong></a>
+      <ul>
+        <li><a href="#step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0">Step2: Module powers up… sets <strong><code>LowPwrRequestSW=0</code></strong>, <strong><code>LowPwrAllowRequestHW=1</code></strong>…to Active Control Set and Staged Control Set 0.</a></li>
+        <li><a href="#step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr">Step3: Module sets <code>ModuleStateChangedFlag</code> on entry into <strong>ModuleLowPwr</strong></a></li>
+        <li><a href="#step4-host-detects-assertion-of-interrupt-and--reads-all-flag">Step4: Host detects assertion of Interrupt and  reads all Flag…</a></li>
+        <li><a href="#step5-host-reads-module-power-requirements">Step5: Host reads module power requirements</a></li>
+        <li><a href="#step6-host-writes-ffh-due-to-prevent-automatic">Step6: Host writes FFh due to prevent automatic…</a></li>
+        <li><a href="#step7-clears-lowpwrallowrequesthw-bit">Step7: clears LowPwrAllowRequestHW bit…</a></li>
+        <li><a href="#step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup">Step8: Module sees <code>LowPwrS</code> become <code>FALSE</code> and transitions to <code>ModulePwrUp</code>.</a></li>
+        <li><a href="#step9-module-powers-up-to-high-power-mode">Step9: Module powers up to High Power Mode.</a></li>
+        <li><a href="#step10-module-sets-modulestatechangedflag-on-entry-into-moduleready">Step10: Module sets <code>ModuleStateChangedFlag</code> on entry into <code>ModuleReady</code>.</a></li>
+      </ul>
+    </li>
+    <li><a href="#stage-3-application-configuration"><strong>Stage 3</strong>: <strong>Application Configuration</strong></a>
+      <ul>
+        <li><a href="#step11-host-detects-assertion-of-interrupt">Step11: Host detects assertion of Interrupt…</a></li>
+        <li><a href="#step12-host-reads-application-advertising-registers">Step12: Host reads Application advertising registers</a></li>
+        <li><a href="#step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0">Step13: Host writes desired AppSel code into applicable Data Path Configuration Control registers in Staged Control Set 0</a></li>
+        <li><a href="#step14-host-configures-and-enables-host-transmitters">Step14: Host configures and enables host transmitters…</a></li>
+        <li><a href="#step15-host-write-a-1-to-the-bits-in-the-applydpinit-register">Step15: Host write a 1 to the bits in the ApplyDPInit register…</a></li>
+        <li><a href="#step16-module-validates-the-configuration-requested-in-staged-control-set-0">Step16: Module validates the configuration requested in Staged Control Set 0…</a></li>
+        <li><a href="#step17-host-reads-the-configstatus-fields-to-confirm-">Step17: Host reads the ConfigStatus fields to confirm &hellip;</a></li>
+      </ul>
+    </li>
+    <li><a href="#stage-4-data-path-activation"><strong>Stage 4</strong>: <strong>Data Path Activation</strong></a>
+      <ul>
+        <li><a href="#step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits">Step18: Host requests initialization of the newly configured Data Path … clearing the <strong><code>DPDeinit</code></strong> bits…</a></li>
+        <li><a href="#step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit">Step19: Module sees <code>DPDeinitS</code> transition signal is FALSE and transitions the Data Path state to <code>DPInit</code></a></li>
+        <li><a href="#step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits">Step20: Module initializes the Data Path and clears its DPInitPending bits.</a></li>
+        <li><a href="#step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized">Step21: Once the Data Path is initialized the module sets the DPStateChangedFlag bits, on entry into DPInitialized.</a></li>
+        <li><a href="#step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt">Step22: Host detects assertion of Interrupt and reads all Flags to clear the interrupt.</a></li>
+        <li><a href="#step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction">Step23: Host requests activation of the Data Path … Host writes the new contents of the OutputDisableTx register in a single write transaction.</a></li>
+        <li><a href="#step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon">Step24: Module sees DPDeactivateS transition signal is FALSE and transitions the Data Path state to DPTxTurnOn.</a></li>
+        <li><a href="#step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated">Step25: Modules enables all Tx outputs for the Data Path being activated</a></li>
+        <li><a href="#step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated">Step26: Once the Data Path is activated the module sets the DPStateChangedFlag bits, on entry into DPActivated</a></li>
+      </ul>
+    </li>
+    <li><a href="#stage-5-carry-the-traffic">Stage 5: Carry the Traffic</a>
+      <ul>
+        <li><a href="#step27-host-detects-assertion-of-interrupt-">Step27: Host detects assertion of Interrupt …</a></li>
+        <li><a href="#step28-host-uses-the-activated-data-path-to-carry-live-traffic">Step28: Host uses the activated Data Path to carry live traffic</a></li>
+      </ul>
+    </li>
+    <li><a href="#wrapping-up">Wrapping Up</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>AI just couldn&rsquo;t generate the image I wanted, then one day I saw this mess in the lab and got inspired.
+It&rsquo;s basically a network engineer&rsquo;s nightmare&hellip;</p>
+<hr>
+<p>When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard,
+and complexity started growing exponentially&hellip;
+Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features,
+so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)</p>
+<p>I want to thank my junior from the NYCU CS master&rsquo;s program (Group D) who came to intern and blazed this trail. They did 95% of the work on this post. I only checked it against the SONiC/SAI source code.</p>
+<p>Please accept my deepest bow &lt;(_ _)&gt;</p>
+<blockquote>
+<p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
+</blockquote>
+<h2 id="introduction"><a href="#introduction" class="header-mark" aria-labelledby="loveit-heading-edb3e2e03c77a47b3bfe3e5914c4978317a559433d71b43814b9aca32b3e234d"></a><span id="loveit-heading-edb3e2e03c77a47b3bfe3e5914c4978317a559433d71b43814b9aca32b3e234d">Introduction</span></h2>
+<div class="details admonition info open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 192 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M48 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM0 192c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 256 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-224-32 0c-17.7 0-32-14.3-32-32z"/></svg>Info<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>This post is based on CMIS 5.3 (CMIS 5.4, released 2026/5, is a maintenance update and its register layout is compatible with this post,
+so the offsets below apply to both 5.3 and 5.4).</p>
+<p><a href="https://www.oiforum.com/technical-work/implementation-agreements-ias/" target="_blank" rel="noopener noreferrer ">OIF Official Documents</a></p>
+<blockquote>
+<p>Appendix D Examples of Initialization and Deinitialization</p>
+</blockquote>
+<p>After reading this post, you will understand:</p>
+<ul>
+<li>What the init flow looks like (after a transceiver is plugged into a switch)</li>
+<li>How the transceiver firmware and the switch NOS communicate</li>
+</ul>
+</div>
+    </div>
+</div>
+<div class="details admonition warning open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 128 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 432c22.1 0 40 17.9 40 40s-17.9 40-40 40-40-17.9-40-40c0-22.1 17.9-40 40-40zM64 0c26.5 0 48 21.5 48 48 0 .6 0 1.1 0 1.7l-16 304c-.9 17-15 30.3-32 30.3S33 370.7 32 353.7L16 49.7c0-.6 0-1.1 0-1.7 0-26.5 21.5-48 48-48z"/></svg>Warning<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><strong>Before reading, note the &ldquo;scope&rdquo; of this flow:</strong></p>
+<p>This post describes the <strong>standard initialization flow defined by the CMIS spec</strong> (the example in OIF-CMIS Appendix D),
+that is, the contract for &ldquo;how the module firmware and the host should ideally interact&rdquo;. It uses an <strong>interrupt-driven</strong> handshake model
+(the host waits for the <code>IntL</code> interrupt, reads the flags, then does the next step).</p>
+<p>In practice, each NOS doesn&rsquo;t necessarily follow it word for word. Take <strong>SONiC</strong> for example: its <code>xcvrd</code>
+doesn&rsquo;t use the <code>IntL</code> interrupt. Instead it uses <strong>polling</strong> to read <code>ModuleState</code> /
+<code>DataPathState</code> / <code>ConfigStatus</code> and drive the state machine. So in this post, steps like &ldquo;the host detects an interrupt&rdquo;
+correspond in SONiC to &ldquo;the next polling round sees the state change&rdquo;.</p>
+<p>In other words: <strong>this post describes &ldquo;how it should work according to the spec&rdquo;, not &ldquo;how a particular NOS actually runs&rdquo;.</strong>
+The overall direction is the same; the main difference is the trigger mechanism (interrupt vs. polling).</p>
+</div>
+    </div>
+</div>
+<p>Roughly speaking, the whole initialization process can be split into four stages:</p>
+<ul>
+<li><strong>Discovery &amp; Identification</strong></li>
+<li><strong>Management Initialization</strong></li>
+<li><strong>Application Configuration</strong></li>
+<li><strong>Data Path Activation</strong></li>
+</ul>
+<p>The behavior can be split into two sides:</p>
+<ul>
+<li><strong>Host side → SONiC NOS behavior</strong></li>
+<li><strong>Module side → firmware behavior</strong></li>
+</ul>
+<h2 id="stage-1-discovery--identification"><a href="#stage-1-discovery--identification" class="header-mark" aria-labelledby="loveit-heading-a85d0e048b78062e189aa7ddbe1b41f4bc6abd990f5bdd3f9f4c76efb53679ab"></a><span id="loveit-heading-a85d0e048b78062e189aa7ddbe1b41f4bc6abd990f5bdd3f9f4c76efb53679ab"><strong>Stage 1</strong>: Discovery &amp; Identification</span></h2>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><code>ModPrsL</code> (Module Present Low) is a <strong>physical pin (hardware pin)</strong>,</p>
+<p>it is not in the I2C EEPROM.</p>
+<ul>
+<li>
+<p><strong>QSFP-DD/QSFP pin definition</strong>: it is <strong>Pin 27</strong>.</p>
+</li>
+<li>
+<p><strong>Physical behavior (Step 1 - Hot Plug)</strong>:</p>
+<ol>
+<li>Before the module is plugged in, a pull-up resistor on the switch mainboard pulls this line <strong>High (3.3V)</strong>.</li>
+<li>When you plug the module into the cage (Step 1), this pin inside the module is tied directly to ground (GND).</li>
+<li>So the voltage on the switch mainboard is instantly pulled <strong>Low (0V)</strong>.</li>
+</ol>
+</li>
+<li>
+<p>How does software know?</p>
+<ul>
+<li>Usually a <strong>CPLD</strong> chip on the switch mainboard is connected to this pin.</li>
+<li>The CPLD turns this voltage change into an <strong>interrupt</strong> to notify the CPU.</li>
+</ul>
+</li>
+<li>
+<p>Explaining Step 0 &amp; 1</p>
+<ul>
+<li><strong>Step 0: Host applies Vcc</strong>: the host prepares power (Vcc) and asserts <code>LowPwrRequestHW</code> (pulls it high).</li>
+<li><strong>Step 1</strong>: <strong>Hot Plug</strong>. This is the moment <code>ModPrsL</code> gets pulled low.</li>
+</ul>
+</li>
+</ul>
+</div>
+    </div>
+</div>
+<h3 id="step0-host-applies-vcc-asserts-lowpwrrequesthw"><a href="#step0-host-applies-vcc-asserts-lowpwrrequesthw" class="header-mark" aria-labelledby="loveit-heading-b186788f6e1c755991180b333f87fead43e26bb97045513cf24dd608ac3311f3"></a><span id="loveit-heading-b186788f6e1c755991180b333f87fead43e26bb97045513cf24dd608ac3311f3">Step0: Host applies Vcc, asserts <code>LowPwrRequestHW</code>…</span></h3>
+<blockquote>
+<p>The host turns on Vcc and sets the pin defaults.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: by default, the host asserts (pulls high) the hardware pin <code>LowPwrRequestHW</code>.</li>
+<li><strong>Meaning</strong>: the host provides power (Vcc), but wants the module to stay in <strong>Low Power Mode</strong>.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li>None.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step1-hot-plug"><a href="#step1-hot-plug" class="header-mark" aria-labelledby="loveit-heading-caf0d211b00a7cbf9a4565ed04d4f2beeb1ddec9d316976f2b34cf54b84830ad"></a><span id="loveit-heading-caf0d211b00a7cbf9a4565ed04d4f2beeb1ddec9d316976f2b34cf54b84830ad">Step1: Hot Plug</span></h3>
+<blockquote>
+<p>The transceiver is plugged in.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: the user plugs the module into the cage.</li>
+<li><code>ModPrsL</code> <strong>state</strong>: changes from <strong>High (1)</strong> to <strong>Low (0)</strong>.</li>
+<li><strong>Meaning</strong>: after the host&rsquo;s CPLD detects this Low signal, it raises an interrupt to tell the CPU: &ldquo;a module was plugged in&rdquo;.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li>None</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><strong>About the <code>ModPrsL</code> pin:</strong> form factors such as QSFP-DD / OSFP / QSFP all define this
+Module Present hardware pin (Pin 27 on QSFP-DD/QSFP). It lets the host detect whether a module is plugged in,
+and has nothing to do with the I2C EEPROM. When a module is inserted, this pin is grounded and pulled low, and the host&rsquo;s CPLD can sense it.</div>
+    </div>
+</div>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><h4 id="notes"><a href="#notes" class="header-mark" aria-labelledby="loveit-heading-4ee81fdc91e2737d9bd53f32534f95135854f415ae532ee29e18bd594bfc03df"></a><span id="loveit-heading-4ee81fdc91e2737d9bd53f32534f95135854f415ae532ee29e18bd594bfc03df">Notes:</span></h4>
+<h4 id="module-read-i2c-read"><a href="#module-read-i2c-read" class="header-mark" aria-labelledby="loveit-heading-8961bd63a3d9000c21cc2fcdb85aeb6591f0db789ea1aa35342f430336dc7ff7"></a><span id="loveit-heading-8961bd63a3d9000c21cc2fcdb85aeb6591f0db789ea1aa35342f430336dc7ff7">Module Read (I2C Read)</span></h4>
+<ul>
+<li><strong>Action</strong>: host software reads basic information over I2C.</li>
+<li><strong>Information read (registers)</strong>:
+<ul>
+<li><strong>Page 00h, Byte 0 (Identifier)</strong>: checks whether it is QSFP-DD (<code>0x18</code>) or OSFP (<code>0x19</code>).</li>
+<li><strong>Page 00h, Byte 1 (Revision)</strong>: checks the CMIS version (e.g. <code>0x50</code> = 5.0).</li>
+<li><strong>Page 00h, Byte 2 (</strong><code>MemoryModel</code><strong>)</strong>:
+<ul>
+<li>Check <strong>Bit 7 (Memory Map)</strong>.
+<ul>
+<li>If <code>0</code>: <strong>Paged Memory (CMIS)</strong> ➔ <strong>continue the flow</strong>.</li>
+<li>If <code>1</code>: <strong>Flat Memory (Legacy)</strong> ➔ <strong>the CMIS paged initialization flow does not apply</strong> (see below)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>What is <code>MemoryModel</code>?</p>
+<ul>
+<li>
+<p><strong><code>0b</code> newer modules (CMIS)</strong>: have a complex paging mechanism (Pages 00h-02h, 10h-11h supported…).</p>
+</li>
+<li>
+<p><strong><code>1b</code> older modules (Legacy SFF-8636)</strong>: no concept of pages (Page 00h supported only).</p>
+</li>
+</ul>
+</div>
+    </div>
+</div>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><strong>Why doesn&rsquo;t Flat Memory go through this flow?</strong></p>
+<p>The CMIS paged initialization flow (Appendix D, which this post follows) is designed for <strong>Paged Memory</strong> modules.
+It relies on the control and status registers in Upper Pages 10h/11h to configure the Application and drive the Data Path.</p>
+<p>Flat Memory modules (Page 00h only, no paging, mostly SFF-8636 legacy behavior) don&rsquo;t have these paged registers,
+so this post&rsquo;s CMIS state machine <strong>does not apply</strong>. In practice, when SONiC <code>xcvrd</code> detects <code>flat_memory=1</code>,
+it marks the port as READY right away and skips the CMIS state machine (common with passive DACs and some legacy modules).</p>
+<p>So &ldquo;the CMIS paged initialization flow does not apply&rdquo; here means: the later steps that touch paged control don&rsquo;t apply to Flat Memory
+modules. It does not mean &ldquo;the module is broken&rdquo;.</p>
+</div>
+    </div>
+</div>
+<h2 id="stage-2-management-initialization"><a href="#stage-2-management-initialization" class="header-mark" aria-labelledby="loveit-heading-db1f79517594bcd883e9cd62f0d0c9d4884c863c358695b4dce8c2e29c8d8cb8"></a><span id="loveit-heading-db1f79517594bcd883e9cd62f0d0c9d4884c863c358695b4dce8c2e29c8d8cb8"><strong>Stage 2</strong>: <strong>Management Initialization</strong></span></h2>
+<h3 id="step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0"><a href="#step2-module-powers-up-sets-lowpwrrequestsw0-lowpwrallowrequesthw1to-active-control-set-and-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-5ec59a1afadf872e9e18201a47a3d2e4c33a27cf848f340ed52e5c7817ad487b"></a><span id="loveit-heading-5ec59a1afadf872e9e18201a47a3d2e4c33a27cf848f340ed52e5c7817ad487b">Step2: Module powers up&hellip; sets <strong><code>LowPwrRequestSW=0</code></strong>, <strong><code>LowPwrAllowRequestHW=1</code></strong>&hellip;to Active Control Set and Staged Control Set 0.</span></h3>
+<blockquote>
+<p>The module powers up from Vcc, and because of the host&rsquo;s <code>LowPwrRequestSW</code> signal, it loads the corresponding settings.</p>
+<p>These basic settings are written into the <code>Active Control Set</code> and <code>Staged Control Set 0</code>.</p>
+<p><br>
+<code>LowPwrRequestSW = 0</code>, (Page 00h, Byte 26, 4 bit)</p>
+<p><code>LowPwrAllowRequestHW = 1</code>, (Page 00h, Byte 26, 6 bit)</p>
+<p><code>DPDeinit = 0</code>, (Page 10h, Byte 128)</p>
+<p><code>OutputDisableTx = 0</code>, (Page 10h, Byte 130)</p>
+<p><code>OutputSquelchForceTx = 0</code>, (Page 10h, Byte 132)</p>
+<p><br>
+The module is now in the <code>M=MgmtInit, D=DPDeactivated</code> state.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: after detecting module presence, waits for an interrupt assertion (flag).</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: the module powers up and loads its default settings.</li>
+<li><strong>Meaning</strong>: allows the hardware control <strong><code>LowPwrAllowRequestHW</code> to enter Low Power Mode</strong>.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What are <code>Staged Control Set 0-1</code> and <code>Active Control Set</code>?</p>
+<p>Simply put, CMIS separates the settings into a &ldquo;staging area (Staged)&rdquo; and an &ldquo;active area (Active)&rdquo;.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" title="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-thumbnail="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" data-sub-html="<h2>6.2.3.3 Control Set Usage (Applying a Staged Control Set)</h2>"><img src="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" alt="/images/transceiver/xcver-intro-03/7e22c353-3082-494f-82a9-6b657e748880.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">6.2.3.3 Control Set Usage (Applying a Staged Control Set)</figcaption>
+            </figure>
+    </div>
+</div>
+<ul>
+<li>What is <code>Staged Control Set 0-1</code>?
+<ul>
+<li>The host fills in the parameters it wants to change here (e.g. AppSel code, lane control …).</li>
+<li>Changes here don&rsquo;t take effect immediately. They are only copied to the Active set after all parameters are set and applied.</li>
+</ul>
+</li>
+<li>Staged Control Set 0 vs. Set 1?
+<ul>
+<li>The CMIS document defines two staging areas for settings.</li>
+<li><code>Set0</code> is the main one; <code>Set1</code> is optional (some transceivers may not support it…).</li>
+</ul>
+</li>
+<li>What is <code>Active Control Set</code>?
+<ul>
+<li>These are the settings the module is actually running right now, i.e. its real operating parameters.</li>
+<li>The host <strong>cannot</strong> modify these values directly.</li>
+<li>The only way is an Apply command, which makes the module copy from Staged to Active by itself.</li>
+</ul>
+</li>
+<li>What is <code>Provisioning</code>?
+<ul>
+<li>This is a <strong>&ldquo;software-level&rdquo;</strong> action, focused on <strong>validation</strong> and <strong>copying</strong>.</li>
+<li><strong>Definition</strong>: the host triggers the module to check whether the settings in the <strong>Staged Control Set</strong> (draft area) are valid. If they are, the module copies them to the <strong>Active Control Set</strong> (live area).</li>
+<li><strong>When it happens</strong>: corresponds to <strong>Step 15 (ApplyDPInit)</strong> through <strong>Step 17 (ConfigStatus)</strong> in the init flow.</li>
+</ul>
+</li>
+<li>What is <code>Commissioning</code>?
+<ul>
+<li>This is a <strong>&ldquo;hardware-level&rdquo;</strong> action, focused on <strong>committing to hardware</strong>.</li>
+<li><strong>Definition</strong>: the module actually applies the settings in the <strong>Active Control Set</strong> to the physical hardware, so the hardware&rsquo;s real behavior matches the register settings.</li>
+<li><strong>When it happens</strong>:
+<ul>
+<li>Usually happens automatically right after Provisioning (if <code>SteppedConfigOnly=0</code>).</li>
+<li>Corresponds to <strong>Step 19 ~ Step 20</strong> in the init flow (when the Data Path enters the <code>DPInit</code> state and finally clears <code>DPInitPending</code>, i.e. the state just before the Data Path becomes <code>DPInitialized</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+    </div>
+</div>
+<h3 id="step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr"><a href="#step3-module-sets-modulestatechangedflag-on-entry-into-modulelowpwr" class="header-mark" aria-labelledby="loveit-heading-5d505657d2e94e6e8128a4d537a0cb812fbcb6856c7107f0f846a9aaf66c6d8f"></a><span id="loveit-heading-5d505657d2e94e6e8128a4d537a0cb812fbcb6856c7107f0f846a9aaf66c6d8f">Step3: Module sets <code>ModuleStateChangedFlag</code> on entry into <strong>ModuleLowPwr</strong></span></h3>
+<blockquote>
+<p>After the module confirms it has entered Low Power Mode, it changes the flag.</p>
+<p><br>
+See Table 8-9 Module Flags:</p>
+<p><code>ModuleStateChangedFlag</code> (page 00h, Byte 8, bit 0).</p>
+<p><br>
+The module is now in the <code>M=MgmtInit -&gt; M=ModuleLowPwr, D=DPDeactivated</code> state.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: after detecting module presence, waits for an interrupt assertion (flag).</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: enters Low Power Mode.</li>
+<li><strong>Meaning</strong>: changes the flag to notify the host, matching the host behavior &ldquo;waits for Interrupt assertion&rdquo;.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>For how <code>ModuleStateChangedFlag</code> changes, see the table below:</p>
+<ul>
+<li><code>ModuleFault</code>, <code>ModuleLowPwr</code>, and <code>ModuleReady</code> set <code>ModuleStateChangedFlag = 1</code>.</li>
+<li>When the flag is asserted, the host knows the ModuleState has changed.</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" title="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-thumbnail="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" data-sub-html="<h2>State Change Indication</h2>"><img src="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" alt="/images/transceiver/xcver-intro-03/5e1e294a-d4bb-4563-a2e7-b87fff98440b.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">State Change Indication</figcaption>
+            </figure>
+    </div>
+</div></div>
+    </div>
+</div>
+<h3 id="step4-host-detects-assertion-of-interrupt-and--reads-all-flag"><a href="#step4-host-detects-assertion-of-interrupt-and--reads-all-flag" class="header-mark" aria-labelledby="loveit-heading-02ddb4f2df4367f4e4e8142add367671970aa9bedfd38b75fe2fab31e5b0933e"></a><span id="loveit-heading-02ddb4f2df4367f4e4e8142add367671970aa9bedfd38b75fe2fab31e5b0933e">Step4: Host detects assertion of Interrupt and  reads all Flag…</span></h3>
+<blockquote>
+<p>Detects the interrupt signal from the module (assertion of Interrupt).</p>
+</blockquote>
+<ul>
+<li>
+<p>Host side</p>
+<ul>
+<li><strong>Action 1</strong>: the host reads all flag registers</li>
+<li><strong>Action 2</strong>: and deasserts the interrupt by setting <code>ModuleStateChangedFlag</code> (page 00h, Byte 8, bit 0) to <code>0b</code>.</li>
+<li><strong>Meaning</strong>: confirms the module behaves as expected and moves on to the next stage.</li>
+</ul>
+</li>
+<li>
+<p>Module side</p>
+<ul>
+<li><strong>Action</strong>: none (passively responds to I2C reads).</li>
+<li><strong>Meaning</strong>: waits for the host to read the power info.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step5-host-reads-module-power-requirements"><a href="#step5-host-reads-module-power-requirements" class="header-mark" aria-labelledby="loveit-heading-9aee14c364c88215593055bdd7d1287a0cedaf148025d197b4717cfd1e31c69f"></a><span id="loveit-heading-9aee14c364c88215593055bdd7d1287a0cedaf148025d197b4717cfd1e31c69f">Step5: Host reads module power requirements</span></h3>
+<blockquote>
+<p>Reads the module&rsquo;s power requirements.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: reads Page 00h, Byte 200 (ModulePowerClass).</li>
+<li><strong>Meaning</strong>: checks how many watts this module needs (e.g. Class 7 = 14W) and compares it with what the switch can supply.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: none (passively responds to I2C reads).</li>
+<li><strong>Meaning</strong>: waits for the host to read the power info.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><strong>Where is <code>ModuleStateChangedFlag</code> read?</strong></p>
+<p>It is at <strong>Page 00h, Byte 8, Bit 0</strong> (Module Flags, see Table 8-9). When ModuleState changes to
+<code>ModuleLowPwr</code> / <code>ModuleReady</code> / <code>ModuleFault</code>, the module sets this bit to 1 and (in the spec model)
+pulls <code>IntL</code> low to notify the host.</p>
+<p>How the host reads this flag depends on the NOS: the spec model is &ldquo;read the flag after receiving the interrupt&rdquo;; SONiC <code>xcvrd</code>
+instead polls ModuleState (Page 00h Byte 3) periodically to tell whether the state has moved forward,
+rather than relying on the interrupt and this flag.</p>
+</div>
+    </div>
+</div>
+<h3 id="step6-host-writes-ffh-due-to-prevent-automatic"><a href="#step6-host-writes-ffh-due-to-prevent-automatic" class="header-mark" aria-labelledby="loveit-heading-b22d84370a5e9df0949254e8d26a49790587dbb5d7492396101786a6f7e0bb19"></a><span id="loveit-heading-b22d84370a5e9df0949254e8d26a49790587dbb5d7492396101786a6f7e0bb19">Step6: Host writes FFh due to prevent automatic…</span></h3>
+<blockquote>
+<p>The host writes <code>FFh</code> to the related registers, so the Data Path won&rsquo;t initialize automatically once the module is <code>ModuleReady</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action 1</strong>: Writes <code>FFh</code> to the <code>DPDeinit</code> register (Page 10h, Byte 128).</li>
+<li><strong>Action 2</strong>: Writes <code>FFh</code> into the <code>OutputDisableTx</code> register (Page 10h, Byte 130).</li>
+<li><strong>Meaning</strong>: the host first fills the module&rsquo;s <code>DPDeinit</code> (force data path reset) and <code>OutputDisableTx</code> (force laser off) with all <code>1</code>s (FFh) to restrict the module. Once the module is <code>ModuleReady</code>, the Data Path is initialized automatically, and when the Data Path reaches <code>DPInitialized</code>, the Data Path activation flow starts automatically, so the Tx state has to be locked down first.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write and updates the control registers.</li>
+<li><strong>Meaning</strong>: keeps the Data Path off and the laser dark.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><strong>About <code>OutputDisableTx</code> (Page 10h, Byte 130), confirmed against CMIS 5.3 Table 8-69:</strong></p>
+<ul>
+<li>It is at <strong>Byte 130 (0x82)</strong>, and each bit maps to <strong>one media lane</strong> (bit0 = media lane 1 … bit7 = media lane 8).</li>
+<li><code>0b</code> = Tx output on for that media lane; <code>1b</code> = off.</li>
+<li><strong>Key point: only the bits for media lanes that actually exist are meaningful.</strong> High bits beyond <code>media_lane_count</code> are don&rsquo;t-care, and different firmware may fill them with 0 or 1.</li>
+</ul>
+<p>Example: a coherent 800G ZR (media_lane_count = 1) reads <code>0xFE</code>, which looks like 7 lanes are disabled,
+but actually only bit0 (the only real media lane) = 0 matters, meaning Tx is on. Bits 1-7 map to lanes that don&rsquo;t exist and can be ignored.
+When checking whether Tx is disabled, always look at <code>media_lane_count</code> first and only check the lanes that exist.</p>
+</div>
+    </div>
+</div>
+<h3 id="step7-clears-lowpwrallowrequesthw-bit"><a href="#step7-clears-lowpwrallowrequesthw-bit" class="header-mark" aria-labelledby="loveit-heading-756d6395f66f0384743dc3c39cffc3f1c9afb45c30a2b1383b4aa3a5213a545f"></a><span id="loveit-heading-756d6395f66f0384743dc3c39cffc3f1c9afb45c30a2b1383b4aa3a5213a545f">Step7: clears LowPwrAllowRequestHW bit…</span></h3>
+<blockquote>
+<p>At this point <code>M=ModuleLowPwr</code>, <code>D=DPDeactivated</code>, and the host has its safeguards in place.</p>
+<p><br>
+This prevents the module, once <code>ModuleReady</code>,</p>
+<p>from initializing the Data Path on its own and eventually turning it on, which would make the flow uncontrolled.</p>
+<p>This shows the host is in charge of the module. With these safeguards in place, the host releases its power lock on the module, i.e. the <code>LowPwrAllowRequestHW</code> signal.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: <strong>Clears the <code>LowPwrAllowRequestHW</code> bit</strong> (sets Page 00h, Byte 26, Bit 6 to <code>0</code>).</li>
+<li><strong>Meaning</strong>: forces the module to ignore the hardware <code>LowPwrRequestHW</code> signal and go straight to High Power Mode.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write; <code>LowPwrAllowRequestHW</code> becomes 0.</li>
+<li><strong>Meaning</strong>: updates its own register state.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p><code>LowPwrAllowRequestHW</code></p>
+<ul>
+<li><code>0b</code>: Module ignores the LowPwrRequestHW signal</li>
+<li><strong><code>1b</code></strong>: Module evaluates the LowPwrRequestHW signal (<strong>default</strong>)</li>
+</ul></div>
+    </div>
+</div>
+<h3 id="step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup"><a href="#step8-module-sees-lowpwrs-become-false-and-transitions-to-modulepwrup" class="header-mark" aria-labelledby="loveit-heading-79a65caf2d03cc8cfa27e3d593bd7a6368708ec963f6e17b853c20039cc42917"></a><span id="loveit-heading-79a65caf2d03cc8cfa27e3d593bd7a6368708ec963f6e17b853c20039cc42917">Step8: Module sees <code>LowPwrS</code> become <code>FALSE</code> and transitions to <code>ModulePwrUp</code>.</span></h3>
+<blockquote>
+<p>Because the host released its power control over the module in Step 7, the module detects that its operating mode has changed.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for an interrupt assertion indicating the module has finished the High Power Mode flow.</li>
+<li><strong>Meaning</strong>: waits for the module to enter ModuleReady.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: the logic circuit detects that <strong>LowPwrS</strong> has become <strong>FALSE</strong>.</li>
+<li><strong>Meaning</strong>: the module switches its state from <code>ModuleLowPwr</code> (001b) to <strong><code>ModulePwrUp</code> (010b)</strong>.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What is <code>LowPwrS</code>?</p>
+<p><code>LowPwrS</code> is not an external pin. It is a <strong>module-internal logic signal</strong>.</p>
+<p>The CMIS spec defines a logic gate that determines this signal. This formula explains how Step 7 and Step 8 are connected:</p>
+<blockquote>
+<p>Reference: <strong>6.3.2.2 Module State Machine for Paged Memory Modules</strong></p>
+</blockquote>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" title="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-thumbnail="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" data-sub-html="<h2>Table 6-12 LowPwrS transition signal truth table</h2>"><img src="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" alt="/images/transceiver/xcver-intro-03/e7439430-0fd3-43dd-af9b-a10d90e8d307.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-12 LowPwrS transition signal truth table</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Before Step 7,</p>
+<p>because the module initialization (Step 2) set its registers to <code>LowPwrAllowRequestHW=1,LowPwrRequestSW=0</code>:</p>
+<p><code>LowPwrRequestHW</code> (hardware pin) = <strong>1,</strong></p>
+<p><code>LowPwrAllowRequestHW</code> (software bit, Page 00h Byte 26: bit 6) = <strong>1</strong></p>
+<p><code>LowPwrRequestSW</code> (software bit, Page 00h Byte 26: bit 4) = <strong>0</strong></p>
+<p>so <strong>LowPwrS = True</strong>.</p>
+<p>But after Step 7, because the host set the module&rsquo;s <code>LowPwrAllowRequestHW=0</code> bit,</p>
+<p><code>LowPwrRequestHW</code> (hardware pin) = <strong>1,</strong></p>
+<p><code>LowPwrAllowRequestHW</code> (software bit, Page 00h Byte 26: bit 6) = <strong>0</strong></p>
+<p><code>LowPwrRequestSW</code> (software bit, Page 00h Byte 26: bit 4) = <strong>0</strong></p>
+<p>so <strong>LowPwrS = False</strong>.</p>
+</div>
+    </div>
+</div>
+<h3 id="step9-module-powers-up-to-high-power-mode"><a href="#step9-module-powers-up-to-high-power-mode" class="header-mark" aria-labelledby="loveit-heading-2631acccddc4a40c2dd1ac486df5a7d76eb9c2e1277f50d4745e9a42f6d41671"></a><span id="loveit-heading-2631acccddc4a40c2dd1ac486df5a7d76eb9c2e1277f50d4745e9a42f6d41671">Step9: Module powers up to High Power Mode.</span></h3>
+<blockquote>
+<p>Powering up; the Data Path stays <code>DPDeactivated</code>.</p>
+<p><br>
+The module is now in the <code>M=ModuleLowPwr -&gt; M=ModulePwrUp, D=DPDeactivated</code> state.</p>
+</blockquote>
+<ul>
+<li>
+<p>Host side</p>
+<ul>
+<li><strong>Action</strong>: waits for an interrupt assertion indicating the module has finished the High Power Mode flow.</li>
+<li><strong>Meaning</strong>: waits for the module to enter ModuleReady.</li>
+</ul>
+</li>
+<li>
+<p>Module side</p>
+<ul>
+<li><strong>Action</strong>: in <strong><code>ModulePwrUp</code></strong>, powers the high-power components (such as the DSP, the laser driver / CDR, and the main MCU core).</li>
+<li><strong>Meaning</strong>: runs self-test, calibration, and similar procedures.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step10-module-sets-modulestatechangedflag-on-entry-into-moduleready"><a href="#step10-module-sets-modulestatechangedflag-on-entry-into-moduleready" class="header-mark" aria-labelledby="loveit-heading-84f7e034e3ac9d642f578e860def0dd0e76201def8dfa7535a439beb59f96806"></a><span id="loveit-heading-84f7e034e3ac9d642f578e860def0dd0e76201def8dfa7535a439beb59f96806">Step10: Module sets <code>ModuleStateChangedFlag</code> on entry into <code>ModuleReady</code>.</span></h3>
+<blockquote>
+<p>The state goes from <code>ModulePwrUp -&gt; ModuleReady</code>,</p>
+<p>and the Data Path stays <code>DPDeactivated</code>.</p>
+<p><br>
+The module is now in the <code>M=ModulePwrUp -&gt; M=ModuleReady, D=DPDeactivated</code> state.</p>
+</blockquote>
+<ul>
+<li>
+<p>Host side</p>
+<ul>
+<li><strong>Action</strong>: waits for an interrupt assertion indicating the module has finished the High Power Mode flow.</li>
+<li><strong>Meaning</strong>: waits for the module to enter ModuleReady.</li>
+</ul>
+</li>
+<li>
+<p>Module side</p>
+<ul>
+<li><strong>Action 1</strong>: changes bits 3-1 of register Page 00h, Byte 3 to <strong><code>ModuleReady</code> (011b)</strong>.</li>
+<li><strong>Action 2</strong>: sets <strong>Page 00h, Byte 8, Bit 0</strong> (<code>ModuleStateChangedFlag</code>) to <code>1</code>.</li>
+<li><strong>Action 3</strong>: pulls the external hardware signal <strong><code>IntL</code></strong> (Interrupt Low) low.</li>
+<li><strong>Meaning</strong>: being <strong><code>ModuleReady</code></strong> tells the host it can start Stage 3 (Application Configuration).</li>
+</ul>
+</li>
+</ul>
+<p>\</p>
+<h2 id="stage-3-application-configuration"><a href="#stage-3-application-configuration" class="header-mark" aria-labelledby="loveit-heading-545bdb4d008a0d25e56c67f14e1816642970c3cbd98f134f54b6446c81aee6fa"></a><span id="loveit-heading-545bdb4d008a0d25e56c67f14e1816642970c3cbd98f134f54b6446c81aee6fa"><strong>Stage 3</strong>: <strong>Application Configuration</strong></span></h2>
+<h3 id="step11-host-detects-assertion-of-interrupt"><a href="#step11-host-detects-assertion-of-interrupt" class="header-mark" aria-labelledby="loveit-heading-b7c0b019a714f1171e509d94c9250d1b6026dd938adce51aa682ff0f1bab9bbd"></a><span id="loveit-heading-b7c0b019a714f1171e509d94c9250d1b6026dd938adce51aa682ff0f1bab9bbd">Step11: Host detects assertion of Interrupt…</span></h3>
+<blockquote>
+<p>After Stage 2 ends, the state is <code>M=ModuleReady, D=DPDeactivated</code>,</p>
+<p>and because the module is <strong><code>ModuleReady</code></strong>, it sends an interrupt to the host.</p>
+<p>Once the host receives the interrupt, it starts applying the application.</p>
+</blockquote>
+<ul>
+<li>
+<p>Host side</p>
+<ul>
+<li><strong>Action</strong>: the host receives the interrupt assertion, meaning the module has finished the High Power Mode flow.</li>
+<li><strong>Meaning</strong>: the module has entered ModuleReady, so the host can move on to the next step.</li>
+</ul>
+</li>
+<li>
+<p>Module side</p>
+<ul>
+<li><strong>Action</strong>: passively responds to I2C reads.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step12-host-reads-application-advertising-registers"><a href="#step12-host-reads-application-advertising-registers" class="header-mark" aria-labelledby="loveit-heading-5729b28f8a910b26309a7d0cee80ec8431c673fad773c4763818b87ad61a8821"></a><span id="loveit-heading-5729b28f8a910b26309a7d0cee80ec8431c673fad773c4763818b87ad61a8821">Step12: Host reads Application advertising registers</span></h3>
+<blockquote>
+<p>Reads the list of rates the module supports.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action 1</strong>: reads Lower Memory (Page 00h), Byte 85 to check <code>MediaType</code>.</li>
+<li><strong>Action 2</strong>: reads Lower Memory (Page 00h), Bytes 86-117 to check <code>AppSel 1-8</code>.</li>
+<li><strong>Action 3</strong>: reads the Additional Application Descriptor Registers (Page 01h), Bytes 223-250 to check <code>AppSel 9-15</code>.</li>
+<li><strong>Meaning</strong>: <code>MediaType</code> tells you what kind of transceiver media it is, such as MMF, SMF, AEC…; <code>AppSel</code> tells you the module&rsquo;s application configurations, such as 800GAUI-8, 400GAUI-4, and so on…</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li>Action: passively responds to I2C reads.</li>
+<li>Meaning: provides its list of supported capabilities to the host.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>When reading <code>AppSel</code> over I2C, a big part of it requires cross-referencing another document:</p>
+<p>for example, what the codes for <code>HostInterfaceIDApp</code> and <code>MediaInterfaceID</code> mean.</p>
+<p>For example, <code>HostInterfaceID=11h</code>, <code>MediaInterfaceID=1Ch</code> map to <code>400GAUI-8 C2M</code>, <strong><code>400GBASE-DR4</code></strong>.</p>
+<blockquote>
+<p>SFF-8024</p>
+<ul>
+<li>SFF Module Management Reference Code Tables, SNIA: SFF TA TWG (Storage Networking Industry Association: Small-Form-Factor Technology Affiliate Technical Working Group)</li>
+</ul>
+</blockquote>
+<p>For more examples, see CMIS Appendix C: Examples of Application Advertisements.</p>
+<p>SONiC actually has a matching script that handles this: <code>sff-8024.py</code> translates this information into the English descriptions you see in the <code>show int trans eeprom</code> command.</p>
+<p>Note: if you see a <code>HostInterfaceID = FFh</code>, it means that is the last <code>AppSel</code>.</p>
+</div>
+    </div>
+</div>
+<h3 id="step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0"><a href="#step13-host-writes-desired-appsel-code-into-applicable-data-path-configuration-control-registers-in-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-cd2cc36c718683e525e5a29d8811887171880eaabc498d4fd633b95e497d5d50"></a><span id="loveit-heading-cd2cc36c718683e525e5a29d8811887171880eaabc498d4fd633b95e497d5d50">Step13: Host writes desired AppSel code into applicable Data Path Configuration Control registers in Staged Control Set 0</span></h3>
+<blockquote>
+<p>The host goes through the module&rsquo;s full list of supported rates and picks a suitable application to apply.</p>
+<p>Usually AppSel 1 is the default.</p>
+<p><br>
+Writes the AppSel data into <code>Staged Control Set 0</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: writes the chosen AppSel code <code>AppSelCodeLane</code> to (Page 10h), Bytes 145-152.</li>
+<li>\</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write and updates the registers in <strong>Page 10h</strong>.</li>
+<li><strong>Meaning</strong>: it is only written to the register for now and not active yet, because this is <code>Staged Control Set 0</code>.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What is <code>AppSelCodeLane</code>?</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" title="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-thumbnail="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" data-sub-html="<h2>Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" alt="/images/transceiver/xcver-intro-03/d2fb9be7-5989-4086-abeb-6dd8f75270c1.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-72 Staged Control Set 0, Data Path Configuration (Page 10h)</figcaption>
+            </figure>
+    </div>
+</div></div>
+    </div>
+</div>
+<h3 id="step14-host-configures-and-enables-host-transmitters"><a href="#step14-host-configures-and-enables-host-transmitters" class="header-mark" aria-labelledby="loveit-heading-09c0896a6874f659562616111cc3c833e049df72fb73f060c018ac08e4e1b62b"></a><span id="loveit-heading-09c0896a6874f659562616111cc3c833e049df72fb73f060c018ac08e4e1b62b">Step14: Host configures and enables host transmitters…</span></h3>
+<blockquote>
+<p>Turns on the host Tx signal, i.e. the SerDes (Serializer/Deserializer) itself.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action 1</strong>: the switch NOS sends commands to the switch ASIC through SAI/SDK.</li>
+<li><strong>Action 2</strong>: the ASIC SerDes is set to the target rate (e.g., 50G PAM4 per lane).</li>
+<li><strong>Action 3</strong>: the ASIC starts sending high-speed electrical signals to the module (Electrical Tx Enable).</li>
+<li><strong>Meaning</strong>: establishes the physical signal so the receiver on the module side (Rx CDR, Clock and Data Recovery) can lock onto the clock.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: the physical layer (Host Electrical Interface) receives the high-speed signal from the switch.</li>
+<li><strong>Meaning</strong>: the module&rsquo;s CDR circuit tries to lock onto this input signal.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step15-host-write-a-1-to-the-bits-in-the-applydpinit-register"><a href="#step15-host-write-a-1-to-the-bits-in-the-applydpinit-register" class="header-mark" aria-labelledby="loveit-heading-203104352a325fff138f953c6c9ce5e14519789b2670a2144e5019b63955b28f"></a><span id="loveit-heading-203104352a325fff138f953c6c9ce5e14519789b2670a2144e5019b63955b28f">Step15: Host write a 1 to the bits in the ApplyDPInit register…</span></h3>
+<blockquote>
+<p>From Step 13 (host sets the desired AppSel) → Step 14 (host turns on SerDes).</p>
+<p>Step 15 now works like a &ldquo;commit config&rdquo;,</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action 1</strong>: does a single write to Page 10h, Byte 143 (ApplyDPInitLane).
+<ul>
+<li>To enable Lanes 1~8: write 0xFF (1111 1111b).</li>
+<li>To enable Lanes 1~4: write 0x0F (0000 1111b). (Lanes 5-8 are 0, i.e. masked.)</li>
+</ul>
+</li>
+<li><strong>Meaning</strong>: writing 0 skips lanes that don&rsquo;t need to be configured, making sure only the intended target lanes are enabled.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write and updates the registers in <strong>Page 10h</strong>.</li>
+<li><strong>Meaning</strong>: the configuration of Staged Control Set 0 isn&rsquo;t finished yet.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What is <code>ApplyDPInitLane</code>?</p>
+<p>Writing <code>1b</code> triggers the <strong>Provision procedure</strong> for the corresponding lane.</p>
+<p>It is tied to <code>ConfigStatusLane</code>;</p>
+<p>because the settings are currently written in Staged Control Set 0, waiting to be applied to the Active Control Set.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" title="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-thumbnail="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" data-sub-html="<h2>Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" alt="/images/transceiver/xcver-intro-03/046b8ba4-df0a-43a9-9aba-53771e435f02.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-70 Staged Control Set 0, Apply Triggers (Page 10h)</figcaption>
+            </figure>
+    </div>
+</div>
+<p>What is a <code>Single Write</code>?</p>
+<p>It emphasizes that all lanes must be applied in sync. For example, to enable Lanes 1-8:</p>
+<ul>
+<li>The wrong way
+<ul>
+<li>The host writes Bit 0 (Lane 1), then Bit 1 (Lane 2)&hellip; in 8 separate writes.</li>
+<li>Lane 1 wakes up first … one by one … Lane 8 wakes up last. For a signal that needs 8 lanes bonded together, this causes <strong>skew (timing offset)</strong>.</li>
+</ul>
+</li>
+<li>The right way (Single Write)
+<ul>
+<li>The host sends one byte (<code>0xFF</code>).</li>
+<li>The module receives the command in the same CPU clock cycle.</li>
+<li>All 8 lanes start initializing <strong>at the same time</strong>.</li>
+</ul>
+</li>
+</ul>
+</div>
+    </div>
+</div>
+<h3 id="step16-module-validates-the-configuration-requested-in-staged-control-set-0"><a href="#step16-module-validates-the-configuration-requested-in-staged-control-set-0" class="header-mark" aria-labelledby="loveit-heading-a6ef425de70780413fa418d5c318c33a13d4c63af17ae067cca5b6d431d9db7f"></a><span id="loveit-heading-a6ef425de70780413fa418d5c318c33a13d4c63af17ae067cca5b6d431d9db7f">Step16: Module validates the configuration requested in Staged Control Set 0…</span></h3>
+<blockquote>
+<p>The module&rsquo;s internal &ldquo;Provisioning&rdquo; process checks that the Staged Control Set is well-formed and takes effect.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the module to finish the Provisioning flow.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action 1</strong>: checks the validity of the Staged Control Set 0 parameters (Validity Check).</li>
+<li><strong>Action 2</strong>: updates <code>DPInitPending</code> to <code>1b</code> (Page 11h, Byte 235).</li>
+<li><strong>Action 3</strong>: updates ConfigStatusLane to <code>ConfigSuccess, 1h</code> (Page 11h, Bytes 202-205).</li>
+<li><strong>Meaning</strong>: if the validity check fails, ConfigStatusLane is updated to <code>ConfigRejected, 2h</code>, and the Active Set stays as it was.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><ul>
+<li><code>ConfigStatusLane</code></li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" title="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-thumbnail="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" data-sub-html="<h2>Table 8-90 Configuration Command Status registers (Page 11h)</h2>"><img src="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" alt="/images/transceiver/xcver-intro-03/6e2b37a6-0538-43ff-8913-0650476fc1a7.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-90 Configuration Command Status registers (Page 11h)</figcaption>
+            </figure>
+    </div>
+</div>
+<ul>
+<li>What is <code>DPInitPending</code>?</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" title="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-thumbnail="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" data-sub-html="<h2>Table 8-96 Data Path Conditions (Page 11h)</h2>"><img src="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" alt="/images/transceiver/xcver-intro-03/78cc3c89-3a48-4869-afe3-58b7de4e941b.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-96 Data Path Conditions (Page 11h)</figcaption>
+            </figure>
+    </div>
+</div>
+<ul>
+<li><code>0b</code>(Not Pending)
+<ul>
+<li><strong>Explanation</strong>: module initialization is done, and the hardware and registers are now in sync.</li>
+<li><strong>When it happens</strong>: when the module actually finishes initializing the Data Path (i.e. at the end of <strong>Step 20</strong>), it automatically clears this bit to <code>0</code>.</li>
+</ul>
+</li>
+<li><code>1b</code>(Pending)
+<ul>
+<li><strong>Explanation</strong>: the contents of the Active Control Set (registers) are already up to date, but the <strong>hardware configuration (the actual module)</strong> hasn&rsquo;t caught up yet and may still be running the old settings.</li>
+<li><strong>When it happens</strong>: once <strong>Step 15</strong> (ApplyDPInit) successfully triggers the Provisioning procedure, the module immediately sets this bit to <code>1</code>.</li>
+</ul>
+</li>
+</ul>
+</div>
+    </div>
+</div>
+<h3 id="step17-host-reads-the-configstatus-fields-to-confirm-"><a href="#step17-host-reads-the-configstatus-fields-to-confirm-" class="header-mark" aria-labelledby="loveit-heading-9b6b9715be535be559b06909451a991bb096e860697114a666f362e614b40a4e"></a><span id="loveit-heading-9b6b9715be535be559b06909451a991bb096e860697114a666f362e614b40a4e">Step17: Host reads the ConfigStatus fields to confirm &hellip;</span></h3>
+<blockquote>
+<p>The host reads the provisioning result to see whether the intended settings were successfully applied to the Active Control Set.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: reads <strong>Page 11h, Bytes 202-205</strong> (<code>ConfigStatusLane</code>).</li>
+<li><strong>Meaning</strong>: checks the provisioning result for <code>ConfigSuccess</code>.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: passively responds to I2C reads.</li>
+<li><strong>Meaning</strong>: reports the result of validating Staged Control Set 0 and applying it to the Active Control Set.</li>
+</ul>
+</li>
+</ul>
+<p>\</p>
+<h2 id="stage-4-data-path-activation"><a href="#stage-4-data-path-activation" class="header-mark" aria-labelledby="loveit-heading-16db93d016db5f9ccfc4a3d8c7e25611e23f19335f9a4a7970b88f04309dc82f"></a><span id="loveit-heading-16db93d016db5f9ccfc4a3d8c7e25611e23f19335f9a4a7970b88f04309dc82f"><strong>Stage 4</strong>: <strong>Data Path Activation</strong></span></h2>
+<h3 id="step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits"><a href="#step18-host-requests-initialization-of-the-newly-configured-data-path--clearing-the-dpdeinit-bits" class="header-mark" aria-labelledby="loveit-heading-3abeb84e57509e6e114f752d18132da030fbf0f584e11246a02f8d79ff8de10b"></a><span id="loveit-heading-3abeb84e57509e6e114f752d18132da030fbf0f584e11246a02f8d79ff8de10b">Step18: Host requests initialization of the newly configured Data Path … clearing the <strong><code>DPDeinit</code></strong> bits…</span></h3>
+<blockquote>
+<p>Back in <strong>Stage 2 (Step 6)</strong>,</p>
+<p>to prevent the Data Path from auto-initializing to <code>DPInitialized</code> and sending out Tx signals once the module is <code>ModuleReady</code>, the host deliberately set <code>DPDeinit</code> to <code>1</code> (force lock).</p>
+<p><br>
+Now Stage 3 (Steps 11-17) is done. The <code>Data Path</code> settings have been configured in <code>Staged Control Set 0</code>, and <code>ConfigStatusLane</code> is confirmed as <code>ConfigSuccess</code>. That means the host&rsquo;s intended application is now in the <code>Active Control Set</code>, so the module&rsquo;s actual <code>Data Path</code> behavior matches what the host expects.</p>
+<p><br>
+Finally, the host clears the <strong><code>DPDeinit</code></strong> lock, letting the module enter <code>DPInitialized</code> and load the host&rsquo;s intended <code>Data Path</code> configuration.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: clears the corresponding bits of <strong>Page 10h, Byte 128</strong> (<code>DPDeinitLane</code>, Data Path Control) to <strong><code>0</code></strong>.</li>
+<li><strong>Meaning</strong>: the host has finished setting up the Data Path, so it unlocks the Data Path.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write and updates the <code>DPDeinitLane</code> register (<strong>Page 10h</strong>, Byte 128).</li>
+<li><strong>Meaning</strong>: unlocks the Data Path.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit"><a href="#step19-module-sees-dpdeinits-transition-signal-is-false-and-transitions-the-data-path-state-to-dpinit" class="header-mark" aria-labelledby="loveit-heading-edeeabd61bef70359b4494bd22f2e55d5c8cd8be877ab2d4ad9c1176b9ce567e"></a><span id="loveit-heading-edeeabd61bef70359b4494bd22f2e55d5c8cd8be877ab2d4ad9c1176b9ce567e">Step19: Module sees <code>DPDeinitS</code> transition signal is FALSE and transitions the Data Path state to <code>DPInit</code></span></h3>
+<blockquote>
+<p>Because an internal logic signal changed, the module&rsquo;s Data Path is about to start its initialization procedure.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: none.</li>
+<li><strong>Meaning</strong>: waits for the interrupt assertion after Data Path initialization completes.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: the Data Path state machine is about to (but hasn&rsquo;t yet) go from <code>DPDeactivated</code> to <code>DPInit</code>.</li>
+<li><strong>Meaning</strong>: the internal logic `DPDeinitS` turns FALSE (because the host unlocked <code>DPDeinitLane</code> in Step 18).</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What is <code>DPDeinitS</code>?</p>
+<p>It is not a physical pin, and not a value in a register either. It is a <strong>module-internal logic signal</strong>, the same kind of thing as <code>LowPwrS</code> in Stage 2 (Step 8).</p>
+<p>If <code>DPDeinitS</code> = <strong>1 (TRUE)</strong>: forces the data path off/reset (Deactivated).</p>
+<p>If <code>DPDeinitS</code> = <strong>0 (FALSE)</strong>: allows the data path to start initializing (Init). <strong>→ This is what we want</strong></p>
+<p><code>DPDeinitS</code> is FALSE only when all of the following are true:</p>
+<ul>
+<li>
+<p>The module state is <code>ModuleReady</code>.</p>
+</li>
+<li>
+<p>The module is in High Power Mode: <code>LowPwrS</code> = 0.</p>
+</li>
+<li>
+<p>The host has released the Data Path lock: <code>DPDeinitLane</code> = 0 (Page 10h, Byte 128).</p>
+<ul>
+<li>In Stage 2 (<strong>Step 6</strong>), the host set it to 1 ➔ <strong>locked</strong>.</li>
+<li>In Stage 4 (<strong>Step 18</strong>), the host set it to 0 ➔ <strong>unlocked!</strong></li>
+</ul>
+<p>\</p>
+</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" title="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-thumbnail="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" data-sub-html="<h2>Table 6-16 DPDeinitS transition signal truth table</h2>"><img src="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" alt="/images/transceiver/xcver-intro-03/1cc7e682-83a0-444e-8417-d29b2393df3c.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-16 DPDeinitS transition signal truth table</figcaption>
+            </figure>
+    </div>
+</div>
+</div>
+    </div>
+</div>
+<h3 id="step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits"><a href="#step20-module-initializes-the-data-path-and-clears-its-dpinitpending-bits" class="header-mark" aria-labelledby="loveit-heading-2f21789cc14947786ca767bca67093be14c7d33361f4aecc73a4654acd1fbc83"></a><span id="loveit-heading-2f21789cc14947786ca767bca67093be14c7d33361f4aecc73a4654acd1fbc83">Step20: Module initializes the Data Path and clears its DPInitPending bits.</span></h3>
+<blockquote>
+<p>The module runs its internal initialization procedure and updates the <code>DPInitPending</code> state.</p>
+<p><br>
+Since the <code>DPDeinit</code> lock was released in (<strong>Step 18</strong>), the state is now:</p>
+<p><code>M=ModuleReady, D=DPDeactivated -&gt; D=DPInit</code>, meaning it is in the initialization phase.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the interrupt assertion for Data Path initialization (<code>D=DPInitialized</code>).</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: clears <code>DPInitPending</code> to <code>0b</code> (Page 11h, Byte 235).</li>
+<li><strong>Meaning</strong>: when DPInitPending becomes 0, the Active Control Set parameters have actually been applied to the module&rsquo;s circuits.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized"><a href="#step21-once-the-data-path-is-initialized-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpinitialized" class="header-mark" aria-labelledby="loveit-heading-140e3918c1323ef407c3fccf8fb459ae8e20e93547e7436c1615abfdb3f9788f"></a><span id="loveit-heading-140e3918c1323ef407c3fccf8fb459ae8e20e93547e7436c1615abfdb3f9788f">Step21: Once the Data Path is initialized the module sets the DPStateChangedFlag bits, on entry into DPInitialized.</span></h3>
+<blockquote>
+<p><strong>After initialization finishes</strong>, the module enters the <code>DPInitialized</code> state.</p>
+<p>It also updates <code>DPStateChangedFlag</code> to tell the host the procedure is complete.</p>
+<p>So the state is now:</p>
+<p><code>M=ModuleReady, D=DPInit -&gt; D=DPInitialized</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the interrupt assertion for Data Path initialization (<code>D=DPInitialized</code>).</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: the module sets the corresponding lane bits of <strong><code>DPStateChangedFlag</code></strong> (Page 11h, Byte 134) to <code>1</code>.</li>
+<li><strong>Meaning</strong>: once it officially enters <code>DPInitialized</code>, <code>DPStateChangedFlag</code> has to be set to <code>1</code> because the state changed.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><ul>
+<li>This table details when <code>DPStateChangedFlag</code> gets asserted.</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" title="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-thumbnail="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" data-sub-html="<h2>Table 6-19 Data Path State Changed Flag behaviors</h2>"><img src="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" alt="/images/transceiver/xcver-intro-03/53473dbe-0048-45ec-b7eb-7e5458ee85d4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 6-19 Data Path State Changed Flag behaviors</figcaption>
+            </figure>
+    </div>
+</div>
+</div>
+    </div>
+</div>
+<h3 id="step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt"><a href="#step22-host-detects-assertion-of-interrupt-and-reads-all-flags-to-clear-the-interrupt" class="header-mark" aria-labelledby="loveit-heading-b861f0cb6ef6be65a1669e873e59a77f9a873645b8421c33d5d58c5cb9920b55"></a><span id="loveit-heading-b861f0cb6ef6be65a1669e873e59a77f9a873645b8421c33d5d58c5cb9920b55">Step22: Host detects assertion of Interrupt and reads all Flags to clear the interrupt.</span></h3>
+<blockquote>
+<p>Checks all current flag states and clears the interrupt.</p>
+<p>The host now sees the module has entered <code>DPInitialized</code>, so it clears the related interrupt and gets ready for the next stage (starting to enable Tx step by step).</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: the host receives the interrupt assertion and clears <code>DPStateChangedFlag</code>.</li>
+<li><strong>Meaning</strong>: the module has entered <code>DPInitialized</code>, so the host can move on to the next step.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action 1</strong>: passively responds to I2C reads of the flags.</li>
+<li><strong>Action 2</strong>: receives the I2C write and updates <code>DPStateChangedFlag</code> (<strong>Page 11h</strong>, Byte 134) to <code>0b</code>.</li>
+</ul>
+</li>
+</ul>
+<p>\</p>
+<h3 id="step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction"><a href="#step23-host-requests-activation-of-the-data-path--host-writes-the-new-contents-of-the-outputdisabletx-register-in-a-single-write-transaction" class="header-mark" aria-labelledby="loveit-heading-04fdf60c75e7c630fd15087c6979561b934562c2a375b50b49a7f35a14833fc1"></a><span id="loveit-heading-04fdf60c75e7c630fd15087c6979561b934562c2a375b50b49a7f35a14833fc1">Step23: Host requests activation of the Data Path … Host writes the new contents of the OutputDisableTx register in a single write transaction.</span></h3>
+<blockquote>
+<p>Before traffic can flow both ways, the host has to request Data Path activation by setting <code>0b</code>: clearing the <code>OutputDisableTx</code>.</p>
+<p><br>
+Recall that around Stage 2 (Step 6):</p>
+<p>to keep the module from automatically starting Data Path activation once the Data Path is <code>DPInitialized</code>, the host set <code>OutputDisableTx</code> to <code>FFh</code> in Step 6.</p>
+<p><br>
+Now that the host wants to enable the Data Path, it needs to clear this field to <code>0b</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: sets <code>OutputDisableTx</code> to <code>0b</code> (Page 10h, Byte 130).</li>
+<li><strong>Meaning</strong>: because the host wants to enable the Data Path, it releases the safety lock it set earlier.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: receives the I2C write; <code>OutputDisableTx</code> becomes 0.</li>
+<li><strong>Meaning</strong>: the host allows the module to run the Data Path activation procedure automatically.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>When working with the <code>OutputDisableTx</code> register, keep the following in mind:</p>
+<ul>
+<li>read-modify-write
+<ul>
+<li>Be especially careful with breakout configs, because some lanes may already be up and in service. For example, <code>OutputDisableTx = (1111 0000)b</code> means Lanes 1~4 are in use and Lanes 5~8 are off. If the host now wants to enable Lanes 5~8, it needs a &ldquo;read before write&rdquo; mechanism; otherwise the intended result <code>(0000 0000)b</code> might be written as <code>(0000 1111)b</code> by mistake, unexpectedly disabling Lanes 1~4.</li>
+</ul>
+</li>
+<li>single write transaction
+<ul>
+<li>The host must update the bits for all target lanes with <strong>a single I2C command</strong>.</li>
+</ul>
+</li>
+</ul></div>
+    </div>
+</div>
+<h3 id="step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon"><a href="#step24-module-sees-dpdeactivates-transition-signal-is-false-and-transitions-the-data-path-state-to-dptxturnon" class="header-mark" aria-labelledby="loveit-heading-e592908797811f50706055fae180b8d41979c951e1d4c9bb0a1f72bf32eceb86"></a><span id="loveit-heading-e592908797811f50706055fae180b8d41979c951e1d4c9bb0a1f72bf32eceb86">Step24: Module sees DPDeactivateS transition signal is FALSE and transitions the Data Path state to DPTxTurnOn.</span></h3>
+<blockquote>
+<p>An internal logic signal changes, and the Data Path is allowed to move to <code>DPTxTurnOn</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the interrupt assertion when the module finishes Data Path activation.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action</strong>: because the module&rsquo;s internal logic <code>DPDeactivateS</code> became FALSE, the Data Path moves to <code>DPTxTurnOn</code>.</li>
+</ul>
+</li>
+</ul>
+<div class="details admonition tip open">
+    <div class="details-summary admonition-title">
+        <svg class="icon admonition-icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M296.5 291.1C321 265.2 336 230.4 336 192 336 112.5 271.5 48 192 48S48 112.5 48 192c0 38.4 15 73.2 39.5 99.1 21.3 22.4 44.9 54 53.3 92.9l102.4 0c8.4-39 32-70.5 53.3-92.9zm34.8 33C307.7 349 288 379.4 288 413.7l0 18.3c0 44.2-35.8 80-80 80l-32 0c-44.2 0-80-35.8-80-80l0-18.3C96 379.4 76.3 349 52.7 324.1 20 289.7 0 243.2 0 192 0 86 86 0 192 0S384 86 384 192c0 51.2-20 97.7-52.7 132.1zM144 184c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-48.6 39.4-88 88-88 13.3 0 24 10.7 24 24s-10.7 24-24 24c-22.1 0-40 17.9-40 40z"/></svg>Tip<svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg>
+    </div>
+    <div class="details-content">
+        <div class="admonition-content"><p>What is <code>DPDeactivateS</code>?</p>
+<p>This is a <strong>module-internal logic signal</strong>.</p>
+<p>If <code>DPDeactivateS</code> = <strong>1 (TRUE)</strong>: it cannot fully start up (enter <code>DPTxTurnOn</code> or <code>DPActivated</code>).</p>
+<p>If <code>DPDeactivateS</code> = <strong>0 (FALSE)</strong>: allows the data path to be activated. <strong>→ This is what we want</strong></p>
+<p><code>DPDeactivateS</code> is defined so that if any one of these is TRUE, the Data Path cannot be activated:</p>
+<ul>
+<li><code>DPReDeinitS</code>: whether it is re-initializing.</li>
+<li><code>DPTxDisableT</code>: whether Tx has been disabled by the host</li>
+<li><code>DPTxForceSquelchT</code>: whether it is being <strong>force squelched</strong>.</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" title="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-thumbnail="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" data-sub-html="<h2>DPDeactivateS (DataPathDeactivateS)</h2>"><img src="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" alt="/images/transceiver/xcver-intro-03/b8b743fe-b88e-4fed-b15a-69245e4c93d1.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">DPDeactivateS (DataPathDeactivateS)</figcaption>
+            </figure>
+    </div>
+</div>
+<p>What is <code>DPTxForceSquelchT</code>?</p>
+<p>It is made of <code>OutputSquelchForceTx</code> bits 8~1, one per lane. This feature may be used in situations like these:</p>
+<ul>
+<li>The switch turns on Force Squelch
+<ul>
+<li>Switch A keeps its laser on, but enables <code>OutputSquelchForceTx</code>.</li>
+<li>Switch B still receives light (LOS = 0).</li>
+<li>But Switch B&rsquo;s CDR (Clock and Data Recovery circuit) can&rsquo;t lock onto the signal, which triggers <strong>LOL (Loss of Lock)</strong>.</li>
+<li>So Switch B knows the physical link is fine; the other side is just in &ldquo;fault/maintenance mode&rdquo;.</li>
+</ul>
+</li>
+<li>Laser thermal stability
+<ul>
+<li>This may be used in <strong>DWDM (Dense Wavelength Division Multiplexing)</strong> or <strong>coherent</strong> modules.</li>
+<li>With <strong>Squelch</strong>: current keeps flowing through the laser (it stays lit) without processing the signal, so the laser&rsquo;s temperature stays constant (thermal equilibrium).</li>
+</ul>
+</li>
+<li>When tuning DSP parameters
+<ul>
+<li>The host changes equalizer settings without sending out invalid signals while tuning.</li>
+</ul>
+</li>
+</ul>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" title="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-thumbnail="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" data-sub-html="<h2>Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</h2>"><img src="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" alt="/images/transceiver/xcver-intro-03/72ebe29d-d6d6-45dd-809b-0e4a26a9dcc4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Table 8-69 Lane-specific Direct Effect Control Fields (Page 10h)</figcaption>
+            </figure>
+    </div>
+</div>
+</div>
+    </div>
+</div>
+<h3 id="step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated"><a href="#step25-modules-enables-all-tx-outputs-for-the-data-path-being-activated" class="header-mark" aria-labelledby="loveit-heading-d0e6ac1970604b7d5cbe06a6ab1941c77d7bf0bc7803c6d3078ffd27e4b8cea3"></a><span id="loveit-heading-d0e6ac1970604b7d5cbe06a6ab1941c77d7bf0bc7803c6d3078ffd27e4b8cea3">Step25: Modules enables all Tx outputs for the Data Path being activated</span></h3>
+<blockquote>
+<p>This is the physical execution phase of the <strong>Tx Turn On</strong> process.</p>
+<p>The state now goes from <code>M=ModuleReady, D=DPInitialized → D=DPTxTurnOn</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the interrupt assertion when the module finishes Data Path activation.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action 1</strong>: the laser driver starts supplying bias current, and the TOSA (Transmitter Optical Sub-Assembly) starts emitting light.</li>
+<li><strong>Action 2</strong>: the module&rsquo;s internal APC (Automatic Power Control) loop starts running and waits for the laser temperature to stabilize.</li>
+<li><strong>Action 3</strong>: the optical signal comes out of the fiber port.</li>
+<li><strong>Meaning</strong>: the process of Tx turning <strong>fully on</strong>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated"><a href="#step26-once-the-data-path-is-activated-the-module-sets-the-dpstatechangedflag-bits-on-entry-into-dpactivated" class="header-mark" aria-labelledby="loveit-heading-17367cc014ef41d07bc7519b20ddd03c826cf8237785b9564d601627a0af55cc"></a><span id="loveit-heading-17367cc014ef41d07bc7519b20ddd03c826cf8237785b9564d601627a0af55cc">Step26: Once the Data Path is activated the module sets the DPStateChangedFlag bits, on entry into DPActivated</span></h3>
+<blockquote>
+<p>The state now goes from <code>M=ModuleReady, D=DPTxTurnOn → D=DPActivated</code>.</p>
+<p>This marks the Data Path officially entering operation (completion of DP activation).</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: waits for the interrupt assertion when the module finishes Data Path activation.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action 1</strong>: after all Data Path activation is done, officially enters <code>DPActivated</code>.</li>
+<li><strong>Action 2</strong>: records the DPActivated state in the <code>DPStateHostLane</code> register (<strong>Page 11h, Bytes 128-131</strong>).</li>
+<li><strong>Action 3</strong>: because it entered <code>DPActivated</code>, sets <strong><code>DPStateChangedFlag</code> to 1 and interrupts the host.</strong></li>
+<li><strong>Meaning</strong>: once the module finishes the actions above, the data path is <code>DPActivated</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="stage-5-carry-the-traffic"><a href="#stage-5-carry-the-traffic" class="header-mark" aria-labelledby="loveit-heading-cbff909666ff7e8a2b46a2c28f7a703966b4a3b7155ced7578f2ce48d2a4b66f"></a><span id="loveit-heading-cbff909666ff7e8a2b46a2c28f7a703966b4a3b7155ced7578f2ce48d2a4b66f">Stage 5: Carry the Traffic</span></h2>
+<h3 id="step27-host-detects-assertion-of-interrupt-"><a href="#step27-host-detects-assertion-of-interrupt-" class="header-mark" aria-labelledby="loveit-heading-7ed1a71ed57ae06a7c7c53dfa8e1ecb57be44adffe4f29a5a6be37579fce8c0a"></a><span id="loveit-heading-7ed1a71ed57ae06a7c7c53dfa8e1ecb57be44adffe4f29a5a6be37579fce8c0a">Step27: Host detects assertion of Interrupt …</span></h3>
+<blockquote>
+<p>The host reads the <strong><code>DPStateChangedFlag</code></strong> interrupt and sees the module has entered <code>DPActivated</code>.</p>
+</blockquote>
+<ul>
+<li>Host side
+<ul>
+<li><strong>Action</strong>: the host receives the interrupt assertion and clears <code>DPStateChangedFlag</code>.</li>
+<li><strong>Meaning</strong>: the module has entered <code>DPActivated</code>, so the host can move on to the next step.</li>
+</ul>
+</li>
+<li>Module side
+<ul>
+<li><strong>Action 1</strong>: passively responds to I2C reads of the flags.</li>
+<li><strong>Action 2</strong>: receives the I2C write and updates <code>DPStateChangedFlag</code> (<strong>Page 11h</strong>, Byte 134) to <code>0b</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="step28-host-uses-the-activated-data-path-to-carry-live-traffic"><a href="#step28-host-uses-the-activated-data-path-to-carry-live-traffic" class="header-mark" aria-labelledby="loveit-heading-93453554cd2d50bf795430999e7048e2295ccc0ccd754c3f20c98b0eac299771"></a><span id="loveit-heading-93453554cd2d50bf795430999e7048e2295ccc0ccd754c3f20c98b0eac299771">Step28: Host uses the activated Data Path to carry live traffic</span></h3>
+<blockquote>
+<p>The host uses the activated data path to carry live traffic</p>
+</blockquote>
+<h2 id="wrapping-up"><a href="#wrapping-up" class="header-mark" aria-labelledby="loveit-heading-291af88e384892152b0690a00a201e90cad9a0a5fd6caaa3876c09f9889e923c"></a><span id="loveit-heading-291af88e384892152b0690a00a201e90cad9a0a5fd6caaa3876c09f9889e923c">Wrapping Up</span></h2>
+<p>Once you understand the init flow above, the natural next question is: <strong>if a module is plugged in but the link won&rsquo;t come up, how do you know which step it&rsquo;s stuck on?</strong></p>
+<p>So~ I turned the CMIS state machine in this post into a read-only diagnostic tool. It reads the module EEPROM directly,
+checks things step by step in the same order (Identifier → ModuleState → ApSel → ConfigStatus → DataPath State →
+Tx/Rx signals…), and outputs a report of &ldquo;which step it&rsquo;s stuck on&rdquo;. For coherent / ZR modules, it also parses C-CMIS
+optical power, pre-FEC BER, OSNR / Q margin, laser frequency, and VDM alarm flags.</p>
+<blockquote>
+<p>Tool: <a href="https://github.com/seisokeii/xcver-eeprom-debug" target="_blank" rel="noopener noreferrer "><code>xcver-eeprom-debug</code></a></p>
+</blockquote>
+<blockquote>
+<p>I&rsquo;m pausing development on this tool for now, since I don&rsquo;t have that much time to work on it QQ</p>
+</blockquote>
+<p>Comparing &ldquo;how it should work per the spec&rdquo; with &ldquo;where the module is actually stuck&rdquo; is the fastest first step in troubleshooting no-linkup.</p>
+<p>Congrats on making it to the end. I genuinely admire you for reading all the way through ∑🍺😩</p>
+<p>OK, I know for network engineers this post is just 100% dry material&hellip; not that helpful XD But for me it&rsquo;s a record of the process, writing down stuff I&rsquo;ve worked on~</p>
+<p>If you want to become a transceiver master, I recommend understanding both the NOS and the transceiver firmware. I guarantee you&rsquo;ll be everyone&rsquo;s favorite XD</p>
+<hr>
+<h2 id="references"><a href="#references" class="header-mark" aria-labelledby="loveit-heading-0c06c30011c39796ad286e7e2aecb5fe36cd0915160bb264e361b368f3c5555c"></a><span id="loveit-heading-0c06c30011c39796ad286e7e2aecb5fe36cd0915160bb264e361b368f3c5555c">References</span></h2>
+<p>Huge thanks to the authors of the following articles, which I used as references~</p>
+<ul>
+<li><a href="https://members.snia.org/document/dl/25916" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8472.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26418" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8636.pdf</a></li>
+<li><a href="https://members.snia.org/document/dl/26423" target="_blank" rel="noopener noreferrer ">PUBLISHED SFF-8024.pdf</a></li>
+<li><a href="http://www.qsfp-dd.com/wp-content/uploads/2021/05/CMIS5p0.pdf" target="_blank" rel="noopener noreferrer ">CMIS5p0-1.pdf CMIS 5.0</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.2.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.2.pdf CMIS 5.2</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.3.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.3.pdf CMIS 5.3</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-CMIS-05.4.pdf" target="_blank" rel="noopener noreferrer ">OIF-CMIS-05.4.pdf CMIS 5.4</a></li>
+<li><a href="https://www.oiforum.com/wp-content/uploads/OIF-800ZR-01.0.pdf" target="_blank" rel="noopener noreferrer ">OIF-800ZR-01.0.pdf</a></li>
+<li><a href="https://github.com/sonic-net/SONiC/blob/master/doc/sfp-cmis/cmis-init.md" target="_blank" rel="noopener noreferrer ">SONiC cmis-init document</a></li>
+</ul>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2026-06-14</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><button type="button" class="link-like" title="Share on X" aria-label="Share on X" data-sharer="x" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" data-title="How Transceivers Interact with SONiC" data-hashtags="Transceiver,Edgecore,SONiC"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="Share on Threads" aria-label="Share on Threads" data-sharer="threads" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" data-title="How Transceivers Interact with SONiC"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="Share on Diaspora" aria-label="Share on Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/" data-title="How Transceivers Interact with SONiC" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fen%2fposts%2ftransceiver%2ftransceiver-intro-03%2f&amp;text=How%20Transceivers%20Interact%20with%20SONiC" target="_blank" title="Share on Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/en/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/en/tags/edgecore/">Edgecore</a>,&nbsp;<a href="/en/tags/sonic/">SONiC</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">Back</button></span>&nbsp;|&nbsp;<span><a href="/en/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/en/posts/transceiver/transceiver-intro-02/" class="prev" rel="prev" title="Introduction to Fiber Optic Transceiver Module EEPROM"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Introduction to Fiber Optic Transceiver Module EEPROM</a>
+            <a href="/en/posts/transceiver/transceiver-intro-04/" class="next" rel="next" title="Introduction to CFP2 and ZR Transceivers">Introduction to CFP2 and ZR Transceivers<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
+</div>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/en/" target="_blank">seisokeii</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
+            </a>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/en/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+</html>

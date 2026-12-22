@@ -1,0 +1,21 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>AI-Networking - Tag - seisokeii blog</title>
+        <link>https://seisokeii.github.io/en/tags/ai-networking/</link>
+        <description>AI-Networking - Tag - seisokeii blog</description>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 12 Nov 2026 15:44:32 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/tags/ai-networking/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Testing NCCL Network-Layer Timeout and Port Failover Without GPUs</title>
+    <link>https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/</link>
+    <pubDate>Thu, 12 Nov 2026 15:44:32 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg" referrerpolicy="no-referrer">
+            </div><p>Two little gold bricks. I thought they were full CX7s, turned out they&rsquo;re the cut-down version&hellip; but at least I can test a few things with them~
+Holy cow, AI is now more useful than a human gofer. I don&rsquo;t even have to run the experiments myself! Just say the word and I get a test report&hellip; at this rate I&rsquo;m going to turn into a useless potato QQ</p>
+<hr>
+<p>I recently wrapped up my transceiver work and finally got back to AI networking. Right now I have zero resources&hellip; but I still want to dig into traffic behavior, so all I can do is run simple validation experiments on scrap hardware.</p>]]></description>
+</item>
+</channel>
+</rss>

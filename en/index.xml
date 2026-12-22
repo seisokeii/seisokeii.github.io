@@ -4,9 +4,96 @@
         <link>https://seisokeii.github.io/en/</link>
         <description>seisokeii&#39;s blog</description>
         <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
-            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Fri, 02 Jan 2026 13:56:12 &#43;0800</lastBuildDate>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate>
             <atom:link href="https://seisokeii.github.io/en/index.xml" rel="self" type="application/rss+xml" />
         <item>
+    <title>Hedgehog Basic Introduction</title>
+    <link>https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/</link>
+    <pubDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
+            </div><p>This image was made by Gemini Nano Banana 3. Every time I see this AI image it cracks me up. I used to see a lot of short videos where people plug an RJ45 into an SFP+ port, so ridiculous&hellip;
+Honestly, this image is just as bad XDD</p>
+<hr>
+<p>After running out of AI credits, I feel like I&rsquo;ve turned back into a caveman&hellip; Everything I do, all my high output, is propped up by AI.
+Oh wait, I forgot my brain should count too XD Thanks, AI, for making sure my brain never gets a break and works 72 hours a day QQ</p>]]></description>
+</item>
+<item>
+    <title>Testing NCCL Network-Layer Timeout and Port Failover Without GPUs</title>
+    <link>https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/</link>
+    <pubDate>Thu, 12 Nov 2026 15:44:32 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/AINetworking/ai-net-dgx-spark-01.jpeg" referrerpolicy="no-referrer">
+            </div><p>Two little gold bricks. I thought they were full CX7s, turned out they&rsquo;re the cut-down version&hellip; but at least I can test a few things with them~
+Holy cow, AI is now more useful than a human gofer. I don&rsquo;t even have to run the experiments myself! Just say the word and I get a test report&hellip; at this rate I&rsquo;m going to turn into a useless potato QQ</p>
+<hr>
+<p>I recently wrapped up my transceiver work and finally got back to AI networking. Right now I have zero resources&hellip; but I still want to dig into traffic behavior, so all I can do is run simple validation experiments on scrap hardware.</p>]]></description>
+</item>
+<item>
+    <title>Edgecore Switch Transceiver Interoperability</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/</link>
+    <pubDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
+            </div><p>Almost walked right past it&hellip; a 1.6T Tomahawk 6C switch recently grew in our rack. Honestly, it&rsquo;s pretty heavy, so be careful if you&rsquo;re racking one by yourself~</p>
+<p>I&rsquo;ve gone from playing with 10/100M Fast Ethernet in college all the way to 1.6T now, and I&rsquo;m kind of numb to it QQ
+Getting a new box used to make me happy for months. Now I&rsquo;m not even happy after racking it XD</p>]]></description>
+</item>
+<item>
+    <title>Introduction to CFP2 and ZR Transceivers</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</link>
+    <pubDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+            </div><p>First time in my life touching carrier-grade equipment <del>I&rsquo;m only a little over a year out of my master&rsquo;s anyway</del>
+The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~</p>
+<hr>
+<p>Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache.
+Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can&rsquo;t just plug the fiber straight into your routers and switches. Now that&rsquo;s even more frustrating.</p>]]></description>
+</item>
+<item>
+    <title>How Transceivers Interact with SONiC</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</link>
+    <pubDate>Sun, 14 Jun 2026 22:07:14 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+            </div><p>AI just couldn&rsquo;t generate the image I wanted, then one day I saw this mess in the lab and got inspired.
+It&rsquo;s basically a network engineer&rsquo;s nightmare&hellip;</p>
+<hr>
+<p>When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard,
+and complexity started growing exponentially&hellip;
+Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features,
+so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)</p>]]></description>
+</item>
+<item>
+    <title>Introduction to Fiber Optic Transceiver Module EEPROM</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/</link>
+    <pubDate>Tue, 06 Jan 2026 23:39:27 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
+            </div><p>The image above was made by Gemini&rsquo;s Nano Banana. It looks a bit like a transceiver RD engineer&rsquo;s desk (?
+Honestly, there are still quite a few flaws~ I wonder when AI image generation will get to the point of having no flaws at all</p>
+<hr>
+<blockquote>
+<p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
+</blockquote>
+<p>I&rsquo;ve covered how to pick transceivers before, but those are products that have already been through a lot of validation and are confirmed to work before they&rsquo;re sold.
+Recently, for work, I&rsquo;ve had to help test cable assemblies (DPO, LPO, LRO, AEC, DAC, &hellip;), but I&rsquo;d never touched hardware before and had zero background&hellip;
+You plug in a cable expecting the link to come up, and it doesn&rsquo;t&hellip; Moments like that are so depressing, because you have no idea where to even start debugging.</p>]]></description>
+</item>
+<item>
     <title>SONiC Image Installation Guide</title>
     <link>https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/</link>
     <pubDate>Fri, 02 Jan 2026 13:56:12 &#43;0800</pubDate>
@@ -19,6 +106,20 @@
 <p>Lately I’ve often met people who don’t know how to install SONiC. To save time sending the same instructions over and over, here’s a simple walkthrough.</p>
 <p>First, you need to know about ONIE. I previously already wrote an <a href="https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/" target="_blank" rel="noopener noreferrer ">ONIE introduction</a>.</p>
 <p>There are two main ways to install or upgrade SONiC:</p>]]></description>
+</item>
+<item>
+    <title>Introduction to Fiber Optic Transceiver Module Types</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/</link>
+    <pubDate>Mon, 05 May 2025 23:39:27 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png" referrerpolicy="no-referrer">
+            </div><p>The picture above is a switch with OSFP ports. They keep getting chunkier (灬ºωº灬)</p>
+<hr>
+<p>Once you&rsquo;ve got money and want to buy 400G and 800G switches to play with AI networking, you discover there are a ton of optical modules. Which one should you pick&hellip;</p>
+<p>After finishing my military service and returning from the underworld, I started working and adjusting to corporate wage-slave life. But before that I&rsquo;d been doing operations in a small unit&rsquo;s server room and rarely touched high-speed networking, so I didn&rsquo;t know much about high-speed optical modules.
+I&rsquo;m using this post to learn and organize information in this area. I didn&rsquo;t see much information about it online either, so I&rsquo;m sharing it~</p>]]></description>
 </item>
 <item>
     <title>SONiC Community Image Initial Setup</title>
@@ -50,49 +151,6 @@ need to use Ansible, pyATS, or Nornir yet. So I use shell script to solve it.</p
 look at how a network equipment manufacturer makes this thing.</p>
 <h2 id="preparation---prepare-the-development-environment">Preparation - Prepare the development environment</h2>
 <p>Honestly, the development environment is just a standard Linux machine, I use a virtual machine~</p>]]></description>
-</item>
-<item>
-    <title>Open Network Install Environment (ONIE) Simple Introduction</title>
-    <link>https://seisokeii.github.io/en/posts/onie/onie-intro/</link>
-    <pubDate>Tue, 13 Aug 2024 17:39:33 &#43;0800</pubDate>
-    <author>Noway@bimbimbambam (seisokeii)</author>
-    <guid>https://seisokeii.github.io/en/posts/onie/onie-intro/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="https://seisokeii.github.io/images/ONIE/onie-Gemini-Generated-ONIE.jpg" referrerpolicy="no-referrer">
-            </div><p>Above image is generate by Gemini. I just say that I want a Japanese style ONIE image, and it becomes like this XD</p>
-<hr>
-<p>If you have ever used a whitebox switch, you maybe know what Open Network Install Environment is ~
-Here is a simple brief introduction to ONIE. The first task during my internship at Edge-core Networks was to make a new
-device compatible with ONIE, which means making ONIE run on the new device.</p>]]></description>
-</item>
-<item>
-    <title>ACS Custom Noise Cancelling Earplugs</title>
-    <link>https://seisokeii.github.io/en/posts/earplug/acs-earplug01/</link>
-    <pubDate>Sat, 20 Jul 2024 16:28:06 &#43;0800</pubDate>
-    <author>Noway@bimbimbambam (seisokeii)</author>
-    <guid>https://seisokeii.github.io/en/posts/earplug/acs-earplug01/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="https://seisokeii.github.io/images/ACSEarplug/acs_earplug_box.png" referrerpolicy="no-referrer">
-            </div><p>I decided to share my experience since there aren&rsquo;t many people talking about this on internet.</p>
-<p>So why did I want custom earplugs? Mainly because my friends often invite me to hardstyle nightclubs and music festivals
-like Defqon.1, Intents, etc., and eardrums are very fragile. I don&rsquo;t want to lose my hearing so early QQ</p>
-<p>But there&rsquo;s another reason, which might be the bigger one, that sometimes I need to work on equipment in the network
-room or server room, and sometimes I stay there for a long time, and the high-frequency fans are super noisy&hellip; For
-these reasons, I wanted to find a way to protect my ears.</p>]]></description>
-</item>
-<item>
-    <title>Halo</title>
-    <link>https://seisokeii.github.io/en/posts/halo/</link>
-    <pubDate>Tue, 14 May 2024 22:20:52 &#43;0800</pubDate>
-    <author>Noway@bimbimbambam (seisokeii)</author>
-    <guid>https://seisokeii.github.io/en/posts/halo/</guid>
-    <description><![CDATA[<div class="featured-image">
-                <img src="https://seisokeii.github.io/images/halo/sub-zero-project-halo.jpg" referrerpolicy="no-referrer">
-            </div><p>Opening greeting~ A song suddenly appear in my brain called HALO made by sub zero project, which I really love!</p>
-<hr>
-<p>The first post is dedicated to Hugo!</p>
-<p>First of all, I have to say that my luck is really terrible&hellip; I read many articles on the Internet that said Hugo can
-be set up in 5 minutes, but it took me a day (more than 20 hours) to get it done before I started writing this post&hellip;</p>]]></description>
 </item>
 </channel>
 </rss>

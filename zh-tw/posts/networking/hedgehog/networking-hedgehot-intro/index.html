@@ -11,7 +11,7 @@
     <meta property="og:type" content="article">
         <meta property="article:section" content="posts">
         <meta property="article:published_time" content="2026-12-17T16:46:21+08:00">
-        <meta property="article:modified_time" content="2026-12-21T16:14:35+08:00">
+        <meta property="article:modified_time" content="2026-12-22T09:26:28+08:00">
         <meta property="article:tag" content="Networking">
         <meta property="article:tag" content="Hedgehog">
     <meta property="og:image" content="https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg">
@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-12-21T16:14:35+08:00","datePublished":"2026-12-17T16:46:21+08:00","genre":"posts","headline":"Hedgehog 基本介紹","image":["https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg"],"inLanguage":"zh-TW","keywords":"Networking, Hedgehog","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/","wordCount":8258}</script></head>
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/zh-tw/posts/infrastructure/infra-pve-cloudinit/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2026-12-22T09:26:28+08:00","datePublished":"2026-12-17T16:46:21+08:00","genre":"posts","headline":"Hedgehog 基本介紹","image":["https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg"],"inLanguage":"zh-TW","keywords":"Networking, Hedgehog","mainEntityOfPage":{"@id":"https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/","wordCount":8275}</script></head>
     <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
           (() => {
             const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -71,7 +71,7 @@
 </button>
 <span class="menu-item language link-like" title="選擇語言">
                     <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
-                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" selected>繁體中文</option></select>
+                    <select class="language-select" id="language-select-desktop" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/networking/hedgehog/networking-hedgehot-intro/">English</option><option value="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" selected>繁體中文</option></select>
                 </span></div>
         </div>
     </div>
@@ -94,7 +94,7 @@
 </button>
 <span class="menu-item language link-like" title="選擇語言">
                     <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
-                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" selected>繁體中文</option></select>
+                    <select class="language-select" id="language-select-mobile" aria-label="選擇語言" onchange="location = this.value;"><option value="/en/posts/networking/hedgehog/networking-hedgehot-intro/">English</option><option value="/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/" selected>繁體中文</option></select>
                 </span></div>
     </div>
 </header><dialog class="search-dialog" id="search-dialog" aria-label="搜索">
@@ -134,7 +134,7 @@
         </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Hedgehog 基本介紹">Hedgehog 基本介紹</h1><div class="post-meta" data-pagefind-ignore>
             <div class="post-meta-line">
                 <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">收錄於 <a href="/zh-tw/categories/networking/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Networking</a></span></div>
-            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-12-17">2026-12-17</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 8258 字&nbsp;
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2026-12-17">2026-12-17</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;約 8275 字&nbsp;
                 <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;預計閱讀 17 分鐘&nbsp;
             </div></div><figure class="featured-image"><img src="/images/networking/hedgehog/hedgehog-title.jpeg" alt="/images/networking/hedgehog/hedgehog-title.jpeg" title="/images/networking/hedgehog/hedgehog-title.jpeg" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
@@ -143,31 +143,45 @@
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
-    <li><a href="#建立-vm-for-controller">建立 VM for Controller</a></li>
-    <li><a href="#build-image">Build Image</a></li>
-    <li><a href="#hhfab-init">hhfab init</a></li>
-    <li><a href="#修改-fabyaml">修改 <code>fab.yaml</code></a>
+    <li><a href="#前置準備">前置準備</a>
       <ul>
-        <li><a href="#帳號與-ssh-key">帳號與 SSH key</a></li>
-        <li><a href="#管理網路">管理網路</a></li>
-        <li><a href="#controlnode">ControlNode</a></li>
+        <li><a href="#先拿到-download-access-token">先拿到 Download Access Token</a></li>
+        <li><a href="#建立-vm-for-controller">建立 VM for Controller</a></li>
       </ul>
     </li>
-    <li><a href="#轉寫-wiring">轉寫 wiring</a></li>
-    <li><a href="#驗證與拓撲圖-與-build-iso">驗證與拓撲圖 與 Build ISO</a></li>
-  </ul>
-
-  <ul>
-    <li><a href="#controller-安裝流程">Controller 安裝流程</a></li>
-    <li><a href="#controller-雷點">Controller 雷點</a></li>
-    <li><a href="#switch-安裝流程">Switch 安裝流程</a></li>
-    <li><a href="#switch-雷點">Switch 雷點</a></li>
-    <li><a href="#grafana-安裝流程">Grafana 安裝流程</a>
+    <li><a href="#製作-controller-iso">製作 Controller ISO</a>
       <ul>
-        <li><a href="#開啟-grafana">開啟 Grafana</a></li>
+        <li><a href="#build-image">Build Image</a></li>
+        <li><a href="#hhfab-init">hhfab init</a></li>
+        <li><a href="#修改-fabyaml">修改 <code>fab.yaml</code></a>
+          <ul>
+            <li><a href="#帳號與-ssh-key">帳號與 SSH key</a></li>
+            <li><a href="#管理網路">管理網路</a></li>
+            <li><a href="#controlnode">ControlNode</a></li>
+          </ul>
+        </li>
+        <li><a href="#撰寫-wiringyaml">撰寫 <code>wiring.yaml</code></a></li>
+        <li><a href="#驗證與拓撲圖-與-build-iso">驗證與拓撲圖 與 Build ISO</a></li>
       </ul>
     </li>
-    <li><a href="#gitea-跟-argocd-安裝流程">Gitea 跟 ArgoCD 安裝流程</a></li>
+    <li><a href="#安裝-vm-with-iso">安裝 VM with ISO</a>
+      <ul>
+        <li><a href="#controller-安裝流程">Controller 安裝流程</a></li>
+        <li><a href="#controller-雷點">Controller 雷點</a></li>
+        <li><a href="#switch-安裝流程">Switch 安裝流程</a></li>
+        <li><a href="#switch-雷點">Switch 雷點</a></li>
+      </ul>
+    </li>
+    <li><a href="#維運工具監控與-gitops">維運工具：監控與 GitOps</a>
+      <ul>
+        <li><a href="#grafana-安裝流程">Grafana 安裝流程</a>
+          <ul>
+            <li><a href="#開啟-grafana">開啟 Grafana</a></li>
+          </ul>
+        </li>
+        <li><a href="#gitea-跟-argocd-安裝流程">Gitea 跟 ArgoCD 安裝流程</a></li>
+      </ul>
+    </li>
     <li><a href="#transceiver-link-debug">Transceiver Link Debug</a></li>
     <li><a href="#結論">結論</a></li>
   </ul>
@@ -179,7 +193,8 @@
 喔不，我忘記了應該是我的腦袋也要算進去XD 謝謝 AI 讓我的腦袋無法休息每天工作 72 小時QQ</p>
 <p>最近被安排來看一下這個軟體到底在做什麼的，好像滿有名的因為很多跟 AI Network 有關的都會出現這個 logo，剛好 AI 的 credit 量爆了，
 所以就來手動安裝一下這個 controller 吧&hellip; 回到過去沒 AI 的時代，手刻這些東西有夠累的QQ</p>
-<h1 id="先拿到-download-access-token"><a href="#%e5%85%88%e6%8b%bf%e5%88%b0-download-access-token" class="header-mark" aria-labelledby="loveit-heading-2a193454bacc9d527868b30675c5f27f077482a4c17a670a1299e28177134d9b"></a><span id="loveit-heading-2a193454bacc9d527868b30675c5f27f077482a4c17a670a1299e28177134d9b">先拿到 Download Access Token</span></h1>
+<h2 id="前置準備"><a href="#%e5%89%8d%e7%bd%ae%e6%ba%96%e5%82%99" class="header-mark" aria-labelledby="loveit-heading-e1c61b9fc22b0c7090fce10fae1a2670d59ba08ede2115ddbbea2bcde20f9b11"></a><span id="loveit-heading-e1c61b9fc22b0c7090fce10fae1a2670d59ba08ede2115ddbbea2bcde20f9b11">前置準備</span></h2>
+<h3 id="先拿到-download-access-token"><a href="#%e5%85%88%e6%8b%bf%e5%88%b0-download-access-token" class="header-mark" aria-labelledby="loveit-heading-2a193454bacc9d527868b30675c5f27f077482a4c17a670a1299e28177134d9b"></a><span id="loveit-heading-2a193454bacc9d527868b30675c5f27f077482a4c17a670a1299e28177134d9b">先拿到 Download Access Token</span></h3>
 <ul>
 <li><a href="https://docs.hedgehog.cloud/26.05/getting-started/download/" target="_blank" rel="noopener noreferrer ">Download Doc</a></li>
 <li><a href="https://hedgehog.cloud/download" target="_blank" rel="noopener noreferrer ">Download Official website</a></li>
@@ -192,7 +207,7 @@
             </figure>
     </div>
 </div>
-<h2 id="建立-vm-for-controller"><a href="#%e5%bb%ba%e7%ab%8b-vm-for-controller" class="header-mark" aria-labelledby="loveit-heading-7ca36abf8b85b403d98a77e8dfff28eb2cdce6eff5a25978c8f64f7690bfe110"></a><span id="loveit-heading-7ca36abf8b85b403d98a77e8dfff28eb2cdce6eff5a25978c8f64f7690bfe110">建立 VM for Controller</span></h2>
+<h3 id="建立-vm-for-controller"><a href="#%e5%bb%ba%e7%ab%8b-vm-for-controller" class="header-mark" aria-labelledby="loveit-heading-7ca36abf8b85b403d98a77e8dfff28eb2cdce6eff5a25978c8f64f7690bfe110"></a><span id="loveit-heading-7ca36abf8b85b403d98a77e8dfff28eb2cdce6eff5a25978c8f64f7690bfe110">建立 VM for Controller</span></h3>
 <p>在開始 build 之前先來 PVE 上建立一下 Hedgehog 要用的 VM 空間吧
 這裡就是平常的建立方式，但是要注意的有以下:</p>
 <ul>
@@ -202,11 +217,12 @@
 <li>需要移除 cloud-init 跟 guest agent</li>
 </ul>
 <p>VM 資源就去看你要串多少 switch 就照官方文件推薦的給多少吧～ 我這邊給 16cores, 32GB, 100GB。</p>
-<h2 id="build-image"><a href="#build-image" class="header-mark" aria-labelledby="loveit-heading-b6894f7f454c904ce385f7bc996056e1244668d34866d099c4aa45e9274add90"></a><span id="loveit-heading-b6894f7f454c904ce385f7bc996056e1244668d34866d099c4aa45e9274add90">Build Image</span></h2>
+<h2 id="製作-controller-iso"><a href="#%e8%a3%bd%e4%bd%9c-controller-iso" class="header-mark" aria-labelledby="loveit-heading-173f43205044e28f6b709a53fc355e57a6c3d95db2b3ba8dcbc5631315ef9755"></a><span id="loveit-heading-173f43205044e28f6b709a53fc355e57a6c3d95db2b3ba8dcbc5631315ef9755">製作 Controller ISO</span></h2>
+<h3 id="build-image"><a href="#build-image" class="header-mark" aria-labelledby="loveit-heading-b6894f7f454c904ce385f7bc996056e1244668d34866d099c4aa45e9274add90"></a><span id="loveit-heading-b6894f7f454c904ce385f7bc996056e1244668d34866d099c4aa45e9274add90">Build Image</span></h3>
 <p>這個 Controller 有點麻煩，因為號稱開源但是卻會管制下載&hellip; 然後也不會直接給 image 都是需要 user 自己去 build 滿麻煩的&hellip;token</p>
 <p>那首先就是去下載吧，這個<a href="https://docs.hedgehog.cloud/26.05/getting-started/download/" target="_blank" rel="noopener noreferrer ">官方文件</a> 去下載 &ldquo;hhfab&rdquo; 這東東。</p>
 <p>照邊先說一下，這個 controller 安裝步驟大概是先用一台電腦去 build 出 iso，然後再把 iso 拿去燒在 usb 或是用掛載的方式掛到 hypervisor (PVE) 上面，這邊我會用 PVE 當範例。</p>
-<h2 id="hhfab-init"><a href="#hhfab-init" class="header-mark" aria-labelledby="loveit-heading-e271cad31c1617820076cf3ebe98703d5740518eadd400094a90f7e9c4fed3c9"></a><span id="loveit-heading-e271cad31c1617820076cf3ebe98703d5740518eadd400094a90f7e9c4fed3c9">hhfab init</span></h2>
+<h3 id="hhfab-init"><a href="#hhfab-init" class="header-mark" aria-labelledby="loveit-heading-e271cad31c1617820076cf3ebe98703d5740518eadd400094a90f7e9c4fed3c9"></a><span id="loveit-heading-e271cad31c1617820076cf3ebe98703d5740518eadd400094a90f7e9c4fed3c9">hhfab init</span></h3>
 <p>下載好 hhfab 可以開始 build，請使用以下指令（自行替換參數 不要直接複製貼上嘿）</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
@@ -226,10 +242,10 @@
 </span></span></span><span class="line"><span class="cl">  --include-bcm <span class="se">\
 </span></span></span><span class="line"><span class="cl">  --default-password-hash <span class="s1">&#39;&lt;openssl passwd -5 的輸出&gt;&#39;</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">  --default-authorized-keys <span class="s2">&#34;</span><span class="k">$(</span>cat ~/.ssh/xxxxx.pub<span class="k">)</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
-<h2 id="修改-fabyaml"><a href="#%e4%bf%ae%e6%94%b9-fabyaml" class="header-mark" aria-labelledby="loveit-heading-c0dcdb6cbd6a5c954bc3062b164b7772230ca300898b2604716d76287c030487"></a><span id="loveit-heading-c0dcdb6cbd6a5c954bc3062b164b7772230ca300898b2604716d76287c030487">修改 <code>fab.yaml</code></span></h2>
+<h3 id="修改-fabyaml"><a href="#%e4%bf%ae%e6%94%b9-fabyaml" class="header-mark" aria-labelledby="loveit-heading-c0dcdb6cbd6a5c954bc3062b164b7772230ca300898b2604716d76287c030487"></a><span id="loveit-heading-c0dcdb6cbd6a5c954bc3062b164b7772230ca300898b2604716d76287c030487">修改 <code>fab.yaml</code></span></h3>
 <p>開始有點小麻煩了&hellip;</p>
 <p><code>fab.yaml</code> 裡有兩個物件，用 <code>---</code> 分隔：<code>Fabricator</code>（全域設定）和 <code>ControlNode</code>（控制節點本身）。</p>
-<h3 id="帳號與-ssh-key"><a href="#%e5%b8%b3%e8%99%9f%e8%88%87-ssh-key" class="header-mark" aria-labelledby="loveit-heading-454c8e8f38667e41e887a25deab7ded31d6019019b0e631be7e64d9099d74b66"></a><span id="loveit-heading-454c8e8f38667e41e887a25deab7ded31d6019019b0e631be7e64d9099d74b66">帳號與 SSH key</span></h3>
+<h4 id="帳號與-ssh-key"><a href="#%e5%b8%b3%e8%99%9f%e8%88%87-ssh-key" class="header-mark" aria-labelledby="loveit-heading-454c8e8f38667e41e887a25deab7ded31d6019019b0e631be7e64d9099d74b66"></a><span id="loveit-heading-454c8e8f38667e41e887a25deab7ded31d6019019b0e631be7e64d9099d74b66">帳號與 SSH key</span></h4>
 <p>結構大概是這樣，如果真的不知道怎麼改，就叫 AI 去改吧&hellip; (反正現代的人已經不用像過去那樣手刻很多東西了XD</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-yaml">
@@ -258,7 +274,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;$5$...&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">authorizedKeys</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="s2">&#34;ssh-ed25519 AAAA... user@host&#34;</span></span></span></code></pre></div></div>
-<h3 id="管理網路"><a href="#%e7%ae%a1%e7%90%86%e7%b6%b2%e8%b7%af" class="header-mark" aria-labelledby="loveit-heading-e64bfede5aa03f18c3c45dc70aa6733b4ba990c55cbd363e2691dc7aacde6790"></a><span id="loveit-heading-e64bfede5aa03f18c3c45dc70aa6733b4ba990c55cbd363e2691dc7aacde6790">管理網路</span></h3>
+<h4 id="管理網路"><a href="#%e7%ae%a1%e7%90%86%e7%b6%b2%e8%b7%af" class="header-mark" aria-labelledby="loveit-heading-e64bfede5aa03f18c3c45dc70aa6733b4ba990c55cbd363e2691dc7aacde6790"></a><span id="loveit-heading-e64bfede5aa03f18c3c45dc70aa6733b4ba990c55cbd363e2691dc7aacde6790">管理網路</span></h4>
 <p>controller 使用我的既有網段，目前使用 10.101.125.0/24</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-yaml">
@@ -280,7 +296,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">managementDHCPStart</span><span class="p">:</span><span class="w"> </span><span class="m">10.101.125.21</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">managementDHCPEnd</span><span class="p">:</span><span class="w"> </span><span class="m">10.101.125.29</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">includeBCM</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span></span></span></code></pre></div></div>
-<h3 id="controlnode"><a href="#controlnode" class="header-mark" aria-labelledby="loveit-heading-82ca5bbc397abef177aba829d3ddcb55a026a2a87fa007276e2f97adeb77ccc3"></a><span id="loveit-heading-82ca5bbc397abef177aba829d3ddcb55a026a2a87fa007276e2f97adeb77ccc3">ControlNode</span></h3>
+<h4 id="controlnode"><a href="#controlnode" class="header-mark" aria-labelledby="loveit-heading-82ca5bbc397abef177aba829d3ddcb55a026a2a87fa007276e2f97adeb77ccc3"></a><span id="loveit-heading-82ca5bbc397abef177aba829d3ddcb55a026a2a87fa007276e2f97adeb77ccc3">ControlNode</span></h4>
 <p>設定 controller 的參數，這個 controller 需要先定好所有的參數，然後 build 出來的 iso 安裝後開機就會直接設定好了。
 所以要一開始就把所有的東西寫清楚&hellip;</p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -310,7 +326,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">dummy</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ip</span><span class="p">:</span><span class="w"> </span><span class="m">172.30.90.0</span><span class="l">/31           </span><span class="w"> </span><span class="c"># 控制節點內部使用，手動指定 IP 時必填</span></span></span></code></pre></div></div>
 <p>到這邊大致上就把 controller (VM)上面的設定固定好了，老實說有點白痴QQ</p>
-<h2 id="轉寫-wiring"><a href="#%e8%bd%89%e5%af%ab-wiring" class="header-mark" aria-labelledby="loveit-heading-d2832605e994252f936bc8203dacb1a60c91d4d645d5220108dbbfce38679833"></a><span id="loveit-heading-d2832605e994252f936bc8203dacb1a60c91d4d645d5220108dbbfce38679833">轉寫 wiring</span></h2>
+<h3 id="撰寫-wiringyaml"><a href="#%e6%92%b0%e5%af%ab-wiringyaml" class="header-mark" aria-labelledby="loveit-heading-97501e343d10aba36265c2699c068d76db20072cb79aff4614ee57fe2520aa99"></a><span id="loveit-heading-97501e343d10aba36265c2699c068d76db20072cb79aff4614ee57fe2520aa99">撰寫 <code>wiring.yaml</code></span></h3>
 <p>這裡就是手刻玩家最想哭的地方了。</p>
 <p>wiring 放在 <code>include/wiring.yaml</code>。因為跳過自動分配，每台交換器都要手動填 <code>ip</code>、<code>protocolIP</code>、<code>asn</code>，leaf 還要填 <code>vtepIP</code>。</p>
 <p>我這邊直接先貼上我的拓樸吧～</p>
@@ -879,7 +895,7 @@
 <blockquote>
 <p>💡 不確定格式時，可以在另一個目錄用 <code>hhfab init --dev &amp;&amp; hhfab vlab gen</code> 產生一份範例 wiring 來參考。</p>
 </blockquote>
-<h2 id="驗證與拓撲圖-與-build-iso"><a href="#%e9%a9%97%e8%ad%89%e8%88%87%e6%8b%93%e6%92%b2%e5%9c%96-%e8%88%87-build-iso" class="header-mark" aria-labelledby="loveit-heading-a73a011aeaffb55e736985b1d60fffe7f8036a29a4b65e39b5834b9b178a2544"></a><span id="loveit-heading-a73a011aeaffb55e736985b1d60fffe7f8036a29a4b65e39b5834b9b178a2544">驗證與拓撲圖 與 Build ISO</span></h2>
+<h3 id="驗證與拓撲圖-與-build-iso"><a href="#%e9%a9%97%e8%ad%89%e8%88%87%e6%8b%93%e6%92%b2%e5%9c%96-%e8%88%87-build-iso" class="header-mark" aria-labelledby="loveit-heading-a73a011aeaffb55e736985b1d60fffe7f8036a29a4b65e39b5834b9b178a2544"></a><span id="loveit-heading-a73a011aeaffb55e736985b1d60fffe7f8036a29a4b65e39b5834b9b178a2544">驗證與拓撲圖 與 Build ISO</span></h3>
 <p>可以使用這個來驗證拓樸</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
@@ -909,7 +925,7 @@
 <p>ISO 裡包含 <code>fab.yaml</code>、wiring、密碼 hash 和 SSH 公鑰，只能用來裝這一台、這一套設定，也不要分享出去。修改任何設定都要重新 build。</p>
 </blockquote>
 <p>Build 完成後就可以在 result 目錄看到 <code>control--control-1--install-usb.iso</code> 這個 ISO 檔案了。</p>
-<h1 id="安裝-vm-with-iso"><a href="#%e5%ae%89%e8%a3%9d-vm-with-iso" class="header-mark" aria-labelledby="loveit-heading-ff2d86e0e7349046e3cb99d12b244b85f5bb9c09f78e722722d6595f0c70e050"></a><span id="loveit-heading-ff2d86e0e7349046e3cb99d12b244b85f5bb9c09f78e722722d6595f0c70e050">安裝 VM with ISO</span></h1>
+<h2 id="安裝-vm-with-iso"><a href="#%e5%ae%89%e8%a3%9d-vm-with-iso" class="header-mark" aria-labelledby="loveit-heading-ff2d86e0e7349046e3cb99d12b244b85f5bb9c09f78e722722d6595f0c70e050"></a><span id="loveit-heading-ff2d86e0e7349046e3cb99d12b244b85f5bb9c09f78e722722d6595f0c70e050">安裝 VM with ISO</span></h2>
 <p>我這邊會有點小麻煩的是安裝方式&hellip;</p>
 <p>首先先把 iso 傳到 PVE 上面然後去掛載到 VM 的一顆新硬碟。
 這邊我是這樣下，自己的環境要自己改一下參數呦～</p>
@@ -929,7 +945,7 @@
 <blockquote>
 <p>儲存空間名稱可以用 <code>pvesm status --content iso</code> 查。檔名改過的話，<code>qm set</code> 也要用新檔名。</p>
 </blockquote>
-<h2 id="controller-安裝流程"><a href="#controller-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-697360e7114b9e068ed09444414d1af3af3c6ebf7e84cc99d356dfd05ae38658"></a><span id="loveit-heading-697360e7114b9e068ed09444414d1af3af3c6ebf7e84cc99d356dfd05ae38658">Controller 安裝流程</span></h2>
+<h3 id="controller-安裝流程"><a href="#controller-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-697360e7114b9e068ed09444414d1af3af3c6ebf7e84cc99d356dfd05ae38658"></a><span id="loveit-heading-697360e7114b9e068ed09444414d1af3af3c6ebf7e84cc99d356dfd05ae38658">Controller 安裝流程</span></h3>
 <p>安裝分兩段：</p>
 <ol>
 <li><strong>ISO 階段</strong>（<code>flatcar-install.service</code>）：把 Flatcar 寫進 <code>/dev/sda</code>，擴大 root 分割區，用 rsync 把 Hedgehog 安裝包複製到硬碟，最後顯示 <code>Rebooting to installed Flatcar in 5 seconds, USB drive can be removed</code> 並重開機。</li>
@@ -958,7 +974,7 @@
 <p>開機進去後可以查看 <code>cat /opt/hedgehog/.install</code> 是否有顯示 &ldquo;complete&rdquo;，以及背後的 k3s 是否好了可以用 <code>kubectl get nodes</code> 去看是否 &ldquo;Ready&rdquo;</p>
 <p>以上就是安裝的全過程，有夠麻煩&hellip; 中間還被好多東西雷到QQ</p>
 <p>開機後就會進到安裝好後的環境，帳號密碼是 core / {一開始的雜湊密碼產生那組}</p>
-<h2 id="controller-雷點"><a href="#controller-%e9%9b%b7%e9%bb%9e" class="header-mark" aria-labelledby="loveit-heading-1f969c2c7596093566504ca6a1e4d31a1e4b16c722779a7037e36d956e87b65b"></a><span id="loveit-heading-1f969c2c7596093566504ca6a1e4d31a1e4b16c722779a7037e36d956e87b65b">Controller 雷點</span></h2>
+<h3 id="controller-雷點"><a href="#controller-%e9%9b%b7%e9%bb%9e" class="header-mark" aria-labelledby="loveit-heading-1f969c2c7596093566504ca6a1e4d31a1e4b16c722779a7037e36d956e87b65b"></a><span id="loveit-heading-1f969c2c7596093566504ca6a1e4d31a1e4b16c722779a7037e36d956e87b65b">Controller 雷點</span></h3>
 <p>裝完後我發現 disk 的 I/O 太慢了&hellip; 雖然我的 PVE 整個叢集都是 SSD 不過是家用級別的 M.2 不是 PCIe 的那種。
 使用以下指令去查看</p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -979,7 +995,7 @@
 </span></span><span class="line"><span class="cl"><span class="c1"># 大絕後 500 次花 0.199 s, 每次 fsync 約 0.4 ms 遠低於 10 ms</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># 然後再重裝一次XDDD</span></span></span></code></pre></div></div>
 <p>所以硬碟還是要買貴的 SSD 吧，之後有機會再來研究一下 HPC 在使用的 storage 方案像是 WEKA, BeeGFS, &hellip; 這類的。</p>
-<h2 id="switch-安裝流程"><a href="#switch-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-e55f43d8ba14554f4e4d4391178fbe9c7ce66d88a5fdd04d76d8a38a9b8fd71b"></a><span id="loveit-heading-e55f43d8ba14554f4e4d4391178fbe9c7ce66d88a5fdd04d76d8a38a9b8fd71b">Switch 安裝流程</span></h2>
+<h3 id="switch-安裝流程"><a href="#switch-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-e55f43d8ba14554f4e4d4391178fbe9c7ce66d88a5fdd04d76d8a38a9b8fd71b"></a><span id="loveit-heading-e55f43d8ba14554f4e4d4391178fbe9c7ce66d88a5fdd04d76d8a38a9b8fd71b">Switch 安裝流程</span></h3>
 <p>Hedgehog 他們標榜全自動所以 ZTP 應該是標配，其實官方也只有這個管道去安裝 Hedgehog 的 SONiC 而已XD</p>
 <p>步驟很簡單，開機進去 ONIE install mode (新機器開機預設進入)，如果已經有 SONiC 就重開機吧～</p>
 <p>進到 ONIE install mode 後會自動去抓取之前在 <code>wiring.yaml</code> 填寫的 mac address。</p>
@@ -1180,7 +1196,7 @@
 </span></span><span class="line"><span class="cl">fabric    Lo        default    172.30.8.7        leaf-3                                     established    <span class="m">1</span> hour ago    <span class="m">1</span>
 </span></span><span class="line"><span class="cl">fabric    Lo        default    172.30.8.8        leaf-4                                     established    <span class="m">1</span> hour ago    <span class="m">1</span>
 </span></span><span class="line"><span class="cl">core@control-1 ~ $</span></span></code></pre></div></div>
-<h2 id="switch-雷點"><a href="#switch-%e9%9b%b7%e9%bb%9e" class="header-mark" aria-labelledby="loveit-heading-b53aeada3502b3a541730bd0b7ec0f6a49a98be03e7670bc5a1e731bd63400a9"></a><span id="loveit-heading-b53aeada3502b3a541730bd0b7ec0f6a49a98be03e7670bc5a1e731bd63400a9">Switch 雷點</span></h2>
+<h3 id="switch-雷點"><a href="#switch-%e9%9b%b7%e9%bb%9e" class="header-mark" aria-labelledby="loveit-heading-b53aeada3502b3a541730bd0b7ec0f6a49a98be03e7670bc5a1e731bd63400a9"></a><span id="loveit-heading-b53aeada3502b3a541730bd0b7ec0f6a49a98be03e7670bc5a1e731bd63400a9">Switch 雷點</span></h3>
 <p>我這個是測試網段所以全都塞在同一個網段，然後 Hedgehog 預設是 switch 只跟 controller 溝通而已，
 所以安裝完 switch 後會發現其他網段無法碰到 switch 所以這邊我做了個很 tricky 的是就是添加預設路有每分鐘去檢查一次，因為會被 rollback XD</p>
 <div class="code-block open" style="counter-reset: code-block 0">
@@ -1211,7 +1227,8 @@
 </span></span><span class="line"><span class="cl"><span class="o">[</span>Install<span class="o">]</span>
 </span></span><span class="line"><span class="cl"><span class="nv">WantedBy</span><span class="o">=</span>timers.target
 </span></span><span class="line"><span class="cl">admin@spine-1:~$</span></span></code></pre></div></div>
-<h2 id="grafana-安裝流程"><a href="#grafana-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-74c9e3426fbc98f6782c2134604586cd9940b5f6b380d29c408511b1d94df875"></a><span id="loveit-heading-74c9e3426fbc98f6782c2134604586cd9940b5f6b380d29c408511b1d94df875">Grafana 安裝流程</span></h2>
+<h2 id="維運工具監控與-gitops"><a href="#%e7%b6%ad%e9%81%8b%e5%b7%a5%e5%85%b7%e7%9b%a3%e6%8e%a7%e8%88%87-gitops" class="header-mark" aria-labelledby="loveit-heading-2ee1dbaab770499fdfc1ae3140fe770df41c7beaf3b16c44ad39e01ddfabf416"></a><span id="loveit-heading-2ee1dbaab770499fdfc1ae3140fe770df41c7beaf3b16c44ad39e01ddfabf416">維運工具：監控與 GitOps</span></h2>
+<h3 id="grafana-安裝流程"><a href="#grafana-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-74c9e3426fbc98f6782c2134604586cd9940b5f6b380d29c408511b1d94df875"></a><span id="loveit-heading-74c9e3426fbc98f6782c2134604586cd9940b5f6b380d29c408511b1d94df875">Grafana 安裝流程</span></h3>
 <p>Hedgehog 沒有內建網頁介面，設定都用 <code>kubectl</code> 操作。
 不過官方在 <a href="https://github.com/githedgehog/fabricator/tree/v0.51.4/docs/demo/o11y" target="_blank" rel="noopener noreferrer "><code>fabricator</code> 專案的 <code>docs/demo/o11y</code></a> 附了一套監控範例，
 會安裝 VictoriaMetrics（數據）、VictoriaLogs（log）和 Grafana（網頁），並附上做好的 dashboard。</p>
@@ -1243,7 +1260,7 @@
     </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">==&gt;   VictoriaMetrics: metrics ingestion confirmed
 </span></span><span class="line"><span class="cl">==&gt;   VictoriaLogs: log ingestion confirmed
 </span></span><span class="line"><span class="cl">==&gt;   Grafana: health endpoint OK</span></span></code></pre></div></div>
-<h3 id="開啟-grafana"><a href="#%e9%96%8b%e5%95%9f-grafana" class="header-mark" aria-labelledby="loveit-heading-9c27f09090e827790f392eb9d7d9a7e917d0545bd7429d083fb9efe513d8d5f7"></a><span id="loveit-heading-9c27f09090e827790f392eb9d7d9a7e917d0545bd7429d083fb9efe513d8d5f7">開啟 Grafana</span></h3>
+<h4 id="開啟-grafana"><a href="#%e9%96%8b%e5%95%9f-grafana" class="header-mark" aria-labelledby="loveit-heading-9c27f09090e827790f392eb9d7d9a7e917d0545bd7429d083fb9efe513d8d5f7"></a><span id="loveit-heading-9c27f09090e827790f392eb9d7d9a7e917d0545bd7429d083fb9efe513d8d5f7">開啟 Grafana</span></h4>
 <p>瀏覽器打開 <code>http://{Controller-IP}:31800</code>，不用登入，左邊的 <strong>Dashboards</strong> 有：</p>
 <div class="table-wrapper" tabindex="0">
   <table>
@@ -1277,7 +1294,7 @@
     </div>
 </div>
 <p>這邊因為我的 server 都是使用 10G 一般網卡不是 RDMA 卡，所以沒有 DCQCN 只能呈現真的有監控 RDMA 的監控而已。</p>
-<h2 id="gitea-跟-argocd-安裝流程"><a href="#gitea-%e8%b7%9f-argocd-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-a1d64f0bdcfab463ea8dddcfcd8371547d5186f6fd10ab2f816e5f5248ef5f22"></a><span id="loveit-heading-a1d64f0bdcfab463ea8dddcfcd8371547d5186f6fd10ab2f816e5f5248ef5f22">Gitea 跟 ArgoCD 安裝流程</span></h2>
+<h3 id="gitea-跟-argocd-安裝流程"><a href="#gitea-%e8%b7%9f-argocd-%e5%ae%89%e8%a3%9d%e6%b5%81%e7%a8%8b" class="header-mark" aria-labelledby="loveit-heading-a1d64f0bdcfab463ea8dddcfcd8371547d5186f6fd10ab2f816e5f5248ef5f22"></a><span id="loveit-heading-a1d64f0bdcfab463ea8dddcfcd8371547d5186f6fd10ab2f816e5f5248ef5f22">Gitea 跟 ArgoCD 安裝流程</span></h3>
 <p>跟 Grafana 一樣，同樣是去抓一下想要版本的 repo 然後安裝即可</p>
 <div class="code-block open" style="counter-reset: code-block 0">
     <div class="code-header language-bash">
@@ -1580,7 +1597,7 @@
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
-                <span>更新於 2026-12-21</span>
+                <span>更新於 2026-12-22</span>
             </div></div>
         <div class="post-info-line">
             <div class="post-info-md"></div>
@@ -1604,7 +1621,7 @@
             </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
     </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 強力驅動 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+        <div class="footer-container"><div class="footer-line">本站使用 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> 架設 | 主題 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
                 </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/zh-tw/" target="_blank">seisokeii</a></span></div>
         </div>
     </footer></div>
@@ -1617,5 +1634,5 @@
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看評論">
                 <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
             </a>
-        </div><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/zh-tw/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"沒有找到結果","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
 </html>

@@ -2,7 +2,7 @@
     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
     xmlns:xhtml="http://www.w3.org/1999/xhtml"
     ><url>
-            <loc>https://seisokeii.github.io/en/categories/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/categories/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/categories/"
@@ -11,16 +11,43 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/categories/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/tags/onie/</loc><lastmod>2026-06-14T21:58:39&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/tags/hedgehog/</loc><lastmod>2026-12-17T16:46:21&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
-                        href="https://seisokeii.github.io/zh-tw/tags/onie/"
+                        href="https://seisokeii.github.io/zh-tw/tags/hedgehog/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://seisokeii.github.io/en/tags/onie/"
+                    href="https://seisokeii.github.io/en/tags/hedgehog/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/</loc><lastmod>2026-12-17T16:46:21&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/networking/hedgehog/networking-hedgehot-intro/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/categories/networking/</loc><lastmod>2026-12-17T16:46:21&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/categories/networking/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/categories/networking/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/networking/</loc><lastmod>2026-12-17T16:46:21&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/networking/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/networking/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/</loc><lastmod>2026-12-22T09:40:46&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/"
@@ -29,34 +56,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/categories/sonic/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
-                        rel="alternate"
-                        hreflang="zh-tw"
-                        href="https://seisokeii.github.io/zh-tw/categories/sonic/"
-                        /><xhtml:link
-                    rel="alternate"
-                    hreflang="en"
-                    href="https://seisokeii.github.io/en/categories/sonic/"
-                    /></url><url>
-            <loc>https://seisokeii.github.io/en/tags/sonic/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
-                        rel="alternate"
-                        hreflang="zh-tw"
-                        href="https://seisokeii.github.io/zh-tw/tags/sonic/"
-                        /><xhtml:link
-                    rel="alternate"
-                    hreflang="en"
-                    href="https://seisokeii.github.io/en/tags/sonic/"
-                    /></url><url>
-            <loc>https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/</loc><lastmod>2026-06-14T21:58:39&#43;08:00</lastmod><xhtml:link
-                        rel="alternate"
-                        hreflang="zh-tw"
-                        href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/"
-                        /><xhtml:link
-                    rel="alternate"
-                    hreflang="en"
-                    href="https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/"
-                    /></url><url>
-            <loc>https://seisokeii.github.io/en/tags/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/tags/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/tags/"
@@ -65,7 +65,142 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/tags/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/posts/sonic/sonic-kvm-init-setup/</loc><lastmod>2026-07-13T01:18:49&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/categories/ai-networking/</loc><lastmod>2026-11-12T15:44:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/categories/ai-networking/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/categories/ai-networking/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/ai-networking/</loc><lastmod>2026-11-12T15:44:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/ai-networking/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/ai-networking/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/</loc><lastmod>2026-11-12T15:44:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/ai-networking/ai-net-nccl-soft-failover/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/ai-networking/ai-net-nccl-soft-failover/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/edgecore/</loc><lastmod>2026-10-03T13:55:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/edgecore/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/edgecore/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/</loc><lastmod>2026-10-03T13:55:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-05/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/categories/transceiver/</loc><lastmod>2026-10-03T13:55:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/categories/transceiver/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/categories/transceiver/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/transceiver/</loc><lastmod>2026-10-03T13:55:32&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/transceiver/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/transceiver/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</loc><lastmod>2026-07-03T15:20:21&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-04/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/sonic/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/sonic/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/sonic/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</loc><lastmod>2026-06-14T22:07:14&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-03/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/</loc><lastmod>2026-01-06T23:39:27&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-02/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/tags/onie/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/tags/onie/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/tags/onie/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/categories/sonic/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/categories/sonic/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/categories/sonic/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-installation-via-onie/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/</loc><lastmod>2025-05-05T23:39:27&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/sonic/sonic-kvm-init-setup/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/posts/sonic/sonic-kvm-init-setup/"
@@ -74,7 +209,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/posts/sonic/sonic-kvm-init-setup/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/categories/onie/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/categories/onie/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/categories/onie/"
@@ -83,7 +218,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/categories/onie/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/posts/onie/onie-build/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/posts/onie/onie-build/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/posts/onie/onie-build/"
@@ -92,7 +227,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/posts/onie/onie-build/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/posts/onie/onie-intro/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/posts/onie/onie-intro/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/posts/onie/onie-intro/"
@@ -101,7 +236,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/posts/onie/onie-intro/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/tags/acs/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/tags/acs/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/tags/acs/"
@@ -110,7 +245,7 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/tags/acs/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/posts/earplug/acs-earplug01/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/posts/earplug/acs-earplug01/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/posts/earplug/acs-earplug01/"
@@ -119,9 +254,9 @@
                     hreflang="en"
                     href="https://seisokeii.github.io/en/posts/earplug/acs-earplug01/"
                     /></url><url>
-            <loc>https://seisokeii.github.io/en/categories/noisecancellingearplugs/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod></url><url>
-            <loc>https://seisokeii.github.io/en/tags/noisecancellingearplugs/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod></url><url>
-            <loc>https://seisokeii.github.io/en/posts/halo/</loc><lastmod>2025-05-06T23:52:30&#43;08:00</lastmod><xhtml:link
+            <loc>https://seisokeii.github.io/en/categories/noisecancellingearplugs/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod></url><url>
+            <loc>https://seisokeii.github.io/en/tags/noisecancellingearplugs/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod></url><url>
+            <loc>https://seisokeii.github.io/en/posts/halo/</loc><lastmod>2026-12-21T23:55:12&#43;08:00</lastmod><xhtml:link
                         rel="alternate"
                         hreflang="zh-tw"
                         href="https://seisokeii.github.io/zh-tw/posts/halo/"
@@ -129,4 +264,13 @@
                     rel="alternate"
                     hreflang="en"
                     href="https://seisokeii.github.io/en/posts/halo/"
+                    /></url><url>
+            <loc>https://seisokeii.github.io/en/posts/</loc><lastmod>2026-12-22T09:40:46&#43;08:00</lastmod><xhtml:link
+                        rel="alternate"
+                        hreflang="zh-tw"
+                        href="https://seisokeii.github.io/zh-tw/posts/"
+                        /><xhtml:link
+                    rel="alternate"
+                    hreflang="en"
+                    href="https://seisokeii.github.io/en/posts/"
                     /></url></urlset>

@@ -1,0 +1,82 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Transceiver - Category - seisokeii blog</title>
+        <link>https://seisokeii.github.io/en/categories/transceiver/</link>
+        <description>Transceiver - Category - seisokeii blog</description>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/categories/transceiver/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Edgecore Switch Transceiver Interoperability</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/</link>
+    <pubDate>Sat, 03 Oct 2026 13:55:32 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-05/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-05/xcver-as1813-64o-pasta.jpeg" referrerpolicy="no-referrer">
+            </div><p>Almost walked right past it&hellip; a 1.6T Tomahawk 6C switch recently grew in our rack. Honestly, it&rsquo;s pretty heavy, so be careful if you&rsquo;re racking one by yourself~</p>
+<p>I&rsquo;ve gone from playing with 10/100M Fast Ethernet in college all the way to 1.6T now, and I&rsquo;m kind of numb to it QQ
+Getting a new box used to make me happy for months. Now I&rsquo;m not even happy after racking it XD</p>]]></description>
+</item>
+<item>
+    <title>Introduction to CFP2 and ZR Transceivers</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</link>
+    <pubDate>Fri, 03 Jul 2026 15:20:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-04/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-04/xcver-amx3200-cover.jpeg" referrerpolicy="no-referrer">
+            </div><p>First time in my life touching carrier-grade equipment <del>I&rsquo;m only a little over a year out of my master&rsquo;s anyway</del>
+The picture shows four 200G CFP2s and three 400G ZRs plugged in. Sooo expensive~</p>
+<hr>
+<p>Anyone who owns a house in every city, each with its own home datacenter, knows that tying together the networks of all those scattered sites is a real headache.
+Especially after you secretly run fiber in the middle of the night to connect all your datacenters, only to find you can&rsquo;t just plug the fiber straight into your routers and switches. Now that&rsquo;s even more frustrating.</p>]]></description>
+</item>
+<item>
+    <title>How Transceivers Interact with SONiC</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</link>
+    <pubDate>Sun, 14 Jun 2026 22:07:14 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-03/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-03/xcver-cable-nightmare.jpeg" referrerpolicy="no-referrer">
+            </div><p>AI just couldn&rsquo;t generate the image I wanted, then one day I saw this mess in the lab and got inspired.
+It&rsquo;s basically a network engineer&rsquo;s nightmare&hellip;</p>
+<hr>
+<p>When I first joined the company, 800G was just taking off. As speeds kept climbing, transceivers got CMIS, something even a lot of xcver vendors find hard,
+and complexity started growing exponentially&hellip;
+Back in the days of 100G and below, you could pretty much plug in an xcver, the system would read it, and the link would come up. Not that complicated. But praise this CMIS thing: now there are more and more kinds of transceivers with more and more features,
+so plugging one in means a lot of checks and decisions. Stuff I never cared about back when I was doing data center operations has now turned into potholes (just like the roads in Taiwan XD)</p>]]></description>
+</item>
+<item>
+    <title>Introduction to Fiber Optic Transceiver Module EEPROM</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/</link>
+    <pubDate>Tue, 06 Jan 2026 23:39:27 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-02/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-02/xcver-eeprom-01.png" referrerpolicy="no-referrer">
+            </div><p>The image above was made by Gemini&rsquo;s Nano Banana. It looks a bit like a transceiver RD engineer&rsquo;s desk (?
+Honestly, there are still quite a few flaws~ I wonder when AI image generation will get to the point of having no flaws at all</p>
+<hr>
+<blockquote>
+<p>Links to the MSA, SFF, and CMIS documentation referenced in the screenshots are available in the Reference section.</p>
+</blockquote>
+<p>I&rsquo;ve covered how to pick transceivers before, but those are products that have already been through a lot of validation and are confirmed to work before they&rsquo;re sold.
+Recently, for work, I&rsquo;ve had to help test cable assemblies (DPO, LPO, LRO, AEC, DAC, &hellip;), but I&rsquo;d never touched hardware before and had zero background&hellip;
+You plug in a cable expecting the link to come up, and it doesn&rsquo;t&hellip; Moments like that are so depressing, because you have no idea where to even start debugging.</p>]]></description>
+</item>
+<item>
+    <title>Introduction to Fiber Optic Transceiver Module Types</title>
+    <link>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/</link>
+    <pubDate>Mon, 05 May 2025 23:39:27 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png" referrerpolicy="no-referrer">
+            </div><p>The picture above is a switch with OSFP ports. They keep getting chunkier (灬ºωº灬)</p>
+<hr>
+<p>Once you&rsquo;ve got money and want to buy 400G and 800G switches to play with AI networking, you discover there are a ton of optical modules. Which one should you pick&hellip;</p>
+<p>After finishing my military service and returning from the underworld, I started working and adjusting to corporate wage-slave life. But before that I&rsquo;d been doing operations in a small unit&rsquo;s server room and rarely touched high-speed networking, so I didn&rsquo;t know much about high-speed optical modules.
+I&rsquo;m using this post to learn and organize information in this area. I didn&rsquo;t see much information about it online either, so I&rsquo;m sharing it~</p>]]></description>
+</item>
+</channel>
+</rss>

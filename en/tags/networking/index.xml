@@ -1,0 +1,22 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Networking - Tag - seisokeii blog</title>
+        <link>https://seisokeii.github.io/en/tags/networking/</link>
+        <description>Networking - Tag - seisokeii blog</description>
+        <generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Noway@bimbimbambam (seisokeii)</managingEditor>
+            <webMaster>Noway@bimbimbambam (seisokeii)</webMaster><lastBuildDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</lastBuildDate><atom:link href="https://seisokeii.github.io/en/tags/networking/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Hedgehog Basic Introduction</title>
+    <link>https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/</link>
+    <pubDate>Thu, 17 Dec 2026 16:46:21 &#43;0800</pubDate>
+    <author>Noway@bimbimbambam (seisokeii)</author>
+    <guid>https://seisokeii.github.io/en/posts/networking/hedgehog/networking-hedgehot-intro/</guid>
+    <description><![CDATA[<div class="featured-image">
+                <img src="https://seisokeii.github.io/images/networking/hedgehog/hedgehog-title.jpeg" referrerpolicy="no-referrer">
+            </div><p>This image was made by Gemini Nano Banana 3. Every time I see this AI image it cracks me up. I used to see a lot of short videos where people plug an RJ45 into an SFP+ port, so ridiculous&hellip;
+Honestly, this image is just as bad XDD</p>
+<hr>
+<p>After running out of AI credits, I feel like I&rsquo;ve turned back into a caveman&hellip; Everything I do, all my high output, is propped up by AI.
+Oh wait, I forgot my brain should count too XD Thanks, AI, for making sure my brain never gets a break and works 72 hours a day QQ</p>]]></description>
+</item>
+</channel>
+</rss>

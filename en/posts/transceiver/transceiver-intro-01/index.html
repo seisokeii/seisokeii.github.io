@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Introduction to Fiber Optic Transceiver Module Types - seisokeii blog</title><meta name="Description" content="seisokeii&#39;s blog"><meta property="og:url" content="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/">
+    <meta property="og:site_name" content="seisokeii blog">
+    <meta property="og:title" content="Introduction to Fiber Optic Transceiver Module Types">
+    <meta property="og:description" content="The picture above is a switch with OSFP ports. They keep getting chunkier (灬ºωº灬)
+Once you’ve got money and want to buy 400G and 800G switches to play with AI networking, you discover there are a ton of optical modules. Which one should you pick…
+After finishing my military service and returning from the underworld, I started working and adjusting to corporate wage-slave life. But before that I’d been doing operations in a small unit’s server room and rarely touched high-speed networking, so I didn’t know much about high-speed optical modules. I’m using this post to learn and organize information in this area. I didn’t see much information about it online either, so I’m sharing it~">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2025-05-05T23:39:27+08:00">
+        <meta property="article:modified_time" content="2025-05-05T23:39:27+08:00">
+        <meta property="article:tag" content="Transceiver">
+        <meta property="article:tag" content="Edgecore">
+    <meta property="og:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png">
+    <meta name="twitter:title" content="Introduction to Fiber Optic Transceiver Module Types">
+    <meta name="twitter:description" content="The picture above is a switch with OSFP ports. They keep getting chunkier (灬ºωº灬)
+Once you’ve got money and want to buy 400G and 800G switches to play with AI networking, you discover there are a ton of optical modules. Which one should you pick…
+After finishing my military service and returning from the underworld, I started working and adjusting to corporate wage-slave life. But before that I’d been doing operations in a small unit’s server room and rarely touched high-speed networking, so I didn’t know much about high-speed optical modules. I’m using this post to learn and organize information in this area. I didn’t see much information about it online either, so I’m sharing it~">
+<meta name="application-name" content="seisokeii の blog">
+<meta name="apple-mobile-web-app-title" content="seisokeii の blog"><meta name="referrer" content="strict-origin-when-cross-origin" /><meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1b1c20"><link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/" /><link rel="alternate" hreflang="en" href="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/" /><link rel="alternate" hreflang="zh-TW" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/" /><link rel="alternate" hreflang="x-default" href="https://seisokeii.github.io/zh-tw/posts/transceiver/transceiver-intro-01/" /><link rel="author" href="https://github.com/seisokeii" /><link rel="prev" href="https://seisokeii.github.io/en/posts/sonic/sonic-kvm-init-setup/" /><link rel="next" href="https://seisokeii.github.io/en/posts/sonic/sonic-installation-via-onie/" /><link rel="stylesheet" href="/css/style.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://seisokeii.github.io/#person-seisokeii","@type":"Person","name":"seisokeii","url":"https://github.com/seisokeii"},"dateModified":"2025-05-05T23:39:27+08:00","datePublished":"2025-05-05T23:39:27+08:00","genre":"posts","headline":"Introduction to Fiber Optic Transceiver Module Types","image":["https://seisokeii.github.io/images/transceiver/xcver-intro-01/xcver-32O-cage.png"],"inLanguage":"en","keywords":"Transceiver, Edgecore","mainEntityOfPage":{"@id":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"seisokeii"},"url":"https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/","wordCount":3383}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto" data-pagefind-ignore="all"><script>
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              document.body.setAttribute('theme', isDark ? 'dark' : 'light');
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+             
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+             
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme'), 'dark'].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
+
+            applyTheme();
+             
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+             
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+             
+            window.addEventListener('beforeprint', () => paint(false));
+            window.addEventListener('afterprint', repaint);
+          })();
+        </script>
+
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/en/posts/"> Posts </a><a class="menu-item" href="/en/tags/"> Tags </a><a class="menu-item" href="/en/categories/"> Categories </a><span class="menu-item delimiter"></span><button type="button" class="menu-item search-toggle link-like" id="search-toggle-desktop" title="Search" aria-label="Search" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+                    </button><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-desktop" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-01/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-01/">繁體中文</option></select>
+                </span></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/en/" title="seisokeii blog">seisokeii の blog</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="Menu" aria-label="Menu" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <button type="button" class="search-toggle" id="search-toggle-mobile" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="/ Control+K Meta+K">
+                        <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                        <span class="search-placeholder">Search titles or contents...</span>
+                    </button>
+                </div><a class="menu-item" href="/en/posts/" title="">Posts</a><a class="menu-item" href="/en/tags/" title="">Tags</a><a class="menu-item" href="/en/categories/" title="">Categories</a><button type="button" class="menu-item theme-switch link-like" title="Switch Theme" aria-label="Switch Theme" data-label="Switch Theme" data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark"><svg class="icon theme-icon-auto" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg><svg class="icon theme-icon-light" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon theme-icon-dark" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg>
+</button>
+<span class="menu-item language link-like" title="Select Language">
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>
+                    <select class="language-select" id="language-select-mobile" aria-label="Select Language" onchange="location = this.value;"><option value="/en/posts/transceiver/transceiver-intro-01/" selected>English</option><option value="/zh-tw/posts/transceiver/transceiver-intro-01/">繁體中文</option></select>
+                </span></div>
+    </div>
+</header><dialog class="search-dialog" id="search-dialog" aria-label="Search">
+    <div class="search-panel" role="search">
+        <div class="search-bar">
+            <div class="search-field">
+                <span class="search-icon"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span>
+                <input type="text" class="search-input" id="search-input" role="combobox" aria-label="Search" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" placeholder="Search titles or contents..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                <span class="search-loading" id="search-loading" hidden>
+                    <svg class="icon icon-spin" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg>
+                </span>
+                <button type="button" class="search-clear link-like" id="search-clear" title="Clear" aria-label="Clear" hidden>
+                    <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="search-cancel link-like" id="search-cancel">Cancel</button>
+        </div>
+        <div class="search-dropdown" id="search-dropdown" hidden>
+            <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+            <div class="search-empty" id="search-empty" hidden></div>
+            <div class="search-footer">
+                <label class="search-shortcut">
+                    <input type="checkbox" id="search-slash" checked> Press / to open search
+                </label>
+                <span class="search-by">
+                    Search by <a href="https://www.fusejs.io/" rel="noopener noreferrer" target="_blank">Fuse.js</a>
+                </span>
+            </div>
+        </div>
+        <div class="search-status" id="search-status" role="status"></div>
+    </div>
+</dialog>
+<main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">Contents</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title title-flip-in" data-pagefind-meta="title[data-title]" data-title="Introduction to Fiber Optic Transceiver Module Types">Introduction to Fiber Optic Transceiver Module Types</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line">
+                <span class="post-author"><a href="https://github.com/seisokeii" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>seisokeii</a></span>&nbsp;<span class="post-category">included in <a href="/en/categories/transceiver/"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M64 400l384 0c8.8 0 16-7.2 16-16l0-240c0-8.8-7.2-16-16-16l-149.3 0c-17.3 0-34.2-5.6-48-16L212.3 83.2c-2.8-2.1-6.1-3.2-9.6-3.2L64 80c-8.8 0-16 7.2-16 16l0 288c0 8.8 7.2 16 16 16zm384 48L64 448c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l138.7 0c13.8 0 27.3 4.5 38.4 12.8l38.4 28.8c5.5 4.2 12.3 6.4 19.2 6.4L448 80c35.3 0 64 28.7 64 64l0 240c0 35.3-28.7 64-64 64z"/></svg>Transceiver</a></span></div>
+            <div class="post-meta-line"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M120 0c13.3 0 24 10.7 24 24l0 40 160 0 0-40c0-13.3 10.7-24 24-24s24 10.7 24 24l0 40 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-40c0-13.3 10.7-24 24-24zM384 432c8.8 0 16-7.2 16-16l0-64-88 0 0 80 72 0zm16-128l0-80-88 0 0 80 88 0zm-136 0l0-80-80 0 0 80 80 0zm-128 0l0-80-88 0 0 80 88 0zM48 352l0 64c0 8.8 7.2 16 16 16l72 0 0-80-88 0zm136 0l0 80 80 0 0-80-80 0zM120 112l-56 0c-8.8 0-16 7.2-16 16l0 48 352 0 0-48c0-8.8-7.2-16-16-16l-264 0z"/></svg>&nbsp;<time datetime="2025-05-05">2025-05-05</time>&nbsp;<svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M36.4 353.2c4.1-14.6 11.8-27.9 22.6-38.7l181.2-181.2 33.9-33.9c16.6 16.6 51.3 51.3 104 104l33.9 33.9-33.9 33.9-181.2 181.2c-10.7 10.7-24.1 18.5-38.7 22.6L30.4 510.6c-8.3 2.3-17.3 0-23.4-6.2S-1.4 489.3 .9 481L36.4 353.2zm55.6-3.7c-4.4 4.7-7.6 10.4-9.3 16.6l-24.1 86.9 86.9-24.1c6.4-1.8 12.2-5.1 17-9.7L91.9 349.5zm354-146.1c-16.6-16.6-51.3-51.3-104-104L308 65.5C334.5 39 349.4 24.1 352.9 20.6 366.4 7 384.8-.6 404-.6S441.6 7 455.1 20.6l35.7 35.7C504.4 69.9 512 88.3 512 107.4s-7.6 37.6-21.2 51.1c-3.5 3.5-18.4 18.4-44.9 44.9z"/></svg>&nbsp;3383 words&nbsp;
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>&nbsp;7 minutes&nbsp;
+            </div></div><figure class="featured-image"><img src="/images/transceiver/xcver-intro-01/xcver-32O-cage.png" alt="/images/transceiver/xcver-intro-01/xcver-32O-cage.png" title="/images/transceiver/xcver-intro-01/xcver-32O-cage.png" loading="eager" fetchpriority="high" /></figure><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>Contents</span>
+                    <span><svg class="icon details-icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#modulation">Modulation</a>
+      <ul>
+        <li><a href="#nrz-non-return-to-zero">NRZ (Non-Return-to-Zero)</a></li>
+        <li><a href="#pam4-pulse-amplitude-modulation-4-level">PAM4 (Pulse Amplitude Modulation 4-Level)</a></li>
+      </ul>
+    </li>
+    <li><a href="#wdm">WDM</a>
+      <ul>
+        <li><a href="#cwdm-coarse-wavelength-division-multiplexer">CWDM (Coarse Wavelength Division Multiplexer)</a></li>
+        <li><a href="#dwdm-dense-wavelength-division-multiplexer">DWDM (Dense Wavelength Division Multiplexer)</a></li>
+      </ul>
+    </li>
+    <li><a href="#pam4--wdm-applications">PAM4 &amp; WDM Applications</a></li>
+    <li><a href="#so-many-kinds-of-optical-modules">So Many Kinds of Optical Modules???</a>
+      <ul>
+        <li><a href="#sfp--sfp--sfp28">SFP / SFP+ / SFP28</a></li>
+        <li><a href="#qsfp">QSFP+</a></li>
+        <li><a href="#qsfp28">QSFP28</a></li>
+        <li><a href="#qsfp56">QSFP56</a></li>
+        <li><a href="#qsfp56-dd-qsfp-dd">QSFP56-DD (QSFP-DD)</a></li>
+        <li><a href="#qsfp112">QSFP112</a></li>
+        <li><a href="#qsfp112-dd">QSFP112-DD</a></li>
+        <li><a href="#osfp112--osfp112-rhs">OSFP112 / OSFP112-RHS</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+    <li><a href="#mpo-fiber-cables">MPO Fiber Cables</a></li>
+    <li><a href="#breakoutfanout">Breakout/Fanout</a>
+      <ul>
+        <li><a href="#fun-fact">Fun Fact</a></li>
+      </ul>
+    </li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>The picture above is a switch with OSFP ports. They keep getting chunkier (灬ºωº灬)</p>
+<hr>
+<p>Once you&rsquo;ve got money and want to buy 400G and 800G switches to play with AI networking, you discover there are a ton of optical modules. Which one should you pick&hellip;</p>
+<p>After finishing my military service and returning from the underworld, I started working and adjusting to corporate wage-slave life. But before that I&rsquo;d been doing operations in a small unit&rsquo;s server room and rarely touched high-speed networking, so I didn&rsquo;t know much about high-speed optical modules.
+I&rsquo;m using this post to learn and organize information in this area. I didn&rsquo;t see much information about it online either, so I&rsquo;m sharing it~</p>
+<p>I&rsquo;ll go through it based on <a href="https://www.edge-core.com/tw/products/Transceivers/" target="_blank" rel="noopener noreferrer ">my current company&rsquo;s products</a>. I&rsquo;ll focus on datacenter-related applications, since that&rsquo;s where I&rsquo;m making my living right now.</p>
+<blockquote>
+<p>Since I&rsquo;m a hardware noob, I&rsquo;ll try to explain things in a way that even IT beginners can understand.</p>
+</blockquote>
+<blockquote>
+<p>I don&rsquo;t really like using other people&rsquo;s images, but there&rsquo;s just too much information and others draw it better than I do&hellip; Every borrowed image comes with a link, so feel free to check out the originals!</p>
+</blockquote>
+<p>This post will try to go in sequential order, which makes cause and effect easier to follow. Hopefully it helps everything click~</p>
+<h2 id="modulation"><a href="#modulation" class="header-mark" aria-labelledby="loveit-heading-6413238410d24d576c86f6f36e2a1359188a1a6e2c664c40178d9af610821c19"></a><span id="loveit-heading-6413238410d24d576c86f6f36e2a1359188a1a6e2c664c40178d9af610821c19">Modulation</span></h2>
+<p>Before looking at optical modules, we first need to understand how transmission works, i.e. the &ldquo;modulation&rdquo; of light and electricity (which relates to speed), meaning how light or electrical signals are sent. The two types are NRZ (Non-Return-to-Zero) and PAM4 (Pulse Amplitude Modulation 4-Level).</p>
+<h3 id="nrz-non-return-to-zero"><a href="#nrz-non-return-to-zero" class="header-mark" aria-labelledby="loveit-heading-6b784bbc2e8dde5f2e67ca1b73e75176ac771187dcedaf5bd15a505f48bf82fd"></a><span id="loveit-heading-6b784bbc2e8dde5f2e67ca1b73e75176ac771187dcedaf5bd15a505f48bf82fd">NRZ (Non-Return-to-Zero)</span></h3>
+<p>In the transmission world, you often see thresholds set for low and high voltage to represent 0 and 1, and that&rsquo;s how NRZ is implemented. The high/low voltage is held for a period of time, called the UI (Unit Interval)
+This means NRZ uses only one bit per symbol, so its bit rate and baud rate are the same.</p>
+<p>NRZ is simple to implement. Early 1Gbps ~ 25Gbps, and even 100Gbps (4x25Gbps), were all done this way.
+But for today&rsquo;s networks where 400G/800G is the norm, NRZ would have to raise its bit rate and baud rate to hit those speeds, which runs into physical problems. Fiber loss also increases as frequency goes up.</p>
+<h3 id="pam4-pulse-amplitude-modulation-4-level"><a href="#pam4-pulse-amplitude-modulation-4-level" class="header-mark" aria-labelledby="loveit-heading-31e35fb2b5bffdcbe3a11fe57d308e393dcc92c331adf048179ce82297aae30b"></a><span id="loveit-heading-31e35fb2b5bffdcbe3a11fe57d308e393dcc92c331adf048179ce82297aae30b">PAM4 (Pulse Amplitude Modulation 4-Level)</span></h3>
+<p>To solve NRZ&rsquo;s problem, PAM4 adds more levels, i.e. one more bit, so the original two signals, 0 or 1, become four signals: 00, 01, 10, 11.
+You can just look at this diagram. Image from <a href="https://blog.samtec.com/post/understanding-nrz-and-pam4-signaling/" target="_blank" rel="noopener noreferrer ">https://blog.samtec.com</a></p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-NRZ-PAM4-eyediagram.png" title="/images/transceiver/xcver-intro-01/xcver-NRZ-PAM4-eyediagram.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-NRZ-PAM4-eyediagram.png" data-sub-html="<h2>NRZ vs. PAM4 eye diagram</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-NRZ-PAM4-eyediagram.png" alt="/images/transceiver/xcver-intro-01/xcver-NRZ-PAM4-eyediagram.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">NRZ vs. PAM4 eye diagram</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Compared to NRZ, at the same bit rate PAM4&rsquo;s baud rate is half of NRZ&rsquo;s. As high-speed frequencies go up, PAM4&rsquo;s lower baud rate means less loss.</p>
+<p>But that doesn&rsquo;t mean PAM4 has no downsides and crushes NRZ. Because PAM4 squeezes four levels into the same space, each eye is only 1/3 the height of NRZ&rsquo;s, so a little interference can cause trouble.
+In other words, the SNR (signal-to-noise ratio) is lower, which raises the BER (bit error rate), so FEC (forward error correction) is needed to correct errors.</p>
+<p>On cost, PAM4&rsquo;s low SNR means more complex signal processing is needed, which also raises power consumption, heat, and price.</p>
+<blockquote>
+<p>PAM4 itself doesn&rsquo;t create multiple lanes or channels. What it does is double the transmission rate of each lane/channel (compared to NRZ at the same baud rate)</p>
+</blockquote>
+<p>One more point: in hardware it roughly looks like this:</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-laser-diode.png" title="/images/transceiver/xcver-intro-01/xcver-laser-diode.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-laser-diode.png" data-sub-html="<h2>Laser diode in an optical module</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-laser-diode.png" alt="/images/transceiver/xcver-intro-01/xcver-laser-diode.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Laser diode in an optical module</figcaption>
+            </figure>
+    </div>
+</div>
+<p>Also, I could never figure out how light can carry four signal levels. Isn&rsquo;t light continuous? But when I asked my coworker, an optics guru, they said it&rsquo;s done with current. Converting light back to electricity in fiber works roughly the same way. (For electrical signals, you just use voltage.)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-optical-intensite.png" title="/images/transceiver/xcver-intro-01/xcver-optical-intensite.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-optical-intensite.png" data-sub-html="<h2>Different currents correspond to different light intensities</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-optical-intensite.png" alt="/images/transceiver/xcver-intro-01/xcver-optical-intensite.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Different currents correspond to different light intensities</figcaption>
+            </figure>
+    </div>
+</div>
+<p>You can also refer to this site: <a href="https://www.i-pex.com/zh-tw/library/article/what-is-pam" target="_blank" rel="noopener noreferrer ">What is PAMx (x=2, 3, 4&hellip;) signaling? (in Chinese)</a></p>
+<hr>
+<h2 id="wdm"><a href="#wdm" class="header-mark" aria-labelledby="loveit-heading-4c3b56d098a78e1f81c285a531829700001acdff0db12dfec4d6cd631f473a20"></a><span id="loveit-heading-4c3b56d098a78e1f81c285a531829700001acdff0db12dfec4d6cd631f473a20">WDM</span></h2>
+<p>Now that we know how light is transmitted, the next question is how to carry multiple different optical signals on a single fiber at the same time (using different wavelengths), i.e. WDM (Wavelength Division Multiplexing).</p>
+<p>For WDM, let&rsquo;s look at two simple categories: CWDM (Coarse Wavelength Division Multiplexer) and DWDM (Dense Wavelength Division Multiplexer).</p>
+<h3 id="cwdm-coarse-wavelength-division-multiplexer"><a href="#cwdm-coarse-wavelength-division-multiplexer" class="header-mark" aria-labelledby="loveit-heading-f09884380113deb0c1a7ffc8e90f8596bc92fe9ecfa1f8c3fb0bb5bbc33f6d74"></a><span id="loveit-heading-f09884380113deb0c1a7ffc8e90f8596bc92fe9ecfa1f8c3fb0bb5bbc33f6d74">CWDM (Coarse Wavelength Division Multiplexer)</span></h3>
+<p>Coarse means &ldquo;wide, rough&rdquo;. CWDM spacing is usually 20nm, i.e. the different wavelengths are 20nm apart. CWDM&rsquo;s wavelength range is 1271 ~ 1611nm, with 18 wavelengths in total. See the diagram below: image from <a href="https://fibconet.com/zh-tw/what-does-wdm-and-dwdm-meaning/" target="_blank" rel="noopener noreferrer ">CWDM DWDM wavelength diagram</a></p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-cwdm-dwdm-wavelength.png" title="/images/transceiver/xcver-intro-01/xcver-cwdm-dwdm-wavelength.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-cwdm-dwdm-wavelength.png" data-sub-html="<h2>CWDM DWDM wavelength diagram</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-cwdm-dwdm-wavelength.png" alt="/images/transceiver/xcver-intro-01/xcver-cwdm-dwdm-wavelength.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">CWDM DWDM wavelength diagram</figcaption>
+            </figure>
+    </div>
+</div>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-wdm-band.png" title="/images/transceiver/xcver-intro-01/xcver-wdm-band.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-wdm-band.png" data-sub-html="<h2>CWDM DWDM bands</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-wdm-band.png" alt="/images/transceiver/xcver-intro-01/xcver-wdm-band.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">CWDM DWDM bands</figcaption>
+            </figure>
+    </div>
+</div>
+<p>There are roughly these bands: (image above from <a href="https://www.thefoa.org/tech/ref/basic/SMbands.html" target="_blank" rel="noopener noreferrer ">Fiber Optic Network Optical Wavelength Transmission Bands</a>)</p>
+<ul>
+<li>O-band (1260 – 1360 nm): low dispersion, short-to-medium distance data communication, PON upstream.</li>
+<li>E-band (1360 – 1460 nm): used to have a water peak problem; CWDM extension. (There&rsquo;s technology to reduce it now: Low Water Peak Fiber, LWPF, e.g. the G.652.D standard)</li>
+<li>S-band (1460 – 1530 nm): PON downstream, CWDM.</li>
+<li>C-band (1530 – 1565 nm): the top band, lowest loss, the core EDFA range, the workhorse of DWDM.</li>
+<li>L-band (1565 – 1625 nm): second-lowest loss, EDFA usable, DWDM capacity expansion, also used by OTDR.</li>
+<li>U-band (1625 – 1675 nm): mainly used for monitoring (OTDR).</li>
+</ul>
+<blockquote>
+<p>The descriptions above may change over time. For example, C and L are already crowded now, so other bands may be used for expansion in the future. See <a href="https://yingdapc.com/zh-TW/%E5%85%89%E9%80%9A%E8%A8%8A3%E5%80%8B%E6%96%B0%E9%A0%BB%E6%AE%B5CE-CPP%E5%92%8CCL%E9%A0%BB%E6%AE%B5/" target="_blank" rel="noopener noreferrer ">New optical communication bands: CE, Cpp, C+L (in Chinese)</a>.</p>
+</blockquote>
+<p>Since WDM has different wavelengths that all need to run on one fiber at the same time, there&rsquo;s usually a MUX/DEMUX (multiplexer/demultiplexer) to do this. See the diagram below: image from <a href="https://fibconet.com/zh-tw/what-does-wdm-and-dwdm-meaning/" target="_blank" rel="noopener noreferrer ">MUX DEMUX diagram</a></p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-mux-demux-01.png" title="/images/transceiver/xcver-intro-01/xcver-mux-demux-01.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-mux-demux-01.png" data-sub-html="<h2>MUX DEMUX diagram</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-mux-demux-01.png" alt="/images/transceiver/xcver-intro-01/xcver-mux-demux-01.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">MUX DEMUX diagram</figcaption>
+            </figure>
+    </div>
+</div>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-mux-demux-02.png" title="/images/transceiver/xcver-intro-01/xcver-mux-demux-02.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-mux-demux-02.png" data-sub-html="<h2>MUX DEMUX lane/channel diagram</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-mux-demux-02.png" alt="/images/transceiver/xcver-intro-01/xcver-mux-demux-02.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">MUX DEMUX lane/channel diagram</figcaption>
+            </figure>
+    </div>
+</div>
+<blockquote>
+<p>Lane and channel are drawn this way because the NIC side usually says lane (electrical), while WDM says channel (optical). Mixing them up is fine too, as long as people understand XD</p>
+</blockquote>
+<blockquote>
+<p>In parallel fiber designs, each fiber pair is one channel; in WDM designs, each wavelength can be seen as one channel.</p>
+</blockquote>
+<p>The MUX/DEMUX used by CWDM is passive, meaning it needs no extra power. And because the wavelength spacing is wide, it doesn&rsquo;t need very high manufacturing precision, which makes it cheap.</p>
+<h3 id="dwdm-dense-wavelength-division-multiplexer"><a href="#dwdm-dense-wavelength-division-multiplexer" class="header-mark" aria-labelledby="loveit-heading-63e4202f97789c4f9fc705519562626f8f39bb2158e8bc903541b8d658a07312"></a><span id="loveit-heading-63e4202f97789c4f9fc705519562626f8f39bb2158e8bc903541b8d658a07312">DWDM (Dense Wavelength Division Multiplexer)</span></h3>
+<p>Dense means tightly packed. Compared to CWDM, DWDM wavelength spacing is about 0.4 ~ 0.8nm, almost a hundred times smaller than CWDM. (See the CWDM DWDM wavelength diagram above.)</p>
+<p>It&rsquo;s usually used for long-distance transmission. Running fiber is priced by the meter, so over long distances the cost gets very high, which means you can&rsquo;t use CWDM for long haul.</p>
+<p>Of course, fitting so many wavelengths so close together in one channel requires very high precision, and it also brings power and heat problems. Solving those problems makes it very expensive too.</p>
+<blockquote>
+<p>Ultra-long distances usually also use optical amplifiers. You can search for &ldquo;EDFA&rdquo;. Of course there are compatibility issues too, which I won&rsquo;t get into here.</p>
+</blockquote>
+<p>Besides CWDM and DWDM, there are other kinds of WDM, but they&rsquo;re just variations on the same principle.</p>
+<p>Now that we know how light is transmitted, let&rsquo;s look at how today&rsquo;s optical module speeds are put together.</p>
+<hr>
+<h2 id="pam4--wdm-applications"><a href="#pam4--wdm-applications" class="header-mark" aria-labelledby="loveit-heading-ffec43e6de746504e18abd3e3cb472b31e040560d4810d862acf80bfe58e976a"></a><span id="loveit-heading-ffec43e6de746504e18abd3e3cb472b31e040560d4810d862acf80bfe58e976a">PAM4 &amp; WDM Applications</span></h2>
+<p>In the NRZ section, I mentioned that 100G used to be done with NRZ. But now we&rsquo;re in the era of 400G/800G, with 1.6T coming soon, and at these speeds PAM4 has taken over.</p>
+<p>Taking 400G as an example, CWDM4 has four wavelengths (1271 nm, 1291 nm, 1311 nm, 1331 nm), and each wavelength channel uses faster 100 Gbps PAM4 modulation.</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-pam4-cwdm4.png" title="/images/transceiver/xcver-intro-01/xcver-pam4-cwdm4.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-pam4-cwdm4.png" data-sub-html="<h2>PAM4 applied to CWDM4</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-pam4-cwdm4.png" alt="/images/transceiver/xcver-intro-01/xcver-pam4-cwdm4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">PAM4 applied to CWDM4</figcaption>
+            </figure>
+    </div>
+</div>
+<p>For 100G, each lane is just 25G NRZ instead.</p>
+<blockquote>
+<p>In the diagram, the right side only shows one line. This diagram uses 400G-FR4 (4-lane) as the example, which only needs one fiber pair (2 fibers), so it uses an LC connector. Of course there are other models I&rsquo;ll get to later. If it needs more than one pair (2 fibers), you have to switch to an MPO connector.</p>
+</blockquote>
+<p>That&rsquo;s roughly the simple intro. Once you know all this, optical module speeds are just combinations put together, whether they use NRZ or PAM4 modulation.</p>
+<p>Even more plainly: speeds stack up through WDM, and the base speed is decided by the modulation. For example, 10/25G NRZ combined with CWDM4 gives 10x4G/25x4G, i.e. 40G/100G.
+Oh right! You can also just send four parallel fibers without WDM. Then you don&rsquo;t need a MUX to combine them into one fiber, so you can skip WDM entirely and raise the speed just by adding channels (common with MPO connectors).
+So you&rsquo;ll notice that PAM4+WDM is commonly used with LC connectors.</p>
+<p>With all that in mind, when you pick an optical module in the future, especially a high-speed one to plug into a switch, you need to know how the light travels. It won&rsquo;t necessarily work just because the module speed matches. You also need to understand how the switch&rsquo;s optical port sends signals to pick the right module.</p>
+<hr>
+<h2 id="so-many-kinds-of-optical-modules"><a href="#so-many-kinds-of-optical-modules" class="header-mark" aria-labelledby="loveit-heading-f951c96d697ccabeeebc43ee763ad652d8afaf7046715fb73788b5c0954d6164"></a><span id="loveit-heading-f951c96d697ccabeeebc43ee763ad652d8afaf7046715fb73788b5c0954d6164">So Many Kinds of Optical Modules???</span></h2>
+<p>The modules below are mainly based on the <a href="https://www.edge-core.com/tw/products/transceiver-and-cables/" target="_blank" rel="noopener noreferrer ">official website</a>, <del>though there are models that don&rsquo;t appear on the website XD</del></p>
+<ul>
+<li>SFP (ET4202)</li>
+<li>SFP+ (ET5402)</li>
+<li>SFP28 (ET7302)
+<ul>
+<li>ZR, ER???</li>
+</ul>
+</li>
+<li>QSFP+ (ET6401/6402)</li>
+<li>QSFP28 (ET7402)
+<ul>
+<li>DR, FR???</li>
+</ul>
+</li>
+<li>QSFP56 (ET7452)</li>
+<li>QSFP56-DD (ET7502)</li>
+<li>QSFP112 (ET7512)</li>
+<li>OSFP112/OSFP112-RHS (ET7511)</li>
+<li>QSFP112-DD (ET8002)</li>
+<li>OSFP112 (ET8001)</li>
+<li>??????</li>
+</ul>
+<h3 id="sfp--sfp--sfp28"><a href="#sfp--sfp--sfp28" class="header-mark" aria-labelledby="loveit-heading-a80f30ba64dafe87a153fb40c364b6e6d82cc9e3947e865fa7bd83c14ed77cfb"></a><span id="loveit-heading-a80f30ba64dafe87a153fb40c364b6e6d82cc9e3947e865fa7bd83c14ed77cfb">SFP / SFP+ / SFP28</span></h3>
+<p>SFP/SFP+ is simply 1G/10G. The models are SX/SR (550m/300m), LX/LR (10km), EX/ER (40km), ZX/ZR (80km). You&rsquo;ll notice 10G just swaps the X for an R, and the distance gets longer and longer.
+Some modules show up as CDR models. That&rsquo;s not a label for distance/fiber type like SX/SR; it&rsquo;s a functional circuit built into the optical module, mainly used to improve signal quality and increase transmission stability and reliability.</p>
+<p>SFP28 is 25G~ Huh? Why does it say 28 but it&rsquo;s 25G?</p>
+<p>The &ldquo;28&rdquo; in SFP28 refers to the maximum signaling rate its electrical interface is designed to support, about 28 Gbps, or more precisely, 28 GBaud with NRZ signaling. However, SFP28&rsquo;s most common use is 25 Gigabit Ethernet (25GbE).
+This gets into the topic of line rate vs. data rate.</p>
+<p>Simply put, the line coding uses 64b/66b encoding (IEEE 802.3by). That means for every 64 bits of actual data, 66 bits of signal are sent. That adds 2/64 = 3.125% overhead.
+So to reach a 25 Gbps actual data rate (data rate or throughput), the required line rate is actually 25 Gbps x (66/64) = 25.78125 Gbps. Other protocol considerations come in too, like FEC also needing to be transmitted, so headroom was built in from the start.</p>
+<h3 id="qsfp"><a href="#qsfp" class="header-mark" aria-labelledby="loveit-heading-b29f5e6897531d4674d64737140cbbdfa0d80018183da5863fd76e13fc938a33"></a><span id="loveit-heading-b29f5e6897531d4674d64737140cbbdfa0d80018183da5863fd76e13fc938a33">QSFP+</span></h3>
+<p>QSFP+ brings us to 40G, and that number comes from four 10G lanes of NRZ, or PAM4 (only used later in newer ones), combined with CWDM.</p>
+<h3 id="qsfp28"><a href="#qsfp28" class="header-mark" aria-labelledby="loveit-heading-bb3958778d319455e2c5b3824601c673f00a527c308dff57cce23e0ac02cbae9"></a><span id="loveit-heading-bb3958778d319455e2c5b3824601c673f00a527c308dff57cce23e0ac02cbae9">QSFP28</span></h3>
+<p>This is where it starts to get a tiny, tiny bit messy&hellip; Before 100G, most things used NRZ, but once speeds went up, PAM4 started being used to reach higher speeds. This is the watershed. From here on, it&rsquo;s all PAM4~</p>
+<p>Q is &ldquo;Quad&rdquo;, meaning 4, so early on it was 4 lanes, each with a max rate of 28Gbps. But as I said earlier, in actual use it&rsquo;s about 25Gbps, so four of them add up to 100G.</p>
+<p>Besides the SR/LR/ER/ZR mentioned earlier, DR (500m) / FR (2km) were added, and of course you&rsquo;ll also see names like PSM4, CWDM4, and ones with numbers.</p>
+<p>Some modules come with DDM (Digital Diagnostics Monitoring), which means they can read and monitor key internal operating parameters of the optical module in real time. You only use this if you need it.</p>
+<p>At this point we can do a quick summary: all those models are really just chosen based on the distance you want. It&rsquo;s the same logic as SR/LR on SFP, but because datacenter needs are so diverse, there are a lot more models to cover different distances, like between racks or between datacenters.
+The connector question mainly depends on your needs. Short distances usually use MPO, and longer ones use LC. MPO has many fiber cores, and over long distances the more cores you run, the more expensive it gets, so long distances almost always use LC. You&rsquo;ll notice SR/DR mostly use MPO, and the other four all use LC.</p>
+<blockquote>
+<p>The naming roughly works like this: number of fiber connectors + SR/DR/FR/LR/ER/ZR + number of channels.</p>
+</blockquote>
+<h3 id="qsfp56"><a href="#qsfp56" class="header-mark" aria-labelledby="loveit-heading-bb4fa92a944abcbcbd058062c86d80429fb1763b45c564fc0b3bc19cad83ef6a"></a><span id="loveit-heading-bb4fa92a944abcbcbd058062c86d80429fb1763b45c564fc0b3bc19cad83ef6a">QSFP56</span></h3>
+<p>56 means a max of 56Gbps, but in practice it&rsquo;s about 50Gbps. Here it&rsquo;s 28 GBaud using PAM4, which is how you get 56Gbps. Same as before, Q means 4 lanes, so the speed it adds up to (4x50G) is the less common 200G.</p>
+<h3 id="qsfp56-dd-qsfp-dd"><a href="#qsfp56-dd-qsfp-dd" class="header-mark" aria-labelledby="loveit-heading-0dadc89e07245a0ffa3317b6d421d81ee130019ac4023e16303f8be4acf4f7af"></a><span id="loveit-heading-0dadc89e07245a0ffa3317b6d421d81ee130019ac4023e16303f8be4acf4f7af">QSFP56-DD (QSFP-DD)</span></h3>
+<p>This is where 400G starts~ The DD in the model name means Double Density. Simply put, they tweaked the gold fingers and added a second row, which doubles the bandwidth.
+See the picture below: (sorry, I only had 800G on hand, not 400G, but it&rsquo;s about the same)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-DD-vs-nonDD.jpeg" title="/images/transceiver/xcver-intro-01/xcver-DD-vs-nonDD.jpeg" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-DD-vs-nonDD.jpeg" data-sub-html="<h2>Gold fingers with and without DD</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-DD-vs-nonDD.jpeg" alt="/images/transceiver/xcver-intro-01/xcver-DD-vs-nonDD.jpeg" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Gold fingers with and without DD</figcaption>
+            </figure>
+    </div>
+</div>
+<p>I mentioned the naming format earlier, <code>number of fiber connectors + SR/DR/FR/LR/ER/ZR + number of channels</code>. When there&rsquo;s more than one fiber connector, it looks like this picture.</p>
+<p>DD adds a second row of gold fingers, which is clearly longer in the picture, so you get 8 lanes. Each lane was 50G, so 8x50G is today&rsquo;s 400G.
+Simply put: Q = 4, and if the model has DD, it&rsquo;s 4 (Q) x 2 (DD) = 8 lanes, each 56G (50G), so 8x50G = 400G. OSFP might get a DD version in the future, or it might get redesigned.</p>
+<p>One more thing: everything in the DD family is backward compatible. For example, a QSFP56-DD port can take a QSFP56, but a port that only supports QSFP56 can&rsquo;t take a DD, because it&rsquo;s too long to fit ^^</p>
+<h3 id="qsfp112"><a href="#qsfp112" class="header-mark" aria-labelledby="loveit-heading-6ee96c9d5c83a2f67cad2717254cbe1615a853567b95ceb55a8166f380958c50"></a><span id="loveit-heading-6ee96c9d5c83a2f67cad2717254cbe1615a853567b95ceb55a8166f380958c50">QSFP112</span></h3>
+<p>Here, the per-lane speed gets upgraded: each lane reaches 112G (about 106.25G), produced by 56 GBaud with PAM4.
+Again Q means four lanes, 112G each, which gives 400G.</p>
+<p>So that&rsquo;s 400G here. You can see technology has kept improving, pushing a single lane up to 112G.
+Be especially careful: QSFP112 and QSFP56-DD are both 400G, but they have different lane counts, different per-lane speeds, and even different fiber cable specs that don&rsquo;t line up, so connecting the two ends to each other won&rsquo;t work.
+The picture says it all: (below is the module&rsquo;s datasheet, which you can download from the <a href="https://www.edge-core.com/tw/products/transceiver-and-cables/?query_type_datarate=or&amp;filter_datarate=400g" target="_blank" rel="noopener noreferrer ">official website</a>)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-qsfp112toqsfp56dd.png" title="/images/transceiver/xcver-intro-01/xcver-qsfp112toqsfp56dd.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-qsfp112toqsfp56dd.png" data-sub-html="<h2>Connecting QSFP112 to QSFP56-DD</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-qsfp112toqsfp56dd.png" alt="/images/transceiver/xcver-intro-01/xcver-qsfp112toqsfp56dd.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">Connecting QSFP112 to QSFP56-DD</figcaption>
+            </figure>
+    </div>
+</div>
+<blockquote>
+<p>Did you also notice that SR4/DR4 use MPO12, and SR8/DR8 use MPO16? ^^</p>
+</blockquote>
+<h3 id="qsfp112-dd"><a href="#qsfp112-dd" class="header-mark" aria-labelledby="loveit-heading-f849928338de79299c94a74bcc2811851de09141ba2b073e303a01332c9d577f"></a><span id="loveit-heading-f849928338de79299c94a74bcc2811851de09141ba2b073e303a01332c9d577f">QSFP112-DD</span></h3>
+<p>Same idea as before: Q plus DD gives 8 lanes, each 112G (56G PAM4). Multiply them and you get 800G. The matching product is the ET8002-SR8.</p>
+<p>There&rsquo;s another one, the ET8002-2DR4. It looks very similar, but 2DR4 has two fiber connectors (see the gold finger comparison picture), and this module gets there by splitting into two 400Gs.
+It looks like this: (you can download this image from the <a href="https://www.edge-core.com/tw/product/et8002-2dr4/" target="_blank" rel="noopener noreferrer ">official website</a>)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-et8002-2dr4.png" title="/images/transceiver/xcver-intro-01/xcver-et8002-2dr4.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-et8002-2dr4.png" data-sub-html="<h2>ET8002-2DR4 structure</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-et8002-2dr4.png" alt="/images/transceiver/xcver-intro-01/xcver-et8002-2dr4.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">ET8002-2DR4 structure</figcaption>
+            </figure>
+    </div>
+</div>
+<h3 id="osfp112--osfp112-rhs"><a href="#osfp112--osfp112-rhs" class="header-mark" aria-labelledby="loveit-heading-c6c532a3dc155b2b2c99883ca73be3c6db6ed0af1a345424672a3a659eef915a"></a><span id="loveit-heading-c6c532a3dc155b2b2c99883ca73be3c6db6ed0af1a345424672a3a659eef915a">OSFP112 / OSFP112-RHS</span></h3>
+<p>This is where a new form factor shows up: OSFP (Octal Small Form Factor Pluggable). OSFP was redesigned from scratch and has 8 (octal) lanes by default.</p>
+<p>OSFP112&rsquo;s speed is 8x112G, which comes out to about 800G~</p>
+<p>There are two kinds of OSFP, depending on whether the module has heatsink fins. See the picture below: (both modules in the picture are OSFP112)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-heat-top.jpeg" title="/images/transceiver/xcver-intro-01/xcver-heat-top.jpeg" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-heat-top.jpeg" data-sub-html="<h2>With and without heatsink fins</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-heat-top.jpeg" alt="/images/transceiver/xcver-intro-01/xcver-heat-top.jpeg" loading="lazy" decoding="async" /></a><figcaption class="image-caption">With and without heatsink fins</figcaption>
+            </figure>
+    </div>
+</div>
+<p>The port sizes on the switch are also very different. See the picture below: (the green one is a QSFP112-DD; you can see it doesn&rsquo;t come close to filling an OSFP slot)</p>
+<div style="display: flex; justify-content: center;">
+    <div style="width: 70%;">
+        <figure><a class="lightgallery" href="/images/transceiver/xcver-intro-01/xcver-32O-32D.png" title="/images/transceiver/xcver-intro-01/xcver-32O-32D.png" data-thumbnail="/images/transceiver/xcver-intro-01/xcver-32O-32D.png" data-sub-html="<h2>OSFP vs. QSFP cages on an 800G switch</h2>"><img src="/images/transceiver/xcver-intro-01/xcver-32O-32D.png" alt="/images/transceiver/xcver-intro-01/xcver-32O-32D.png" loading="lazy" decoding="async" /></a><figcaption class="image-caption">OSFP vs. QSFP cages on an 800G switch</figcaption>
+            </figure>
+    </div>
+</div>
+<p>As for OSFP112-RHS, it&rsquo;s for Nvidia NICs. Both sides are flat with no heatsink fins, and it relies entirely on the NIC for cooling. See <a href="https://mp.weixin.qq.com/s/49GDjAUYjr5S9n5TpmNJyQ" target="_blank" rel="noopener noreferrer ">Three alternative packaging solutions for Nvidia OSFP (in Chinese)</a>
+(<del>Modules start getting super hot from 400G on</del>)</p>
+<h3 id="conclusion"><a href="#conclusion" class="header-mark" aria-labelledby="loveit-heading-997374b16e70f17102130300461fb635b3d42f15faff531ff8e44fb1e06bd2ec"></a><span id="loveit-heading-997374b16e70f17102130300461fb635b3d42f15faff531ff8e44fb1e06bd2ec">Conclusion</span></h3>
+<p>After reading through and understanding the principles above, you should be able to read optical module datasheets and pick modules on your own.</p>
+<ul>
+<li>Starting with QSFP&quot;56&quot;, it still uses 28 GBaud, but PAM4 doubles it, so the speed reaches 56Gbps. The raw signaling is still 28 GBaud, though</li>
+<li>&ldquo;Q&quot;SFP means 4 lanes</li>
+<li>&ldquo;O&quot;SFP means 8 lanes</li>
+<li>DD means double the lanes</li>
+</ul>
+<p>The most important thing when buying: be careful that the &ldquo;number of lanes&rdquo; and the &ldquo;raw signaling rate&rdquo; are the same on both ends~</p>
+<p>There are actually other kinds of optical modules, but I won&rsquo;t go into them here. Some are too new, like LPO and CPO, and some are used in telecom.</p>
+<p><del>If you really still don&rsquo;t get it, just stop thinking and buy AOC or DAC XD</del></p>
+<hr>
+<h2 id="mpo-fiber-cables"><a href="#mpo-fiber-cables" class="header-mark" aria-labelledby="loveit-heading-3f9ccf8624375cb525aa4321e178e7e4262a42c452a7fd977635b379cfeeefb6"></a><span id="loveit-heading-3f9ccf8624375cb525aa4321e178e7e4262a42c452a7fd977635b379cfeeefb6">MPO Fiber Cables</span></h2>
+<p>A quick note on fiber cables. As mentioned above, MPO12 and MPO16 don&rsquo;t line up. Four channels of TX+RX need 8 fibers in total, but MPO12 is used. Even though it has 12 fibers, the middle four are empty and unused.
+MPO16 can carry 8 channels, TX+RX for 16 fibers in total. The hole layout on MPO connectors also differs in density, and there are even 32-fiber ones (two rows of MPO16).</p>
+<p>I recommend a fiber cable vendor whose official blog is very clear and has pictures to look at: <code>yingdapc</code>. You can start with this post: <a href="https://yingdapc.com/zh-TW/%E9%97%9C%E6%96%BC-mpo-%E4%BD%A0%E8%A9%B2%E7%9F%A5%E9%81%93%E7%9A%84%E4%B8%80%E5%88%87/" target="_blank" rel="noopener noreferrer ">Everything you should know about MPO (in Chinese)</a>.
+For other fiber-related knowledge, the site&rsquo;s blog has plenty of articles too. Pretty good stuff.</p>
+<p>So remember to buy fiber cables that match your modules~</p>
+<h2 id="breakoutfanout"><a href="#breakoutfanout" class="header-mark" aria-labelledby="loveit-heading-3353ccd2cdc13ec5890ca3df8e7fa9aaa7a0847005c504d208bef20934f87912"></a><span id="loveit-heading-3353ccd2cdc13ec5890ca3df8e7fa9aaa7a0847005c504d208bef20934f87912">Breakout/Fanout</span></h2>
+<p>On the electrical side people say breakout, and on the optical side they say fanout, but mixing them up is fine as long as people understand~</p>
+<p>Breakout is usually used with parallel-channel modules. Modules that use WDM can&rsquo;t do breakout.
+One thing you&rsquo;ll notice: parallel modules all use MPO connectors, while WDM ones usually use LC. This is about cost: running lots of cores over long distances is super expensive, so the goal is to reach the speed with as few cores as possible, which is why WDM is used to stack up the speed.</p>
+<p>For breakout, you usually just check which modes the switch supports. Honestly, once you understand the principles above, there&rsquo;s nothing special to say.</p>
+<h3 id="fun-fact"><a href="#fun-fact" class="header-mark" aria-labelledby="loveit-heading-bf886de939e5bf6dc2e51dc9912e65989269be22e5834816f014996ea771be92"></a><span id="loveit-heading-bf886de939e5bf6dc2e51dc9912e65989269be22e5834816f014996ea771be92">Fun Fact</span></h3>
+<p>As I was finishing this post, a coworker happened to run a test on whether 100GBASE-ER could link up on a switch. Two switches each had one plugged in, connected with LC single-mode fiber. The switches could read the xcver&rsquo;s EEPROM, but the link just wouldn&rsquo;t come up.</p>
+<p>Usually if the switch can read the EEPROM, the module itself is fine, and what&rsquo;s left is a link problem. The conclusion: adding an attenuator got the link up.</p>
+<p>First, a physical property: everyone knows single-mode (SM) has a small core and multimode (MM) has a large core. If you use MM fiber with an xcver meant for SM, the optical power can get amplified several times, which may burn out the module&rsquo;s RX side.
+There&rsquo;s a formula, <code>P(dB) = 10log POUT/PIN. </code>, which you can work out yourself if you know math. You can see that:</p>
+<ul>
+<li>0dBm = 1mW</li>
+<li>3dBm = 2mW</li>
+<li>6dBm = 4mW</li>
+<li>9dBm = 8mW</li>
+<li>10dBm = 10mW</li>
+</ul>
+<p>What&rsquo;s the point of knowing this? Sometimes when debugging fiber link quality, you need to look at these power values. You can read them from the module&rsquo;s addresses (hex) on the device, such as SFP (0x86-0x87) and QSFP (0x9C-0x9D, 0x9E-0x9F,&hellip;).
+Or use test equipment to check whether the optical power is within normal values and not above the maximum. All of this can be found in the optical module&rsquo;s datasheet. <del>Of course, some vendors&rsquo; stated max power may be lower than what&rsquo;s actually acceptable, so it burns out when the power is too high XD</del></p>
+<p>Also, if the link isn&rsquo;t up, you can check the low power (LP) mode. To save power, modules sometimes turn off TX/RX automatically, and that&rsquo;s behavior the OS side may not be able to control.</p>
+<hr>
+<h2 id="references"><a href="#references" class="header-mark" aria-labelledby="loveit-heading-c70cb87ca8d3e4a3eb3a85bbab15809462c90c63d5de4ce3494e3372b655d8ed"></a><span id="loveit-heading-c70cb87ca8d3e4a3eb3a85bbab15809462c90c63d5de4ce3494e3372b655d8ed">References</span></h2>
+<p>Huge thanks to the authors of the following articles, which I used as references~</p>
+<ul>
+<li><a href="https://www.i-pex.com/zh-tw/library/article/what-is-pam" target="_blank" rel="noopener noreferrer ">What is PAMx (x=2, 3, 4&hellip;) signaling? (in Chinese)</a></li>
+<li><a href="https://www.edge-core.com/tw/products/Transceivers/" target="_blank" rel="noopener noreferrer ">My current company&rsquo;s products</a></li>
+<li><a href="https://blog.samtec.com/post/understanding-nrz-and-pam4-signaling/" target="_blank" rel="noopener noreferrer ">https://blog.samtec.com</a></li>
+<li><a href="https://fibconet.com/zh-tw/what-does-wdm-and-dwdm-meaning/" target="_blank" rel="noopener noreferrer ">CWDM DWDM wavelength diagram (in Chinese)</a></li>
+<li><a href="https://www.thefoa.org/tech/ref/basic/SMbands.html" target="_blank" rel="noopener noreferrer ">Fiber Optic Network Optical Wavelength Transmission Bands</a></li>
+<li><a href="https://yingdapc.com/zh-TW/%E5%85%89%E9%80%9A%E8%A8%8A3%E5%80%8B%E6%96%B0%E9%A0%BB%E6%AE%B5CE-CPP%E5%92%8CCL%E9%A0%BB%E6%AE%B5/" target="_blank" rel="noopener noreferrer ">New optical communication bands: CE, Cpp, C+L (in Chinese)</a></li>
+<li><a href="https://fibconet.com/zh-tw/what-does-wdm-and-dwdm-meaning/" target="_blank" rel="noopener noreferrer ">MUX DEMUX diagram (in Chinese)</a></li>
+<li><a href="https://mp.weixin.qq.com/s/49GDjAUYjr5S9n5TpmNJyQ" target="_blank" rel="noopener noreferrer ">Three alternative packaging solutions for Nvidia OSFP (in Chinese)</a></li>
+<li><a href="https://yingdapc.com/zh-TW/%E9%97%9C%E6%96%BC-mpo-%E4%BD%A0%E8%A9%B2%E7%9F%A5%E9%81%93%E7%9A%84%E4%B8%80%E5%88%87/" target="_blank" rel="noopener noreferrer ">Everything you should know about MPO (in Chinese)</a></li>
+</ul>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>Updated on 2025-05-05</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><button type="button" class="link-like" title="Share on X" aria-label="Share on X" data-sharer="x" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/" data-title="Introduction to Fiber Optic Transceiver Module Types" data-hashtags="Transceiver,Edgecore"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></button><button type="button" class="link-like" title="Share on Threads" aria-label="Share on Threads" data-sharer="threads" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/" data-title="Introduction to Fiber Optic Transceiver Module Types"><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg></button><button type="button" class="link-like" title="Share on Diaspora" aria-label="Share on Diaspora" data-sharer="diaspora" data-url="https://seisokeii.github.io/en/posts/transceiver/transceiver-intro-01/" data-title="Introduction to Fiber Optic Transceiver Module Types" data-description=""><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M219.7 354.6c-1.4 0-88 119.9-88.7 119.9S44.4 414 44 413.3 130.6 287.5 130.6 285.8c0-2.2-129.6-44-137.6-47.1-1.3-.5 31.4-101.8 31.7-102.1 .6-.7 144.4 47 145.5 47 .4 0 .9-.6 1-1.3 .4-2 1-148.6 1.7-149.6 .8-1.2 104.5-.7 105.1-.3 1.5 1 3.5 156.1 6.1 156.1 1.4 0 138.7-47 139.3-46.3 .8 .9 31.9 102.2 31.5 102.6-.9 .9-140.2 47.1-140.6 48.8-.3 1.4 82.8 122.1 82.5 122.9s-85.5 63.5-86.3 63.5c-1-.2-89-125.5-90.9-125.5l0 0z"/></svg></button><a href="https://t.me/share/url?url=https%3a%2f%2fseisokeii.github.io%2fen%2fposts%2ftransceiver%2ftransceiver-intro-01%2f&amp;text=Introduction%20to%20Fiber%20Optic%20Transceiver%20Module%20Types" target="_blank" title="Share on Telegram"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><svg class="icon" viewBox="0 0 576 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M401.2 39.1L549.4 189.4c27.7 28.1 27.7 73.1 0 101.2L393 448.9c-9.3 9.4-24.5 9.5-33.9 .2s-9.5-24.5-.2-33.9L515.3 256.8c9.2-9.3 9.2-24.4 0-33.7L367 72.9c-9.3-9.4-9.2-24.6 .2-33.9s24.6-9.2 33.9 .2zM32.1 229.5L32.1 96c0-35.3 28.7-64 64-64l133.5 0c17 0 33.3 6.7 45.3 18.7l144 144c25 25 25 65.5 0 90.5L285.4 418.7c-25 25-65.5 25-90.5 0l-144-144c-12-12-18.7-28.3-18.7-45.3zm144-85.5a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>&nbsp;<a href="/en/tags/transceiver/">Transceiver</a>,&nbsp;<a href="/en/tags/edgecore/">Edgecore</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">Back</button></span>&nbsp;|&nbsp;<span><a href="/en/">Home</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/en/posts/sonic/sonic-kvm-init-setup/" class="prev" rel="prev" title="SONiC Community Image Initial Setup"><svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>SONiC Community Image Initial Setup</a>
+            <a href="/en/posts/sonic/sonic-installation-via-onie/" class="next" rel="next" title="SONiC Image Installation Guide">SONiC Image Installation Guide<svg class="icon" viewBox="0 0 256 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M247.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L179.2 256 41.9 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></a></div>
+</div>
+</div><div data-pagefind-ignore><div id="comments" data-pending><div id="disqus_thread" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
+            </noscript><template class="comment-assets"><script src="https://.disqus.com/embed.js" defer></script></template></div></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.154.5">Hugo</a> | Theme - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.4"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M386 439.5c-29.2 15.6-62.5 24.5-98 24.5-114.9 0-208-93.1-208-208S173.2 48 288 48c113.2 0 205.2 90.4 207.9 202.9 14.3 1.5 28.6 6 41.9 13.7 2 1.2 4 2.4 5.9 3.7 .2-4.1 .3-8.2 .3-12.3 0-141.4-114.6-256-256-256S32 114.6 32 256 146.6 512 288 512c41.4 0 80.5-9.8 115.1-27.3-5.8-12.9-12-28.5-17.2-45.2zM256 288c0 8.8 7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l16 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c26.5 0 48-21.5 48-48 0-12.3-4.6-23.5-12.2-32 7.6-8.5 12.2-19.7 12.2-32 0-26.5-21.5-48-48-48l-32 0c-8.8 0-16 7.2-16 16zm-48-48a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm152-44l16 0c11 0 20 9 20 20s9 20 20 20 20-9 20-20c0-33.1-26.9-60-60-60l-16 0c-33.1 0-60 26.9-60 60 0 11 9 20 20 20s20-9 20-20 9-20 20-20zM542.8 350c-2.2-18.3-12.9-34.6-28.9-43.8-28.1-16.2-63.9-6.6-80.1 21.5l-2.7 4.6c-24.5 42.5 7.9 117.9 24.4 150.8 5.1 10.1 15.5 16.1 26.8 15.5 36.7-2.2 118.2-11.7 142.8-54.2l2.7-4.6c16.2-28.1 6.6-63.9-21.5-80.1-16-9.2-35.4-10.4-52.4-3.1l-9.8 4.2-1.3-10.6z"/></svg> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="https://schema.org/CreativeWork"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM205.1 306.9c-28.1-28.1-28.1-73.7 0-101.8s73.7-28.1 101.8 0c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9c-46.9-46.9-122.8-46.9-169.7 0s-46.9 122.8 0 169.7 122.8 46.9 169.7 0c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0c-28.1 28.1-73.7 28.1-101.8 0z"/></svg><span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/en/" target="_blank">seisokeii</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="Back to Top">
+                <svg class="icon" viewBox="0 0 384 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
+            </a>
+        </div>
+
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
+                <svg class="icon" viewBox="0 0 512 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z"/></svg>
+            </a>
+        </div><link rel="stylesheet" href="/css/custom.css"><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.4/sharer.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/en/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs","highlightTag":"em","maxResultLength":10,"noResultsFound":"No results found","snippetLength":30,"type":"fuse"}};if(document.readyState==="loading"){window.loveitStart=null;document.addEventListener("DOMContentLoaded",function(){var s=window.loveitStart;window.loveitStart=true;if(typeof s==="function")s()})}else window.loveitStart=true;</script><script src="/js/theme.js" type="module"></script></body>
+</html>
